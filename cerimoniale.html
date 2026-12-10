@@ -15,9 +15,9 @@ a:focus{outline:3px solid #ff9900;outline-offset:2px}
 .wrap{max-width:66rem;margin:auto;padding:0 1.25rem}
 .testo{max-width:50rem}
 .salta{position:absolute;left:-999px}.salta:focus{left:1rem;top:1rem;background:#fff;padding:.5rem}
-.top{border-bottom:1px solid var(--bordo);font-size:.9rem}
+.top{border-bottom:1px solid var(--bordo);font-size:.9rem;position:sticky;top:0;z-index:5;background:#fff}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:3rem;gap:1rem;flex-wrap:wrap}
-.top a{font-weight:700;text-decoration:none}
+.top a.home{font-weight:700;text-decoration:none;background:var(--blu);color:#fff;padding:.35rem .9rem;border-radius:4px;margin:.4rem 0;display:inline-block}.top a.home:hover{background:#004d99}
 .demo{background:#fff2c8;color:#593e00;padding:.25rem .7rem;font-weight:700;font-size:.85rem;border-left:4px solid #cc9900}
 .copertina{background:var(--notte);color:#fff;padding:2.4rem 0 2rem}
 .occhiello{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:700;opacity:.8;margin:0}
@@ -44,7 +44,7 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
-<div class="top"><div class="wrap"><a href="index.html">← Valore Pubblico 4.0 · Report di risultato 2026</a><span class="demo">Pubblicazione provvisoria in demo</span></div></div>
+<div class="top"><div class="wrap"><a class="home" href="./">← Torna alla pagina principale</a><span class="demo">Pubblicazione provvisoria in demo</span></div></div>
 
 <header class="copertina"><div class="wrap">
 <p class="occhiello">Consiglio regionale della Calabria · Performance 2026</p>
@@ -64,7 +64,7 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 <div class="grid">
 <article><small>Video</small><h3>Protocollo di Stato</h3><video aria-label="Protocollo di Stato" controls preload="none" src="cerimoniale-video.mp4"></video></article>
 <article style="--c:var(--ocra)"><small>Audio</small><h3>Le regole d’oro del cerimoniale</h3><p>Approfondimento audio.</p><audio aria-label="Le regole d’oro del cerimoniale" controls preload="none" src="cerimoniale-audio.m4a"></audio></article>
-<article style="--c:var(--blu)"><small>Guida illustrata · 15 schede</small><h3>Il cerimoniale istituzionale</h3><p>Guida operativa all’organizzazione, al protocollo e alle precedenze, basata sulle disposizioni della Presidenza del Consiglio dei Ministri.</p><a href="cerimoniale-guida.pdf">Apri la guida (PDF)</a> · <a href="cerimoniale-guida.pptx">PowerPoint</a></article>
+<article style="--c:var(--blu)"><small>Guida illustrata · 15 schede</small><h3>Il cerimoniale istituzionale</h3><p>Guida operativa all’organizzazione, al protocollo e alle precedenze, basata sulle disposizioni della Presidenza del Consiglio dei Ministri.</p><a target="_blank" rel="noopener" href="cerimoniale-guida.pdf">Apri la guida (PDF)</a> · <a target="_blank" rel="noopener" href="cerimoniale-guida.pptx">PowerPoint</a></article>
 </div>
 
 <h2>Le quattro regole d’oro</h2>
@@ -76,7 +76,7 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 <li><b>Dirigi</b>Ordine inverso degli interventi: il più importante chiude.</li>
 </ul>
 
-<a class="indietro" href="index.html">← Torna al report di risultato</a>
+<a class="indietro" href="./">← Torna al report di risultato</a>
 </div></main>
 
 <footer><div class="wrap">

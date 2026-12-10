@@ -15,9 +15,9 @@ a:focus{outline:3px solid #ff9900;outline-offset:2px}
 .wrap{max-width:66rem;margin:auto;padding:0 1.25rem}
 .testo{max-width:50rem}
 .salta{position:absolute;left:-999px}.salta:focus{left:1rem;top:1rem;background:#fff;padding:.5rem}
-.top{border-bottom:1px solid var(--bordo);font-size:.9rem}
+.top{border-bottom:1px solid var(--bordo);font-size:.9rem;position:sticky;top:0;z-index:5;background:#fff}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:3rem;gap:1rem;flex-wrap:wrap}
-.top a{font-weight:700;text-decoration:none}
+.top a.home{font-weight:700;text-decoration:none;background:var(--blu);color:#fff;padding:.35rem .9rem;border-radius:4px;margin:.4rem 0;display:inline-block}.top a.home:hover{background:#004d99}
 .demo{background:#fff2c8;color:#593e00;padding:.25rem .7rem;font-weight:700;font-size:.85rem;border-left:4px solid #cc9900}
 .copertina{background:var(--notte);color:#fff;padding:2.4rem 0 2rem}
 .occhiello{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:700;opacity:.8;margin:0}
@@ -44,7 +44,7 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
-<div class="top"><div class="wrap"><a href="index.html">← Valore Pubblico 4.0 · Report di risultato 2026</a><span class="demo">Pubblicazione provvisoria in demo</span></div></div>
+<div class="top"><div class="wrap"><a class="home" href="./">← Torna alla pagina principale</a><span class="demo">Pubblicazione provvisoria in demo</span></div></div>
 
 <header class="copertina"><div class="wrap">
 <p class="occhiello">Consiglio regionale della Calabria · Performance 2026</p>
@@ -57,11 +57,11 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 <div class="testo">
 <h2 style="border-top:0;margin-top:1.2rem">Visite guidate a Palazzo Campanella</h2>
 <p>L’Ufficio Relazioni con il Pubblico cura il servizio di visite guidate. I materiali del Settore accompagnano le scuole dalla prenotazione su OpenCity alla visita delle sedi consiliari e alla richiesta di rimborso delle spese di viaggio.</p>
-<p><a href="visite-mappatura.pdf">Mappatura del processo (PDF)</a> <span class="etic">· Indicatore 1</span></p>
+<p><a target="_blank" rel="noopener" href="visite-mappatura.pdf">Mappatura del processo (PDF)</a> <span class="etic">· Indicatore 1</span></p>
 
 <h2>Domande e risposte per il chatbot <span class="etic">· Indicatore 3</span></h2>
 <p>Il documento raccoglie dieci quesiti con le relative risposte sul servizio, sugli spazi della visita e sulle procedure digitali.</p>
-<a class="azione" download="Chatbot conversazionale Visite Guidate (procedure digitali).docx" href="visite-1.docx">Scarica le dieci domande e risposte (Word)</a>
+<a target="_blank" rel="noopener" class="azione" download="Chatbot conversazionale Visite Guidate (procedure digitali).docx" href="visite-1.docx">Scarica le dieci domande e risposte (Word)</a>
 </div>
 
 <h2>Guide audio <span class="etic">· Indicatore 4</span></h2>
@@ -72,15 +72,15 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 
 <h2>Video e istruzioni di produzione <span class="etic">· Indicatore 4</span></h2>
 <div class="grid">
-<article><small>Video</small><h3>Visite guidate per le scuole</h3><video aria-label="Visite guidate per le scuole" controls preload="none" src="visite-4.mp4"></video><a download="prompt video 1.docx" href="visite-5.docx">Istruzioni per il video (Word)</a></article>
-<article><small>Video</small><h3>Visite civiche a Palazzo Campanella</h3><video aria-label="Visite civiche a Palazzo Campanella" controls preload="none" src="visite-6.mp4"></video><a download="prompt video 2.docx" href="visite-7.docx">Istruzioni per il video (Word)</a></article>
-<article><small>Video</small><h3>Educazione civica digitale</h3><video aria-label="Educazione civica digitale" controls preload="none" src="visite-8.mp4"></video><a download="prompt video 3.docx" href="visite-9.docx">Istruzioni per il video (Word)</a></article>
-<article><small>Video</small><h3>Visite a Palazzo Campanella</h3><video aria-label="Visite a Palazzo Campanella" controls preload="none" src="visite-10.mp4"></video><a download="prompt video 4.docx" href="visite-11.docx">Istruzioni per il video (Word)</a></article>
-<article><small>Video</small><h3>Visite guidate delle scuole a Palazzo Campanella</h3><video aria-label="Visite guidate delle scuole a Palazzo Campanella" controls preload="none" src="visite-12.mp4"></video><a download="prompt video 5.docx" href="visite-13.docx">Istruzioni per il video (Word)</a></article>
+<article><small>Video</small><h3>Visite guidate per le scuole</h3><video aria-label="Visite guidate per le scuole" controls preload="none" src="visite-4.mp4"></video><a target="_blank" rel="noopener" download="prompt video 1.docx" href="visite-5.docx">Istruzioni per il video (Word)</a></article>
+<article><small>Video</small><h3>Visite civiche a Palazzo Campanella</h3><video aria-label="Visite civiche a Palazzo Campanella" controls preload="none" src="visite-6.mp4"></video><a target="_blank" rel="noopener" download="prompt video 2.docx" href="visite-7.docx">Istruzioni per il video (Word)</a></article>
+<article><small>Video</small><h3>Educazione civica digitale</h3><video aria-label="Educazione civica digitale" controls preload="none" src="visite-8.mp4"></video><a target="_blank" rel="noopener" download="prompt video 3.docx" href="visite-9.docx">Istruzioni per il video (Word)</a></article>
+<article><small>Video</small><h3>Visite a Palazzo Campanella</h3><video aria-label="Visite a Palazzo Campanella" controls preload="none" src="visite-10.mp4"></video><a target="_blank" rel="noopener" download="prompt video 4.docx" href="visite-11.docx">Istruzioni per il video (Word)</a></article>
+<article><small>Video</small><h3>Visite guidate delle scuole a Palazzo Campanella</h3><video aria-label="Visite guidate delle scuole a Palazzo Campanella" controls preload="none" src="visite-12.mp4"></video><a target="_blank" rel="noopener" download="prompt video 5.docx" href="visite-13.docx">Istruzioni per il video (Word)</a></article>
 </div>
-<p><a download="vari prompt.docx" href="visite-14.docx">Indicazioni di revisione dei video (Word)</a></p>
+<p><a target="_blank" rel="noopener" download="vari prompt.docx" href="visite-14.docx">Indicazioni di revisione dei video (Word)</a></p>
 
-<a class="indietro" href="index.html">← Torna al report di risultato</a>
+<a class="indietro" href="./">← Torna al report di risultato</a>
 </div></main>
 
 <footer><div class="wrap">

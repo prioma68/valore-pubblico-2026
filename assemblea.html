@@ -14,9 +14,9 @@ a{color:var(--blu)}
 a:focus{outline:3px solid #ff9900;outline-offset:2px}
 .wrap{max-width:50rem;margin:auto;padding:0 1.25rem}
 .salta{position:absolute;left:-999px}.salta:focus{left:1rem;top:1rem;background:#fff;padding:.5rem}
-.top{border-bottom:1px solid var(--bordo);font-size:.9rem}
+.top{border-bottom:1px solid var(--bordo);font-size:.9rem;position:sticky;top:0;z-index:5;background:#fff}
 .top .wrap{max-width:66rem;display:flex;justify-content:space-between;align-items:center;min-height:3rem;gap:1rem;flex-wrap:wrap}
-.top a{font-weight:700;text-decoration:none}
+.top a.home{font-weight:700;text-decoration:none;background:var(--blu);color:#fff;padding:.35rem .9rem;border-radius:4px;margin:.4rem 0;display:inline-block}.top a.home:hover{background:#004d99}
 .demo{background:#fff2c8;color:#593e00;padding:.25rem .7rem;font-weight:700;font-size:.85rem;border-left:4px solid #cc9900}
 .copertina{background:var(--notte);color:#fff;padding:2.4rem 0 2rem}
 .copertina .wrap{max-width:66rem}
@@ -41,7 +41,7 @@ footer .wrap{max-width:66rem}
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
-<div class="top"><div class="wrap"><a href="index.html">← Valore Pubblico 4.0 · Report di risultato 2026</a><span class="demo">Pubblicazione provvisoria in demo</span></div></div>
+<div class="top"><div class="wrap"><a class="home" href="./">← Torna alla pagina principale</a><span class="demo">Pubblicazione provvisoria in demo</span></div></div>
 
 <header class="copertina"><div class="wrap">
 <p class="occhiello">Consiglio regionale della Calabria · Performance 2026</p>
@@ -60,24 +60,24 @@ footer .wrap{max-width:66rem}
 <p>Il primo output descrive, per ciascun passaggio, i presupposti, le attività e il risultato atteso. Il secondo sviluppa l’analisi AS-IS / TO-BE in dieci passaggi, dalla costituzione del comitato promotore alla deliberazione finale in Aula. Per ogni passaggio individua gli attori, le difficoltà riscontrate, i miglioramenti possibili e le attività nelle quali l’IA potrebbe assistere cittadini e uffici.</p>
 <p>Per la costituzione del comitato, ad esempio, la mappatura propone FAQ sui ruoli dei promotori e assistenza nella compilazione dei modelli. Per la redazione della proposta individua il bisogno di guide e liste di controllo. Gli avvisi automatici sui limiti di materia e la generazione guidata della modulistica figurano, nell’aggiornamento di luglio, tra le prospettive di sviluppo.</p>
 <div class="file">
-<a download="17-segrassfaseI.pdf" href="assemblea-1.pdf"><small>PDF · Indicatore 1</small>Fase I – Procedimento pilota</a>
-<a download="18-segreteriaAss-fase-II.pdf" href="assemblea-2.pdf"><small>PDF · Indicatore 1</small>Fase II – Mappatura AS-IS / TO-BE</a>
+<a target="_blank" rel="noopener" download="17-segrassfaseI.pdf" href="assemblea-1.pdf"><small>PDF · Indicatore 1</small>Fase I – Procedimento pilota</a>
+<a target="_blank" rel="noopener" download="18-segreteriaAss-fase-II.pdf" href="assemblea-2.pdf"><small>PDF · Indicatore 1</small>Fase II – Mappatura AS-IS / TO-BE</a>
 </div>
 
 <h2>Fase III. Il chatbot sull’iniziativa legislativa popolare</h2>
 <p>Nella comunicazione di fine fase il Settore riferisce di aver realizzato in NotebookLM un assistente conversazionale che consente di interrogare le fonti nelle diverse fasi del procedimento. Le risposte distinguono il testo della disposizione dalla spiegazione degli adempimenti richiesti. Il cittadino può così ricondurre l’indicazione operativa alla relativa fonte.</p>
 <p>Il chatbot integra lo Statuto della Regione Calabria (legge regionale 19 ottobre 2004, n. 25), la legge regionale 5 aprile 1983, n. 13, sull’iniziativa legislativa popolare e sui referendum, e il Regolamento interno del Consiglio regionale (deliberazione n. 5 del 27 maggio 2005).</p>
-<p><a class="azione" href="https://notebook.google.com/notebook/fed88aaf-63e8-4060-a807-2bc371951082">Consulta il chatbot in NotebookLM</a></p>
+<p><a target="_blank" rel="noopener" class="azione" href="https://notebook.google.com/notebook/fed88aaf-63e8-4060-a807-2bc371951082">Consulta il chatbot in NotebookLM</a></p>
 <p class="nota">La cartella OneDrive «Output Fase “Sviluppo degli strumenti operativi”», condivisa con il coordinamento dell’obiettivo e i referenti indicati dal Settore, raccoglie il collegamento al chatbot, i prompt in formato JSON e TXT, il dataset normativo in JSON, le FAQ e i materiali multimediali in formato PPTX e PNG.</p>
 
 <h2>Contributo alla Bussola normativa digitale</h2>
 <p>Come illustrato nella riunione del 24 novembre, il Settore ha creato la cartella OneDrive «Bussola normativa digitale», utilizzata dai partecipanti per raccogliere e classificare le fonti. Ha collaborato alla predisposizione del Notebook operativo che organizza la normativa europea, nazionale e regionale sull’IA, i materiali di approfondimento sull’AI Act, i raccordi tra ambiti settoriali e i quesiti per la consultazione.</p>
 <p>Il Settore ha inoltre partecipato allo sviluppo dell’agente sperimentale Copilot «Bussola IA Calabria», dedicato all’orientamento del personale sulla disciplina dell’intelligenza artificiale. Le prove su casi concreti di iniziativa legislativa popolare hanno riguardato l’ambiente documentale condiviso e il Notebook operativo. Il Settore riferisce di averne verificato il funzionamento per la consultazione e l’organizzazione delle informazioni.</p>
 <div class="file">
-<a download="Relazione_finale_Segreteria_Assemblea_2026.docx" href="assemblea-3.docx"><small>Word</small>Relazione finale del Settore</a>
+<a target="_blank" rel="noopener" download="Relazione_finale_Segreteria_Assemblea_2026.docx" href="assemblea-3.docx"><small>Word</small>Relazione finale del Settore</a>
 </div>
 
-<a class="indietro" href="index.html">← Torna al report di risultato</a>
+<a class="indietro" href="./">← Torna al report di risultato</a>
 </div></main>
 
 <footer><div class="wrap">
