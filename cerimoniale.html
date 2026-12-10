@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pubblicazione provvisoria in demo · Cerimoniale – Valore Pubblico 4.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blu:#0066cc;--notte:#17324d;--grigio:#5c6f82;--chiaro:#f2f7fc;--bordo:#d9e1e8;--verde:#00704a;--ocra:#b35900}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Titillium Web",system-ui,sans-serif;color:var(--notte);font-size:18px;line-height:1.6}
+a{color:var(--blu)}
+a:focus{outline:3px solid #ff9900;outline-offset:2px}
+.wrap{max-width:66rem;margin:auto;padding:0 1.25rem}
+.testo{max-width:50rem}
+.salta{position:absolute;left:-999px}.salta:focus{left:1rem;top:1rem;background:#fff;padding:.5rem}
+.top{border-bottom:1px solid var(--bordo);font-size:.9rem}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:3rem;gap:1rem;flex-wrap:wrap}
+.top a{font-weight:700;text-decoration:none}
+.demo{background:#fff2c8;color:#593e00;padding:.25rem .7rem;font-weight:700;font-size:.85rem;border-left:4px solid #cc9900}
+.copertina{background:var(--notte);color:#fff;padding:2.4rem 0 2rem}
+.occhiello{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:700;opacity:.8;margin:0}
+.copertina h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.1;margin:.5rem 0}
+.copertina p{margin:0;opacity:.92;font-size:1.1rem}
+.tag{display:inline-block;margin-top:1rem;font-size:.85rem;font-weight:700;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:.15rem .75rem}
+main{padding:1rem 0 2rem}
+h2{font-size:1.45rem;line-height:1.25;margin:2.4rem 0 .6rem;padding-top:1.2rem;border-top:1px solid var(--bordo)}
+.lead{font-size:1.12rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin-top:1rem}
+article{background:#fff;border:1px solid var(--bordo);border-top:4px solid var(--c,var(--verde));border-radius:4px;padding:1rem}
+article h3{margin:0 0 .4rem;font-size:1.1rem;line-height:1.3}
+article p{margin:.3rem 0 .6rem;font-size:.95rem;color:var(--grigio)}
+article small{display:block;font-weight:700;color:var(--c,var(--verde));font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+video,audio{width:100%;display:block;margin:.4rem 0 .6rem}
+video{aspect-ratio:16/9;background:#152628;border-radius:3px}
+.regole{list-style:none;margin:1rem 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem}
+.regole li{background:var(--chiaro);border-radius:4px;padding:.8rem 1rem}
+.regole b{display:block;color:var(--blu);text-transform:uppercase;letter-spacing:.05em;font-size:.9rem}
+.indietro{display:inline-block;margin-top:1.5rem;font-weight:700}
+footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--grigio)}
+@media (max-width:40rem){body{font-size:17px}}
+</style>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<div class="top"><div class="wrap"><a href="index.html">← Valore Pubblico 4.0 · Report di risultato 2026</a><span class="demo">Pubblicazione provvisoria in demo</span></div></div>
+
+<header class="copertina"><div class="wrap">
+<p class="occhiello">Consiglio regionale della Calabria · Performance 2026</p>
+<h1>Il cerimoniale istituzionale</h1>
+<p>Settore Comunicazione istituzionale · Ufficio assistenza Assemblea nelle relazioni internazionali e relazioni utenti istituzionali, accoglienza e cerimoniale</p>
+<span class="tag">Indicatore 4 · Multimedialità inclusiva</span>
+</div></header>
+
+<main id="contenuto"><div class="wrap">
+<div class="testo">
+<p class="lead">Nell’ambito dell’obiettivo «Valore Pubblico 4.0» l’attività del cerimoniale diventa accessibile attraverso contenuti educativi e multimediali: un approfondimento audio, un video e una guida illustrata.</p>
+<p>I materiali spiegano in modo semplice la gestione delle relazioni istituzionali, la cui funzione è tradurre il peso politico in gesti concreti, garantire che l’interazione tra i rappresentanti delle istituzioni avvenga senza attriti e prevenire incidenti protocollari.</p>
+<p>Il lavoro si collega agli obiettivi del Gruppo di lavoro «Relazioni istituzionali e Cerimoniale» della Conferenza dei Presidenti delle Assemblee legislative, che punta a condividere buone pratiche su rappresentanza istituzionale, gestione degli eventi e concessione dei patrocini, per arrivare a un linguaggio comune e a un Manuale del cerimoniale condiviso tra le Assemblee.</p>
+</div>
+
+<h2>I tre prodotti</h2>
+<div class="grid">
+<article><small>Video</small><h3>Protocollo di Stato</h3><video aria-label="Protocollo di Stato" controls preload="none" src="cerimoniale-video.mp4"></video></article>
+<article style="--c:var(--ocra)"><small>Audio</small><h3>Le regole d’oro del cerimoniale</h3><p>Approfondimento audio.</p><audio aria-label="Le regole d’oro del cerimoniale" controls preload="none" src="cerimoniale-audio.m4a"></audio></article>
+<article style="--c:var(--blu)"><small>Guida illustrata · 15 schede</small><h3>Il cerimoniale istituzionale</h3><p>Guida operativa all’organizzazione, al protocollo e alle precedenze, basata sulle disposizioni della Presidenza del Consiglio dei Ministri.</p><a href="cerimoniale-guida.pdf">Apri la guida (PDF)</a> · <a href="cerimoniale-guida.pptx">PowerPoint</a></article>
+</div>
+
+<h2>Le quattro regole d’oro</h2>
+<p>Dalla scheda di sintesi della guida.</p>
+<ul class="regole">
+<li><b>Pianifica</b>Tempi larghi per gli inviti di rango (20–60 giorni).</li>
+<li><b>Rispetta</b>La gerarchia è sostanza, non solo forma.</li>
+<li><b>Controlla</b>Bandiere e posti a sedere (regola del centro e della destra).</li>
+<li><b>Dirigi</b>Ordine inverso degli interventi: il più importante chiude.</li>
+</ul>
+
+<a class="indietro" href="index.html">← Torna al report di risultato</a>
+</div></main>
+
+<footer><div class="wrap">
+<p>Consiglio regionale della Calabria · Obiettivo specifico intersettoriale n. 1, PIAO 2026–2028 · Coordinamento: Settore Commissione Seconda e Commissione speciale di Vigilanza · Pubblicazione provvisoria in demo.</p>
+</div></footer>
+</body>
+</html>
