@@ -1,0 +1,50 @@
+name: Carica gli allegati della pagina di servizio
+on:
+  push:
+    branches:
+      - preparazione-demo-2026
+permissions:
+  contents: write
+jobs:
+  allegati:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Ricostruisci e verifica gli allegati originali
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git switch --detach HEAD^
+          python3 - <<'PYTHON'
+          import hashlib, json, os, subprocess, time
+          from pathlib import Path
+          manifest = json.loads(r'''{"corecom-0.mp4":{"blob":"4bea4aa5ab2cce4ac26f8b67991663d0894fa67f","parts":["d1509a33c1b9190d048b21275c636dcac8847e1d","404ee4f25f04515c28e92a8884f7a2b746e7148f","2505146bc2781da59982c36157e8efd4b3edf504","1a06991a50b51aad81f87079a6b8bce6c8dbb520"]},"corecom-1.mp4":{"blob":"188e16cb76cc6ca2b2b556c5127e987851a8984c","parts":["0772d1a21bf4d92752caf8738a6cbe3153977248","1a6445b55c363bc45c04369df0f2a2d4bd5458f8","ef5c043ce6633755c5142933d7644dd37f0d869f","b3b1be86f2aa5156e1f80fe54e895574a1042e81","ce93440e123dfb3130fc40e6f53f2d3780407d1d","f2b75087c2fc05ad31d8b9df1b078382697f5dd2","0416596bb45554cf87bc4a2e4304cea581ad4460","17edc787f44bd137406ca450cdb6867e514db965","392ba3f60dbe345ae992edce10ba18acad34af9c"]},"corecom-2.mp4":{"blob":"ba80197ffbee85a130551b22078260773b547d34","parts":["1bc4e7a038e3a50a477a4f8d98fcb2e768b1c09a","0a91e08eb3a5b270aba03ca523998c8c21f5af22","47774d34f4026205826165cf94a8ab71f76f34df","089ceee419b9d647a8819f04aeae9ca36a1c18ac","7dbf95964e564293905be95e3275ecf01950ef71","9b649550ec66ec88e26ab0de9aaa4f3d8038e8f1","34049f5cd5baa5b4a311573428560e0f03bd2241","1c73bd7a2d8841e6c1e9924c3712c242c45b8615"]},"corecom-3.mp4":{"blob":"99e846a4a25dfbcd86249f686124d0f76b16e465","parts":["621727f154a328cdea4d01a0dd159e7c7620350d","8e92055b61a0557df09076076efcd6d83ee9da56","f2e6e50ee127bb28566153dfe37acd7b89d9462a","0aa4a8415dfa3ef6908b2ada3ee185c333cd4e3e","df83880cd515179137a08b18c07535a7076277ac","56b400df507204d2aed1da71f08593d3f034a3e4","f4aa110ff366f48237b4f8b7d43c89140101f2e9","5a2aba452156e2e54823c53874aca82706769383"]},"corecom-4.mp4":{"blob":"bbcda53c35861b3847c0356488e66f375bd8eb69","parts":["e761142c268731c6c69c77e7f051dbbfdace7a96","671595076ae7de7e20933208fc09c6638cd4fef8","343984321bc530b3ef066568141ffcf30a054e94","4f5e1799d60d7ddf846cd7e35ed79eaee496d427","d704ba4ea9d0de4c7adfd6c776a2c471eb9c8bd2"]},"corecom-6.mp4":{"blob":"9a91c066e7fbb974d34333f38ba81514f79069ed","parts":["76da5338e99fbabc5efa7eddadc6ef8b31c1c42d","5ac76edb9e55172e2e7a7f7cb1505513130c7073","dc22adcc33b1be734884a9eb27a664ba1569b915","18c988d7010b437c4ae54c2ab0f6d1eb3a3f6821","e39f8a0e9f3852a87ea07c16749778e635a901bb","1a517cbe91d86de36220e26b5013fa1bc22b545c"]},"turismo-1.mp4":{"blob":"b3831c584337b04494d96102ca9c7ce4b70f9bdc","parts":["452c2943236ef21d6311e468b9936028a38ee14b","086121f40564df96869c62c376269fc0106bcffa","1377c955b75ee5a82088234e664aad33ab1689af","5b0a88e51623acd9edca3fb9d3d9e87d4a76fdf1","7d0394a1eb9485a94db11b20da3e1a33f36f91b1","ef3c9d986c9fb39d538d6f0328f6adbfe7b3b763","eabec7ca423be1304c5053381ce0beffcbd2f412"]},"turismo-2.mp4":{"blob":"97c7ca977ab90ddac30d484f9db429ec1341cebc","parts":["39fbf18393d50bcb7a42adff12ef490d9c6f7206","49fa03381eaab152a97ba75dc21cdbeeb5e7efa7","f94244e806cb0f8a6db72eca933ad6f9c14961ea","8b49bb2becea4f0ca7cd2ee272ab045575395a03","d0afd942e0c41132ffc96f20e009bf27cad82a5b","e248807afd34d631d3716b60c53faaace615521e"]},"turismo-3.mp4":{"blob":"39a0bbd7444db1555c95d6933b5273629c9c7e79","parts":["74dd5253c4030037b241189a42f91e7b8c022c2f","2aa6e1191888bb16bfd7bdf1fc6a54361aa1b0f2","04796f794734a1e73476a9dddeed0ea72ff78288","d63f2c0ae6c9b8370ea1b816d3a8bdba785ef4f2","fe6735c6a9b63341db7e189a9dfb3dc4ad8b528a","8abd94261638181308fe6c63da6b966de5ba5eb9","ad6677beb02804d9298aca948d3812142bb0f676","6ab44cca204a3e2ad5e34428efa093f56dc4d0d5"]},"turismo-4.mp4":{"blob":"6a7519fadf9561f56ab1b75533635cca5ad9d9de","parts":["502143459643c2c97e04c258df6b1f4b0456eb0a","5ad080b6e94d347aabdd037f1fca720e0fe90e99","6200e8e427696d50979ed054c9b27ef8902117d4","a87889c6f0369ad780f332d2c25e974507dfa87e","225a8ecad67f2028898399dc3e6a1508590a5534","2886cf8aa08d88c181d4c0f0c98e596cbc02e8bc","2f2f61aa086dc7e6b1c7eacc3026caeb652c00af","c1e7702e4da03d2a4e04b33256ca229f18a7d3cc","58b31e20172c73d583e218c5a088ddac97f754d9","85cafbee4e42d4eb7fc3a614cc8969327a2c6dc4"]},"turismo-5.mp4":{"blob":"c5cf5d1e3b457cde635915f334ae6114692d5efe","parts":["f38925080bceee018077a473ea8bbba7d4c22ec2","2608ff1cfd70d1c6e6cd9b69f5403bca7a3c32bf","8e2fc2e0b4fb3810aa27d1d1de967b548cf2c8c4","1c4d8e377485da3e0beb60bc570bb961bdf525f0","eab48bf176a2ccae4447b0b3d38f69f8e4dff421","5d37fe15d975773afc127f40dbc1deadececc6fd","8c0907f9ea438d4f89ae5899d79416b67cad4b4f"]},"vademecum.pdf":{"blob":"c8bed0ed38e91f6209d46062a3342f528fbb0f74","parts":["a2c0298d17477d4bfa204ed397a13b1da01c0b39","0cd2acba3cdd27ff8f9c3b675770c13a0f53d20d","2b64ef723f2a84429472b14a9d6911b5659d50b5","1cd9179b2ffdc395c3becc5bb8994d7d0176aa4a"]},"visite-10.mp4":{"blob":"155e5b712a9b63cbbbcab333f112272426426fab","parts":["6bb8d416717a5edacade38a3b789b1f4cce08a75","49c8091cd3742d7354ff28ecfff4cc91c1cc7b82","5ca1ef7b89f682bd8556d5dc2968a939ba2b6946","fa38cac24ed55e054a09cb28a4af6058581ba0ab","f7c8eadf74b546e13c088f065e0a5b8b9c58b356","ebc06db6475882a52d48d39ea00cbe32b1e53912","0ff27194747c7a81b2ca107da269b1e96aec8da7","5972fe29ce4b47c6aed5b7104c420690ee580c60","557b01bc0ef0feaee4923a847c59ab0b000c1c37"]},"visite-6.mp4":{"blob":"d67275ed56fcaa0b954a1c2fe4e0d799af306507","parts":["6cba79380eb544510f0fd8a088bad4957eb31090","be76e934e08575bbf418eba7610d38df21cbdac0","a19f3bb9652f59fd98b51a4e8991881fec388454","f121a261ce66fdc212c9442d5a70be6b488f94c9","8ad5e69fd830ffa556c7aac04bb2c483d4f671f2","dbbeeb86802210c999359bca31048a924b47c754"]},"visite-8.mp4":{"blob":"a7b70591675607488568e2e218fc796509e91993","parts":["f09bdd4bad32291a3e3af839c67d64f48de1cdd1","bff3afb40b9289cf7bb0781963ecae96d4010f66","b19a25d52e8d0a401ec57ec5e3c341c02588ed96","6355d665e89917534f1bef3c303ca929f10de6da","ead11298b379d885cb88e3692b152365c5e7504b","c988cb253517a57b97d0dddf8259e111f1d72a43","0f04dfb12f7b272b441c8a8e4a779258d7bb445a"]}}''')
+          for filename, record in manifest.items():
+              path = Path(filename)
+              with path.open('wb') as output:
+                  for sha in record['parts']:
+                      for attempt in range(80):
+                          result = subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github.raw+json", f"repos/{os.environ['GITHUB_REPOSITORY']}/git/blobs/{sha}"], capture_output=True)
+                          if result.returncode == 0:
+                              data = result.stdout
+                              break
+                          time.sleep(10)
+                      else:
+                          raise SystemExit(f"Allegato non disponibile per {filename}")
+                      digest = hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest()
+                      if digest != sha:
+                          raise SystemExit(f'Contenuto incompleto per {filename}')
+                      output.write(data)
+              digest = subprocess.check_output(['git', 'hash-object', filename], text=True).strip()
+              if digest != record['blob']:
+                  raise SystemExit(f'Verifica fallita per {filename}')
+              subprocess.run(['git', 'add', '--', filename], check=True)
+          PYTHON
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Inserisce gli allegati verificati per la pagina di servizio'
+          git push origin HEAD:refs/heads/allegati-verificati-${GITHUB_RUN_ID}
