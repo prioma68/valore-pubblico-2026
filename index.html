@@ -4,162 +4,221 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pubblicazione provvisoria in demo · Valore Pubblico 4.0 – Risultati 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-body{max-width:56rem;margin:auto;padding:1.5rem;color:#153646;font:18px/1.55 system-ui,sans-serif}
-h1{margin:.4rem 0 .2rem}
-h2{border-top:2px solid #c9d6dc;padding-top:1rem;margin-top:2.2rem}
-h3{margin:1.4rem 0 .3rem;font-size:1.05rem}
-a{color:#145473}
-ul{padding-left:1.2rem;margin:.3rem 0}
-li{margin:.25rem 0}
-.demo{display:inline-block;background:#fff2c8;color:#593e00;padding:.35rem .8rem;font-weight:bold}
-.peso{font-weight:normal;color:#4a6470;font-size:.85em}
-.sub{color:#4a6470;margin-top:0}
-nav ol{padding-left:1.3rem}
-.tab{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:.9rem}
-th,td{border:1px solid #c9d6dc;padding:.4rem .55rem;text-align:left;vertical-align:top}
-th{background:#eef3f5}
+:root{--blu:#0066cc;--notte:#17324d;--grigio:#5c6f82;--chiaro:#f2f7fc;--bordo:#d9e1e8;--verde:#00704a;
+--c1:#0066cc;--c2:#6a4fb3;--c3:#00704a;--c4:#b35900;--c5:#17324d}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Titillium Web",system-ui,sans-serif;color:var(--notte);font-size:18px;line-height:1.55}
+a{color:var(--blu)}
+a:focus{outline:3px solid #ff9900;outline-offset:2px}
+.wrap{max-width:66rem;margin:auto;padding:0 1.25rem}
+.salta{position:absolute;left:-999px}.salta:focus{left:1rem;top:1rem;background:#fff;padding:.5rem}
+.top{border-bottom:1px solid var(--bordo);font-size:.9rem}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:3rem;gap:1rem}
+.top b{color:var(--notte)}
+.demo{background:#fff2c8;color:#593e00;padding:.25rem .7rem;font-weight:700;font-size:.85rem;border-left:4px solid #cc9900}
+.copertina{background:var(--notte);color:#fff;padding:3rem 0 2.5rem}
+.occhiello{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:700;opacity:.8;margin:0}
+.copertina h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.05;margin:.5rem 0}
+.copertina .lead{font-size:1.2rem;max-width:44rem;opacity:.92;margin:0 0 2rem}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.2)}
+.kpi div{background:var(--notte);padding:1rem 1.1rem}
+.kpi b{display:block;font-size:2.6rem;line-height:1;font-weight:700}
+.kpi span{font-size:.9rem;opacity:.85}
+h2.sez{font-size:1.7rem;margin:3rem 0 .4rem}
+.sotto{color:var(--grigio);margin:0 0 1.2rem;max-width:46rem}
+.barra{display:flex;height:2.6rem;border-radius:4px;overflow:hidden}
+.barra a{display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;min-width:2.6rem}
+.legenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.4rem 1.2rem;margin:.8rem 0 0;padding:0;list-style:none;font-size:.92rem}
+.legenda li{display:flex;gap:.5rem;align-items:baseline}
+.pallino{width:.75rem;height:.75rem;border-radius:2px;flex:none;transform:translateY(1px)}
+.fasi{list-style:none;margin:0;padding:0;border-left:3px solid var(--bordo)}
+.fasi li{position:relative;padding:0 0 1.1rem 1.4rem}
+.fasi li::before{content:"";position:absolute;left:-.55rem;top:.35rem;width:.8rem;height:.8rem;border-radius:50%;background:#fff;border:3px solid var(--blu)}
+.fasi time{display:block;font-size:.85rem;font-weight:700;color:var(--blu)}
+.ind{border-top:1px solid var(--bordo);padding:2rem 0 1rem;display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:1.5rem 2.5rem}
+.ind .num{font-size:3.2rem;font-weight:700;line-height:1}
+.ind h3{font-size:1.3rem;line-height:1.25;margin:.3rem 0 .5rem}
+.ind .peso{font-size:.9rem;color:var(--grigio)}
+.riscontro{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.8rem;margin-bottom:1rem}
+.riscontro div{background:var(--chiaro);border-radius:4px;padding:.7rem .9rem}
+.riscontro small{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--grigio);font-weight:700}
+.riscontro b{font-size:1.5rem;line-height:1.2}
+.riscontro .ok b{color:var(--verde)}
+.prodotti{margin:0;padding:0;list-style:none;columns:2 18rem;column-gap:2rem}
+.prodotti li{break-inside:avoid;padding:.35rem 0;border-bottom:1px dotted var(--bordo);font-size:.96rem}
+.prodotti em{font-style:normal;color:var(--grigio);font-size:.85rem}
+.tab{overflow-x:auto;margin:1rem 0 2rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:.55rem .6rem;border-bottom:1px solid var(--bordo);text-align:left;vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--grigio)}
 td.n{text-align:right;white-space:nowrap}
-abbr{text-decoration:none}
-@media (max-width:30rem){body{padding:1rem;font-size:17px}table{font-size:.8rem}th,td{padding:.3rem .35rem}}
-footer{border-top:2px solid #c9d6dc;margin-top:2.5rem;padding-top:1rem;font-size:.9rem;color:#4a6470}
+.mini{display:inline-block;height:.55rem;background:var(--blu);border-radius:2px;vertical-align:middle;margin-right:.4rem}
+.si{background:var(--blu);color:#fff;padding:.05rem .45rem;border-radius:3px;font-weight:700}
+.avviso{font-size:.88rem;color:var(--grigio);border-left:3px solid var(--bordo);padding-left:.8rem}
+footer{background:var(--chiaro);margin-top:3rem;padding:1.8rem 0;font-size:.92rem;color:var(--grigio)}
+@media (max-width:44rem){.ind{grid-template-columns:1fr;gap:.5rem}.ind .num{font-size:2.4rem}body{font-size:17px}table{font-size:.82rem}th,td{padding:.4rem .35rem}.barra a{font-size:.75rem;min-width:1.8rem}}
 </style>
 </head>
 <body>
-<main>
-<p>Consiglio regionale della Calabria · Performance 2026</p>
-<p class="demo">Pubblicazione provvisoria in demo</p>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<div class="top"><div class="wrap"><b>Consiglio regionale della Calabria · Performance 2026</b><span class="demo">Pubblicazione provvisoria in demo</span></div></div>
+
+<header class="copertina"><div class="wrap">
+<p class="occhiello">Report di risultato 2026 · Obiettivo intersettoriale n. 1</p>
 <h1>Valore Pubblico 4.0</h1>
-<p class="sub">Intelligenza artificiale e multimedialità inclusiva per la trasparenza e i servizi all’utenza</p>
+<p class="lead">Intelligenza artificiale e multimedialità inclusiva per la trasparenza e i servizi all’utenza.</p>
+<div class="kpi">
+<div><b>7</b><span>processi pilota mappati</span></div>
+<div><b>3</b><span>aree con prompt e FAQ</span></div>
+<div><b>19</b><span>video e audio divulgativi</span></div>
+<div><b>11</b><span>strutture coinvolte</span></div>
+</div>
+</div></header>
 
-<p>Obiettivo specifico intersettoriale n. 1 del PIAO 2026–2028, nella versione rimodulata dal 1° luglio 2026. Questa pagina riunisce i risultati, ordinati secondo i cinque indicatori della scheda.</p>
-<p><a href="scheda-piao.pdf">Scheda dell’obiettivo (PIAO 2026–2028, versione rimodulata)</a></p>
+<main id="contenuto"><div class="wrap">
 
-<nav aria-label="Indicatori">
-<ol>
-<li><a href="#ind1">Mappatura avanzata dei processi pilota</a></li>
-<li><a href="#ind2">Bussola normativa digitale e chatbot sull’IA</a></li>
-<li><a href="#ind3">Strumenti IA a supporto dei processi: prompt e FAQ</a></li>
-<li><a href="#ind4">Contenuti di multimedialità inclusiva</a></li>
-<li><a href="#ind5">Pubblicazione e restituzione dei risultati</a></li>
+<h2 class="sez">Come pesano gli indicatori</h2>
+<p class="sotto">I cinque indicatori della scheda rimodulata (PIAO 2026–2028) e il loro peso sul totale dell’obiettivo.</p>
+<div class="barra" role="img" aria-label="Pesi: mappatura 20%, Bussola 10%, prompt e FAQ 40%, multimedia 20%, pubblicazione 10%">
+<a href="#ind1" style="flex:20;background:var(--c1)">20%</a>
+<a href="#ind2" style="flex:10;background:var(--c2)">10%</a>
+<a href="#ind3" style="flex:40;background:var(--c3)">40%</a>
+<a href="#ind4" style="flex:20;background:var(--c4)">20%</a>
+<a href="#ind5" style="flex:10;background:var(--c5)">10%</a>
+</div>
+<ul class="legenda">
+<li><span class="pallino" style="background:var(--c1)"></span>1 · Mappatura dei processi pilota</li>
+<li><span class="pallino" style="background:var(--c2)"></span>2 · Bussola normativa e chatbot</li>
+<li><span class="pallino" style="background:var(--c3)"></span>3 · Prompt e FAQ</li>
+<li><span class="pallino" style="background:var(--c4)"></span>4 · Multimedialità inclusiva</li>
+<li><span class="pallino" style="background:var(--c5)"></span>5 · Pubblicazione dei risultati</li>
+</ul>
+
+<h2 class="sez">Le fasi</h2>
+<ol class="fasi">
+<li><time>1 gennaio – 31 luglio 2026</time>Selezione dei processi pilota e metodologia comune; mappatura avanzata per fasi</li>
+<li><time>1 gennaio – 30 novembre 2026</time>Bussola normativa digitale e dataset tematici</li>
+<li><time>1 agosto – 30 novembre 2026</time>Strumenti operativi: chatbot, prompt, FAQ e multimedialità inclusiva</li>
+<li><time>1 – 31 dicembre 2026</time>Pubblicazione dei risultati</li>
 </ol>
-<p><a href="#strutture">Strutture che partecipano all’obiettivo</a></p>
-</nav>
 
-<h2 id="ind1">1. Mappatura avanzata dei processi pilota <span class="peso">· peso 20%</span></h2>
-<p>Mappatura per fasi (input, attività, output, attori) dei processi pilota nei tre ambiti, con criticità e punti di innesto dell’IA.</p>
-<h3>Iter legislativo e documentazione</h3>
-<ul>
-<li><a href="assemblea-1.pdf">Iniziativa legislativa popolare – procedimento</a></li>
-<li><a href="assemblea-2.pdf">Iniziativa legislativa popolare – mappatura avanzata</a></li>
-</ul>
-<h3>Servizi al cittadino e trasparenza</h3>
-<ul>
-<li><a href="visite-mappatura.pdf">Visite guidate al Consiglio regionale – mappatura del processo</a></li>
-<li><a href="corecom-scheda-strumento.pdf">Co.Re.Com. – supporto all’istruttoria: scheda dello strumento</a></li>
-<li><a href="garanti-relazione-conclusiva.pdf">Garanti e Organismi – relazione conclusiva sul processo pilota</a></li>
-</ul>
-<h3>Nomine e designazioni, ciclo della performance</h3>
-<ul>
-<li><a href="area-13.pdf">Processo delle nomine e designazioni – mappatura</a></li>
-<li><a href="area-14.pdf">Processo del PIAO – mappatura</a></li>
-<li><a href="area-15.pdf">Relazione sui controlli (OIV) – mappatura del processo</a></li>
-<li><a href="area-16.pdf">Area istituzionale – report di conclusione delle fasi 1 e 2</a></li>
-<li><a href="area-report-istruttorio-oiv.pdf">Area istituzionale – report istruttorio per l’OIV</a></li>
-</ul>
+<h2 class="sez">Risultati per indicatore</h2>
+<p class="sotto">Per ogni indicatore: il riferimento della scheda, le evidenze pubblicate e i documenti consultabili.</p>
 
-<h2 id="ind2">2. Bussola normativa digitale e chatbot sull’IA <span class="peso">· peso 10%</span></h2>
-<p>Domande e risposte e schede di sintesi sulla normativa europea, statale e regionale in materia di intelligenza artificiale, compresa la legge regionale della Calabria.</p>
-<ul>
-<li><a href="bussola.pdf">Bussola normativa digitale – dossier integrato e allegati</a></li>
-<li><a href="repertorio.docx">Repertorio delle fonti (Word)</a></li>
-<li><a href="mappa.webp">Mappa delle aree tematiche</a></li>
+<section class="ind" id="ind1">
+<div><div class="num" style="color:var(--c1)">1</div><h3>Mappatura avanzata dei processi pilota</h3><span class="peso">Peso 20%</span></div>
+<div>
+<div class="riscontro"><div><small>Riferimento</small><b>almeno 3 processi</b></div><div class="ok"><small>Evidenze pubblicate</small><b>7 processi</b></div></div>
+<ul class="prodotti">
+<li><a href="assemblea-1.pdf">Iniziativa legislativa popolare – procedimento</a> <em>Segreteria Assemblea</em></li>
+<li><a href="assemblea-2.pdf">Iniziativa legislativa popolare – mappatura avanzata</a> <em>Segreteria Assemblea</em></li>
+<li><a href="visite-mappatura.pdf">Visite guidate</a> <em>Comunicazione istituzionale</em></li>
+<li><a href="corecom-scheda-strumento.pdf">Supporto all’istruttoria</a> <em>Co.Re.Com.</em></li>
+<li><a href="garanti-relazione-conclusiva.pdf">Relazione conclusiva sul processo pilota</a> <em>Garanti e Organismi</em></li>
+<li><a href="area-13.pdf">Nomine e designazioni</a> <em>Area istituzionale</em></li>
+<li><a href="area-14.pdf">Processo del PIAO</a> <em>Area istituzionale</em></li>
+<li><a href="area-15.pdf">Relazione sui controlli (OIV)</a> <em>Area istituzionale</em></li>
+<li><a href="area-16.pdf">Report di conclusione delle fasi 1 e 2</a> <em>Area istituzionale</em></li>
+<li><a href="area-report-istruttorio-oiv.pdf">Report istruttorio per l’OIV</a> <em>Area istituzionale</em></li>
 </ul>
-<p>Il prototipo di chatbot normativo (agente Copilot «Bussola IA Calabria») è attivo in ambiente di test, riservato al personale.</p>
+</div>
+</section>
 
-<h2 id="ind3">3. Strumenti IA a supporto dei processi: prompt e FAQ <span class="peso">· peso 40%</span></h2>
-<p>Pacchetti di prompt e FAQ validati per iter legislativo e documentazione, servizi al cittadino e utenza debole, ciclo della performance e nomine.</p>
-<h3>Iter legislativo e prerogative dei consiglieri</h3>
-<ul>
-<li><a href="assemblea.html">Segreteria Assemblea – iniziativa legislativa popolare: domande, risposte e strumenti</a></li>
-<li><a href="vademecum.pdf">Vademecum del consigliere regionale</a></li>
+<section class="ind" id="ind2">
+<div><div class="num" style="color:var(--c2)">2</div><h3>Bussola normativa digitale e chatbot sull’IA</h3><span class="peso">Peso 10%</span></div>
+<div>
+<div class="riscontro"><div><small>Riferimento</small><b>Q&amp;A e prototipo</b></div><div class="ok"><small>Evidenze pubblicate</small><b>dossier e fonti</b></div></div>
+<ul class="prodotti">
+<li><a href="bussola.pdf">Bussola normativa digitale – dossier integrato</a> <em>PDF</em></li>
+<li><a href="repertorio.docx">Repertorio delle fonti</a> <em>Word</em></li>
+<li><a href="mappa.webp">Mappa delle aree tematiche</a> <em>Immagine</em></li>
 </ul>
-<h3>Servizi al cittadino e utenza debole</h3>
-<ul>
-<li><a href="corecom-istruzioni-assistenti.pdf">Co.Re.Com. – istruzioni dell’assistente virtuale (sette servizi)</a></li>
-<li><a href="corecom-nota-privacy-ai-act.pdf">Co.Re.Com. – nota su protezione dei dati e AI Act</a></li>
-<li><a href="garanti-prompt.pdf">Garanti e Organismi – prompt</a></li>
-<li><a href="garanti-qa-copilot.pdf">Garanti e Organismi – domande e risposte per i cittadini sull’IA (Copilot)</a></li>
-<li><a href="garanti-qa-notebooklm.pdf">Garanti e Organismi – domande e risposte (NotebookLM)</a></li>
-<li><a href="garanti-dataset-json.pdf">Garanti e Organismi – dataset strutturato</a></li>
-<li><a href="modulo-garante.pdf">Garante delle persone detenute – modulo di richiesta di intervento</a></li>
-<li><a href="visite.html">Visite guidate – domande e risposte, audio e video</a></li>
-</ul>
-<h3>Nomine e ciclo della performance</h3>
-<ul>
-<li><a href="area-17.pdf">Area istituzionale – domande e risposte con l’agente Copilot</a></li>
-<li><a href="area-20.pdf">Area istituzionale – domande e risposte con NotebookLM</a></li>
-<li><a href="area-qa-nomine.pdf">Nomine e designazioni – domande e risposte</a></li>
-<li><a href="area-dataset-nomine.pdf">Nomine e designazioni – dataset normativo</a></li>
-<li><a href="area-qa-relazione-oiv.pdf">Relazione sui controlli (OIV) – domande e risposte</a></li>
-<li><a href="area-dataset-piao.pdf">PIAO – dataset</a></li>
-</ul>
+<p class="avviso">Il prototipo di chatbot normativo, l’agente Copilot «Bussola IA Calabria», è attivo in ambiente di test ed è riservato al personale.</p>
+</div>
+</section>
 
-<h2 id="ind4">4. Contenuti di multimedialità inclusiva <span class="peso">· peso 20%</span></h2>
-<p>Video e audio che spiegano in linguaggio semplice leggi, servizi e procedure.</p>
-<h3>Turismo e aree protette</h3>
-<p>Cinque percorsi divulgativi ricavati da una raccolta di 24 leggi regionali (Settori Commissioni e Area legislativa).</p>
-<ul>
-<li>Governance e promozione turistica: <a href="turismo-1.mp4">video</a> · <a href="copione-1.docx">copione</a></li>
-<li>Ospitalità: <a href="turismo-2.mp4">video</a> · <a href="copione-2.docx">copione</a></li>
-<li>Turismo esperienziale: <a href="turismo-3.mp4">video</a> · <a href="copione-3.docx">copione</a></li>
-<li>Parchi marini: <a href="turismo-4.mp4">video</a> · <a href="copione-4.docx">copione</a></li>
-<li>Parchi e riserve naturali: <a href="turismo-5.mp4">video</a> · <a href="copione-5.docx">copione</a></li>
+<section class="ind" id="ind3">
+<div><div class="num" style="color:var(--c3)">3</div><h3>Strumenti IA: prompt e FAQ</h3><span class="peso">Peso 40%</span></div>
+<div>
+<div class="riscontro"><div><small>Riferimento</small><b>almeno 3 aree</b></div><div class="ok"><small>Evidenze pubblicate</small><b>3 aree</b></div></div>
+<ul class="prodotti">
+<li><a href="assemblea.html">Iniziativa legislativa popolare: domande e risposte</a> <em>Iter legislativo</em></li>
+<li><a href="vademecum.pdf">Vademecum del consigliere regionale</a> <em>Iter legislativo</em></li>
+<li><a href="corecom-istruzioni-assistenti.pdf">Istruzioni dell’assistente virtuale</a> <em>Co.Re.Com.</em></li>
+<li><a href="corecom-nota-privacy-ai-act.pdf">Protezione dei dati e AI Act</a> <em>Co.Re.Com.</em></li>
+<li><a href="garanti-qa-copilot.pdf">Domande e risposte per i cittadini sull’IA</a> <em>Garanti e Organismi</em></li>
+<li><a href="garanti-qa-notebooklm.pdf">Domande e risposte con NotebookLM</a> <em>Garanti e Organismi</em></li>
+<li><a href="garanti-prompt.pdf">Prompt utilizzati</a> <em>Garanti e Organismi</em></li>
+<li><a href="garanti-dataset-json.pdf">Dataset strutturato</a> <em>Garanti e Organismi</em></li>
+<li><a href="modulo-garante.pdf">Modulo di richiesta al Garante dei detenuti</a> <em>Garanti e Organismi</em></li>
+<li><a href="visite.html">Visite guidate: domande e risposte</a> <em>Comunicazione istituzionale</em></li>
+<li><a href="area-17.pdf">Domande e risposte con l’agente Copilot</a> <em>Area istituzionale</em></li>
+<li><a href="area-20.pdf">Domande e risposte con NotebookLM</a> <em>Area istituzionale</em></li>
+<li><a href="area-qa-nomine.pdf">Nomine – domande e risposte</a> <em>Area istituzionale</em></li>
+<li><a href="area-dataset-nomine.pdf">Nomine – dataset normativo</a> <em>Area istituzionale</em></li>
+<li><a href="area-qa-relazione-oiv.pdf">Relazione sui controlli – domande e risposte</a> <em>Area istituzionale</em></li>
+<li><a href="area-dataset-piao.pdf">PIAO – dataset</a> <em>Area istituzionale</em></li>
 </ul>
-<h3>Servizi del Co.Re.Com.</h3>
-<ul>
-<li><a href="corecom-0.mp4">Le definizioni essenziali</a></li>
-<li><a href="corecom-1.mp4">Dietro gli schermi locali – il monitoraggio delle tv locali</a></li>
-<li><a href="corecom-2.mp4">Guida ai concorsi di Media Education</a></li>
-<li><a href="corecom-3.mp4">Guida tecnica al ROCP</a></li>
-<li><a href="corecom-4.mp4">Par condicio – le regole</a></li>
-<li><a href="corecom-5.mp4">Procedura d’urgenza (formulario GU5)</a></li>
-<li><a href="corecom-6.mp4">Tentativo obbligatorio di conciliazione</a></li>
-</ul>
-<h3>Visite guidate</h3>
-<ul>
-<li><a href="visite.html">Audio e video sulle visite guidate al Consiglio regionale</a></li>
-</ul>
+</div>
+</section>
 
-<h2 id="ind5">5. Pubblicazione e restituzione dei risultati <span class="peso">· peso 10%</span></h2>
+<section class="ind" id="ind4">
+<div><div class="num" style="color:var(--c4)">4</div><h3>Contenuti di multimedialità inclusiva</h3><span class="peso">Peso 20%</span></div>
+<div>
+<div class="riscontro"><div><small>Riferimento</small><b>almeno 5 contenuti</b></div><div class="ok"><small>Evidenze pubblicate</small><b>19 contenuti</b></div></div>
+<ul class="prodotti">
+<li><a href="turismo-1.mp4">Governance e promozione turistica</a> <em>video · <a href="copione-1.docx">copione</a></em></li>
+<li><a href="turismo-2.mp4">Ospitalità</a> <em>video · <a href="copione-2.docx">copione</a></em></li>
+<li><a href="turismo-3.mp4">Turismo esperienziale</a> <em>video · <a href="copione-3.docx">copione</a></em></li>
+<li><a href="turismo-4.mp4">Parchi marini</a> <em>video · <a href="copione-4.docx">copione</a></em></li>
+<li><a href="turismo-5.mp4">Parchi e riserve naturali</a> <em>video · <a href="copione-5.docx">copione</a></em></li>
+<li><a href="corecom-0.mp4">Le definizioni essenziali</a> <em>video · Co.Re.Com.</em></li>
+<li><a href="corecom-1.mp4">Dietro gli schermi locali</a> <em>video · Co.Re.Com.</em></li>
+<li><a href="corecom-2.mp4">Guida ai concorsi di Media Education</a> <em>video · Co.Re.Com.</em></li>
+<li><a href="corecom-3.mp4">Guida tecnica al ROCP</a> <em>video · Co.Re.Com.</em></li>
+<li><a href="corecom-4.mp4">Par condicio – le regole</a> <em>video · Co.Re.Com.</em></li>
+<li><a href="corecom-5.mp4">Procedura d’urgenza (GU5)</a> <em>video · Co.Re.Com.</em></li>
+<li><a href="corecom-6.mp4">Tentativo obbligatorio di conciliazione</a> <em>video · Co.Re.Com.</em></li>
+<li><a href="visite.html">Visite guidate: 5 video e 2 audio</a> <em>Comunicazione istituzionale</em></li>
+</ul>
+</div>
+</section>
+
+<section class="ind" id="ind5">
+<div><div class="num" style="color:var(--c5)">5</div><h3>Pubblicazione e restituzione dei risultati</h3><span class="peso">Peso 10%</span></div>
+<div>
 <p>Questa pagina è la sezione dedicata alla sintesi dei risultati: processi mappati, strumenti sviluppati e prodotti multimediali.</p>
+<p><a href="scheda-piao.pdf">Scheda dell’obiettivo (PIAO 2026–2028, versione rimodulata)</a></p>
+</div>
+</section>
 
-<h2 id="strutture">Strutture che partecipano all’obiettivo</h2>
-<p>Dalla scheda rimodulata del PIAO 2026–2028. Il peso è quello dell’obiettivo per ciascuna struttura.</p>
-<div class="tab">
-<table>
+<h2 class="sez" id="strutture">Le strutture</h2>
+<p class="sotto">Undici strutture partecipano all’obiettivo. La barra indica il peso dell’obiettivo per ciascuna.</p>
+<div class="tab"><table>
 <thead><tr><th>Struttura</th><th><abbr title="Coordinamento">Coord.</abbr></th><th><abbr title="Grado di partecipazione">Partec.</abbr></th><th>Peso</th></tr></thead>
 <tbody>
-<tr><td>Segretariato generale</td><td>No</td><td class="n">9%</td><td class="n">10%</td></tr>
-<tr><td>Ufficio di Gabinetto</td><td>No</td><td class="n">9%</td><td class="n">100%</td></tr>
-<tr><td>Settore Commissioni Quarta e Sesta e Commissione contro il fenomeno della ’ndrangheta, della corruzione e dell’illegalità diffusa</td><td>No</td><td class="n">10%</td><td class="n">100%</td></tr>
-<tr><td>Co.Re.Com. – Settore Assistenza Organi istituzionali, Affari generali e legali, Ufficio Media Education, Osservatorio Media e Minori e Cittadinanza digitale</td><td>No</td><td class="n">9%</td><td class="n">100%</td></tr>
-<tr><td>Area istituzionale</td><td>No</td><td class="n">9%</td><td class="n">100%</td></tr>
-<tr><td>Area legislativa</td><td>No</td><td class="n">9%</td><td class="n">70%</td></tr>
-<tr><td>Settore Commissioni Prima, Terza e Quinta</td><td>No</td><td class="n">9%</td><td class="n">100%</td></tr>
-<tr><td>Settore Commissione Seconda e Commissione speciale di Vigilanza</td><td><strong>Sì</strong></td><td class="n">9%</td><td class="n">100%</td></tr>
-<tr><td>Settore Comunicazione istituzionale</td><td>No</td><td class="n">9%</td><td class="n">70%</td></tr>
-<tr><td>Settore Assistenza ai Garanti e Organismi</td><td>No</td><td class="n">9%</td><td class="n">30%</td></tr>
-<tr><td>Settore Segreteria Assemblea</td><td>No</td><td class="n">9%</td><td class="n">40%</td></tr>
-</tbody>
-</table>
-</div>
-</main>
-<footer>
-<p>Coordinamento: Settore Commissione Seconda e Commissione speciale di Vigilanza.<br>
-Riferimento: PIAO 2026–2028 del Consiglio regionale della Calabria, obiettivo specifico intersettoriale n. 1, scheda rimodulata (pp. 24–28).<br>
-Pagina aggiornata al 10 dicembre 2026.</p>
-</footer>
+<tr><td>Segretariato generale</td><td>No</td><td class="n">9%</td><td class="n"><span class="mini" style="width:.4rem"></span>10%</td></tr>
+<tr><td>Ufficio di Gabinetto</td><td>No</td><td class="n">9%</td><td class="n"><span class="mini" style="width:4rem"></span>100%</td></tr>
+<tr><td>Settore Commissioni Quarta e Sesta e Commissione contro il fenomeno della ’ndrangheta, della corruzione e dell’illegalità diffusa</td><td>No</td><td class="n">10%</td><td class="n"><span class="mini" style="width:4rem"></span>100%</td></tr>
+<tr><td>Co.Re.Com. – Settore Assistenza Organi istituzionali, Affari generali e legali, Ufficio Media Education, Osservatorio Media e Minori e Cittadinanza digitale</td><td>No</td><td class="n">9%</td><td class="n"><span class="mini" style="width:4rem"></span>100%</td></tr>
+<tr><td>Area istituzionale</td><td>No</td><td class="n">9%</td><td class="n"><span class="mini" style="width:4rem"></span>100%</td></tr>
+<tr><td>Area legislativa</td><td>No</td><td class="n">9%</td><td class="n"><span class="mini" style="width:2.8rem"></span>70%</td></tr>
+<tr><td>Settore Commissioni Prima, Terza e Quinta</td><td>No</td><td class="n">9%</td><td class="n"><span class="mini" style="width:4rem"></span>100%</td></tr>
+<tr><td>Settore Commissione Seconda e Commissione speciale di Vigilanza</td><td><span class="si">Sì</span></td><td class="n">9%</td><td class="n"><span class="mini" style="width:4rem"></span>100%</td></tr>
+<tr><td>Settore Comunicazione istituzionale</td><td>No</td><td class="n">9%</td><td class="n"><span class="mini" style="width:2.8rem"></span>70%</td></tr>
+<tr><td>Settore Assistenza ai Garanti e Organismi</td><td>No</td><td class="n">9%</td><td class="n"><span class="mini" style="width:1.2rem"></span>30%</td></tr>
+<tr><td>Settore Segreteria Assemblea</td><td>No</td><td class="n">9%</td><td class="n"><span class="mini" style="width:1.6rem"></span>40%</td></tr>
+</tbody></table></div>
+
+<p class="avviso">Le evidenze indicano i materiali pubblicati in questa pagina. La valutazione del raggiungimento dei target spetta all’Organismo Indipendente di Valutazione.</p>
+</div></main>
+
+<footer><div class="wrap">
+<p>Consiglio regionale della Calabria · Obiettivo specifico intersettoriale n. 1, PIAO 2026–2028, scheda rimodulata (pp. 24–28).<br>
+Coordinamento: Settore Commissione Seconda e Commissione speciale di Vigilanza · Pagina aggiornata al 10 dicembre 2026 · Pubblicazione provvisoria in demo.</p>
+</div></footer>
 </body>
 </html>
