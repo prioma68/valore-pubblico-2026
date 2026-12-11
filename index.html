@@ -38,17 +38,23 @@ h2.sez{font-size:1.7rem;margin:3rem 0 .4rem}
 .fasi li{position:relative;padding:0 0 1.1rem 1.4rem}
 .fasi li::before{content:"";position:absolute;left:-.55rem;top:.35rem;width:.8rem;height:.8rem;border-radius:50%;background:#fff;border:3px solid var(--blu)}
 .fasi time{display:block;font-size:.85rem;font-weight:700;color:var(--blu)}
-.ind{border-top:1px solid var(--bordo);padding:2rem 0 1rem;display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:1.5rem 2.5rem}
+.ind{border-top:1px solid var(--bordo);padding:2rem 0 1rem}
+.ind .testa{display:flex;align-items:center;gap:1.1rem;margin-bottom:1.1rem}
 .ind .num{font-size:3.2rem;font-weight:700;line-height:1}
-.ind h3{font-size:1.3rem;line-height:1.25;margin:.3rem 0 .5rem}
+.ind h3{font-size:1.3rem;line-height:1.25;margin:0 0 .2rem}
 .ind .peso{font-size:.9rem;color:var(--grigio)}
-.riscontro{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.8rem;margin-bottom:1rem}
-.riscontro div{background:var(--chiaro);border-radius:4px;padding:.7rem .9rem}
-.riscontro small{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--grigio);font-weight:700}
-.riscontro b{font-size:1.5rem;line-height:1.2}
-.riscontro .ok b{color:var(--verde)}
-.riscontro span{display:block;font-size:.9rem;color:var(--grigio);line-height:1.35;margin-top:.2rem}
-.prodotti{margin:0;padding:0;list-style:none;columns:2 18rem;column-gap:2rem}
+.confronto{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1.5rem 2rem;align-items:start}
+.chiede{background:var(--chiaro);border-radius:4px;padding:1rem 1.2rem;font-size:.97rem}
+.chiede p{margin:0 0 .6rem}
+.chiede .soglia{margin:.8rem 0 0;font-weight:700;color:var(--notte)}
+.fatto{border-left:4px solid var(--verde);padding:.1rem 0 .1rem 1.2rem}
+.etich{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--grigio);font-weight:700;margin-bottom:.5rem}
+.aree{margin:.2rem 0 0;padding-left:1.3rem}
+.aree li{margin:.15rem 0}
+.fatto .sintesi{margin:0 0 .6rem;color:var(--grigio)}
+.fatto .sintesi b{display:block;font-size:1.5rem;line-height:1.2;color:var(--verde)}
+.fatto h4{font-size:.95rem;margin:1.1rem 0 .2rem;color:var(--notte)}
+.prodotti{margin:0;padding:0;list-style:none}
 .prodotti li{break-inside:avoid;padding:.35rem 0;border-bottom:1px dotted var(--bordo);font-size:.96rem}
 .prodotti em{font-style:normal;color:var(--grigio);font-size:.85rem}
 .tab{overflow-x:auto;margin:1rem 0 2rem}
@@ -60,7 +66,7 @@ td.n{text-align:right;white-space:nowrap}
 .si{background:var(--blu);color:#fff;padding:.05rem .45rem;border-radius:3px;font-weight:700}
 .avviso{font-size:.88rem;color:var(--grigio);border-left:3px solid var(--bordo);padding-left:.8rem}
 footer{background:var(--chiaro);margin-top:3rem;padding:1.8rem 0;font-size:.92rem;color:var(--grigio)}
-@media (max-width:44rem){.ind{grid-template-columns:1fr;gap:.5rem}.ind .num{font-size:2.4rem}body{font-size:17px}table{font-size:.82rem}th,td{padding:.4rem .35rem}.barra a{font-size:.75rem;min-width:1.8rem}}
+@media (max-width:44rem){.confronto{grid-template-columns:1fr}.ind .num{font-size:2.4rem}body{font-size:17px}table{font-size:.82rem}th,td{padding:.4rem .35rem}.barra a{font-size:.75rem;min-width:1.8rem}}
 </style>
 </head>
 <body>
@@ -107,12 +113,16 @@ footer{background:var(--chiaro);margin-top:3rem;padding:1.8rem 0;font-size:.92re
 </ol>
 
 <h2 class="sez">Risultati per indicatore</h2>
-<p class="sotto">Per ogni indicatore: il riferimento della scheda, le evidenze pubblicate e i documenti consultabili.</p>
+<p class="sotto">Per ogni indicatore: a sinistra il testo della scheda rimodulata, a destra quanto realizzato con i documenti consultabili. Il testo completo è nella <a target="_blank" rel="noopener" href="scheda-piao.pdf">scheda dell’obiettivo (PIAO 2026–2028)</a>.</p>
 
 <section class="ind" id="ind1">
-<div><div class="num" style="color:var(--c1)">1</div><h3>Mappatura avanzata dei processi pilota</h3><span class="peso">Peso 20%</span></div>
-<div>
-<div class="riscontro"><div><small>Cosa chiede la scheda</small><b>3 processi</b><span>almeno, con mappatura avanzata per fasi</span></div><div class="ok"><small>Cosa abbiamo realizzato</small><b>7 processi</b><span>mappati e pubblicati</span></div></div>
+<div class="testa"><div class="num" style="color:var(--c1)">1</div><div><h3>Mappatura avanzata dei processi pilota</h3><span class="peso">Peso 20%</span></div></div>
+<div class="confronto">
+<div class="chiede"><span class="etich">Cosa chiede la scheda</span>
+<p>Completamento della mappatura per fasi dei processi selezionati nei tre ambiti (iter legis e documentazione; servizi al cittadino e trasparenza; nomine e designazioni, performance), con report approvati che evidenzino criticità e punti di innesto dell’IA.</p>
+<p class="soglia">Evidenza minima: mappatura integrata di almeno 3 processi.</p></div>
+<div class="fatto"><span class="etich">Cosa abbiamo realizzato</span>
+<p class="sintesi"><b>7 processi</b> mappati e pubblicati</p>
 <ul class="prodotti">
 <li><a target="_blank" rel="noopener" href="assemblea-1.pdf">Iniziativa legislativa popolare – procedimento</a> <em>Segreteria Assemblea</em></li>
 <li><a target="_blank" rel="noopener" href="assemblea-2.pdf">Iniziativa legislativa popolare – mappatura avanzata</a> <em>Segreteria Assemblea</em></li>
@@ -124,59 +134,83 @@ footer{background:var(--chiaro);margin-top:3rem;padding:1.8rem 0;font-size:.92re
 <li><a target="_blank" rel="noopener" href="area-15.pdf">Relazione sui controlli (OIV)</a> <em>Area istituzionale</em></li>
 <li><a target="_blank" rel="noopener" href="area-16.pdf">Report di conclusione delle fasi 1 e 2</a> <em>Area istituzionale</em></li>
 <li><a target="_blank" rel="noopener" href="area-report-istruttorio-oiv.pdf">Report istruttorio per l’OIV</a> <em>Area istituzionale</em></li>
-</ul>
+</ul></div>
 </div>
 </section>
 
 <section class="ind" id="ind2">
-<div><div class="num" style="color:var(--c2)">2</div><h3>Bussola normativa digitale e chatbot sull’IA</h3><span class="peso">Peso 10%</span></div>
-<div>
-<div class="riscontro"><div><small>Cosa chiede la scheda</small><b>Bussola e chatbot</b><span>Bussola normativa digitale e prototipo di chatbot sull’IA</span></div><div class="ok"><small>Cosa abbiamo realizzato</small><b>Bussola interattiva</b><span>mappa A–G, 19 fonti, 20 domande e risposte; chatbot NotebookLM e agente Copilot in test</span></div></div>
+<div class="testa"><div class="num" style="color:var(--c2)">2</div><div><h3>Bussola normativa digitale e chatbot sull’IA</h3><span class="peso">Peso 10%</span></div></div>
+<div class="confronto">
+<div class="chiede"><span class="etich">Cosa chiede la scheda</span>
+<p>Predisposizione di un set strutturato di domande e risposte e di schede di sintesi su normativa UE, statale e regionale (inclusa la legge regionale Calabria sull’IA) e rilascio di un prototipo di chatbot normativo operativo in ambiente di test.</p></div>
+<div class="fatto"><span class="etich">Cosa abbiamo realizzato</span>
+<p class="sintesi"><b>Bussola interattiva</b> mappa delle aree A–G, 19 fonti e 20 domande e risposte</p>
 <ul class="prodotti">
-<li><a href="bussola.html"><b>Bussola interattiva: mappa A–G, 19 fonti e 20 domande e risposte</b></a> <em>Pagina</em></li>
+<li><a href="bussola.html"><b>Bussola interattiva</b></a> <em>Pagina</em></li>
 <li><a target="_blank" rel="noopener" href="bussola.pdf">Bussola normativa digitale – dossier integrato</a> <em>PDF</em></li>
 <li><a target="_blank" rel="noopener" href="repertorio.docx">Repertorio delle fonti</a> <em>Word</em></li>
 <li><a target="_blank" rel="noopener" href="mappa.webp">Mappa delle aree tematiche</a> <em>Immagine</em></li>
 </ul>
-<p class="avviso">Il prototipo di chatbot normativo, l’agente Copilot «Bussola IA Calabria», è attivo in ambiente di test ed è riservato al personale.</p>
+<p class="avviso">Chatbot normativo: il quaderno NotebookLM è raggiungibile dalla Bussola; l’agente Copilot «Bussola IA Calabria» è attivo in ambiente di test ed è riservato al personale.</p></div>
 </div>
 </section>
 
 <section class="ind" id="ind3">
-<div><div class="num" style="color:var(--c3)">3</div><h3>Strumenti IA: prompt e FAQ</h3><span class="peso">Peso 40%</span></div>
-<div>
-<div class="riscontro"><div><small>Cosa chiede la scheda</small><b>3 aree</b><span>almeno, con prompt e FAQ</span></div><div class="ok"><small>Cosa abbiamo realizzato</small><b>3 aree</b><span>prompt, FAQ e dataset prodotti dalle strutture</span></div></div>
+<div class="testa"><div class="num" style="color:var(--c3)">3</div><div><h3>Strumenti IA: prompt e FAQ</h3><span class="peso">Peso 40%</span></div></div>
+<div class="confronto">
+<div class="chiede"><span class="etich">Cosa chiede la scheda</span>
+<p>Elaborazione e validazione di un pacchetto di prompt e FAQ a supporto di almeno tre aree:</p>
+<ol class="aree"><li>iter legis e patrimonio documentale;</li><li>servizi al cittadino e utenza debole;</li><li>ciclo della performance e nomine di competenza degli Organi consiliari.</li></ol></div>
+<div class="fatto"><span class="etich">Cosa abbiamo realizzato</span>
+<p class="sintesi"><b>3 aree su 3</b> con prompt, FAQ e dataset</p>
+<h4>1 · Iter legis e patrimonio documentale</h4>
 <ul class="prodotti">
-<li><a href="assemblea.html">Iniziativa legislativa popolare: domande e risposte</a> <em>Iter legislativo</em></li>
-<li><a target="_blank" rel="noopener" href="vademecum.pdf">Vademecum del consigliere regionale</a> <em>Iter legislativo</em></li>
-<li><a target="_blank" rel="noopener" href="corecom-istruzioni-assistenti.pdf">Istruzioni dell’assistente virtuale</a> <em>Co.Re.Com.</em></li>
-<li><a target="_blank" rel="noopener" href="corecom-nota-privacy-ai-act.pdf">Protezione dei dati e AI Act</a> <em>Co.Re.Com.</em></li>
+<li><a href="assemblea.html">Iniziativa legislativa popolare: domande e risposte</a> <em>Segreteria Assemblea</em></li>
+<li><a target="_blank" rel="noopener" href="vademecum.pdf">Vademecum del consigliere regionale</a> <em>Prerogative dei consiglieri</em></li>
+</ul>
+<h4>2 · Servizi al cittadino e utenza debole</h4>
+<ul class="prodotti">
 <li><a target="_blank" rel="noopener" href="garanti-qa-copilot.pdf">Domande e risposte per i cittadini sull’IA</a> <em>Garanti e Organismi</em></li>
 <li><a target="_blank" rel="noopener" href="garanti-qa-notebooklm.pdf">Domande e risposte con NotebookLM</a> <em>Garanti e Organismi</em></li>
 <li><a target="_blank" rel="noopener" href="garanti-prompt.pdf">Prompt utilizzati</a> <em>Garanti e Organismi</em></li>
 <li><a target="_blank" rel="noopener" href="garanti-dataset-json.pdf">Dataset strutturato</a> <em>Garanti e Organismi</em></li>
 <li><a target="_blank" rel="noopener" href="modulo-garante.pdf">Modulo di richiesta al Garante dei detenuti</a> <em>Garanti e Organismi</em></li>
+<li><a target="_blank" rel="noopener" href="corecom-istruzioni-assistenti.pdf">Istruzioni dell’assistente virtuale</a> <em>Co.Re.Com.</em></li>
+<li><a target="_blank" rel="noopener" href="corecom-nota-privacy-ai-act.pdf">Protezione dei dati e AI Act</a> <em>Co.Re.Com.</em></li>
 <li><a href="visite.html">Visite guidate: domande e risposte</a> <em>Comunicazione istituzionale</em></li>
-<li><a target="_blank" rel="noopener" href="area-17.pdf">Domande e risposte con l’agente Copilot</a> <em>Area istituzionale</em></li>
-<li><a target="_blank" rel="noopener" href="area-20.pdf">Domande e risposte con NotebookLM</a> <em>Area istituzionale</em></li>
+</ul>
+<h4>3 · Ciclo della performance e nomine</h4>
+<ul class="prodotti">
 <li><a target="_blank" rel="noopener" href="area-qa-nomine.pdf">Nomine – domande e risposte</a> <em>Area istituzionale</em></li>
 <li><a target="_blank" rel="noopener" href="area-dataset-nomine.pdf">Nomine – dataset normativo</a> <em>Area istituzionale</em></li>
 <li><a target="_blank" rel="noopener" href="area-qa-relazione-oiv.pdf">Relazione sui controlli – domande e risposte</a> <em>Area istituzionale</em></li>
 <li><a target="_blank" rel="noopener" href="area-dataset-piao.pdf">PIAO – dataset</a> <em>Area istituzionale</em></li>
-</ul>
+<li><a target="_blank" rel="noopener" href="area-17.pdf">Domande e risposte con l’agente Copilot</a> <em>Area istituzionale</em></li>
+<li><a target="_blank" rel="noopener" href="area-20.pdf">Domande e risposte con NotebookLM</a> <em>Area istituzionale</em></li>
+</ul></div>
 </div>
 </section>
 
 <section class="ind" id="ind4">
-<div><div class="num" style="color:var(--c4)">4</div><h3>Contenuti di multimedialità inclusiva</h3><span class="peso">Peso 20%</span></div>
-<div>
-<div class="riscontro"><div><small>Cosa chiede la scheda</small><b>5 contenuti</b><span>multimediali, almeno</span></div><div class="ok"><small>Cosa abbiamo realizzato</small><b>22 contenuti</b><span>video, audio e guide illustrate</span></div></div>
+<div class="testa"><div class="num" style="color:var(--c4)">4</div><div><h3>Contenuti di multimedialità inclusiva</h3><span class="peso">Peso 20%</span></div></div>
+<div class="confronto">
+<div class="chiede"><span class="etich">Cosa chiede la scheda</span>
+<p>Realizzazione di un set minimo di contenuti multimediali (podcast, videocast, pillole video) che traducano in linguaggio semplice atti, bandi o temi di interesse pubblico collegati ai processi dell’obiettivo, con attenzione specifica all’utenza debole.</p>
+<p>Ambiti indicati dalla scheda:</p>
+<ol class="aree"><li>legislazione del turismo regionale;</li><li>media education e diritti nel settore delle comunicazioni;</li><li>accessibilità dei servizi per visitatori e cittadini.</li></ol>
+<p class="soglia">Evidenza minima: almeno 5 contenuti multimediali inclusivi.</p></div>
+<div class="fatto"><span class="etich">Cosa abbiamo realizzato</span>
+<p class="sintesi"><b>22 contenuti</b> video, audio e guide illustrate</p>
+<h4>1 · Legislazione del turismo regionale</h4>
 <ul class="prodotti">
 <li><a target="_blank" rel="noopener" href="turismo-1.mp4">Governance e promozione turistica</a> <em>video · <a target="_blank" rel="noopener" href="copione-1.docx">copione</a></em></li>
 <li><a target="_blank" rel="noopener" href="turismo-2.mp4">Ospitalità</a> <em>video · <a target="_blank" rel="noopener" href="copione-2.docx">copione</a></em></li>
 <li><a target="_blank" rel="noopener" href="turismo-3.mp4">Turismo esperienziale</a> <em>video · <a target="_blank" rel="noopener" href="copione-3.docx">copione</a></em></li>
 <li><a target="_blank" rel="noopener" href="turismo-4.mp4">Parchi marini</a> <em>video · <a target="_blank" rel="noopener" href="copione-4.docx">copione</a></em></li>
 <li><a target="_blank" rel="noopener" href="turismo-5.mp4">Parchi e riserve naturali</a> <em>video · <a target="_blank" rel="noopener" href="copione-5.docx">copione</a></em></li>
+</ul>
+<h4>2 · Media education e diritti nelle comunicazioni</h4>
+<ul class="prodotti">
 <li><a target="_blank" rel="noopener" href="corecom-0.mp4">Le definizioni essenziali</a> <em>video · Co.Re.Com.</em></li>
 <li><a target="_blank" rel="noopener" href="corecom-1.mp4">Dietro gli schermi locali</a> <em>video · Co.Re.Com.</em></li>
 <li><a target="_blank" rel="noopener" href="corecom-2.mp4">Guida ai concorsi di Media Education</a> <em>video · Co.Re.Com.</em></li>
@@ -184,18 +218,29 @@ footer{background:var(--chiaro);margin-top:3rem;padding:1.8rem 0;font-size:.92re
 <li><a target="_blank" rel="noopener" href="corecom-4.mp4">Par condicio – le regole</a> <em>video · Co.Re.Com.</em></li>
 <li><a target="_blank" rel="noopener" href="corecom-5.mp4">Procedura d’urgenza (GU5)</a> <em>video · Co.Re.Com.</em></li>
 <li><a target="_blank" rel="noopener" href="corecom-6.mp4">Tentativo obbligatorio di conciliazione</a> <em>video · Co.Re.Com.</em></li>
+</ul>
+<h4>3 · Accessibilità dei servizi per visitatori e cittadini</h4>
+<ul class="prodotti">
 <li><a href="visite.html">Visite guidate: 5 video e 2 audio</a> <em>Comunicazione istituzionale</em></li>
 <li><a href="cerimoniale.html">Il cerimoniale istituzionale: video, audio e guida illustrata</a> <em>Comunicazione istituzionale</em></li>
-</ul>
+</ul></div>
 </div>
 </section>
 
 <section class="ind" id="ind5">
-<div><div class="num" style="color:var(--c5)">5</div><h3>Pubblicazione e restituzione dei risultati</h3><span class="peso">Peso 10%</span></div>
-<div>
-<div class="riscontro"><div><small>Cosa chiede la scheda</small><b>Pubblicazione</b><span>dei risultati e restituzione</span></div><div class="ok"><small>Cosa abbiamo realizzato</small><b>Sito online</b><span>questa pagina e le pagine di approfondimento</span></div></div>
-<p>Questa pagina è la sezione dedicata alla sintesi dei risultati: processi mappati, strumenti sviluppati e prodotti multimediali.</p>
-<p><a target="_blank" rel="noopener" href="scheda-piao.pdf">Scheda dell’obiettivo (PIAO 2026–2028, versione rimodulata)</a></p>
+<div class="testa"><div class="num" style="color:var(--c5)">5</div><div><h3>Pubblicazione e restituzione dei risultati</h3><span class="peso">Peso 10%</span></div></div>
+<div class="confronto">
+<div class="chiede"><span class="etich">Cosa chiede la scheda</span>
+<p>Aggiornamento di una sezione dedicata sul sito o su altra area comunicativa istituzionale con la sintesi dei risultati (processi mappati, strumenti sviluppati, prodotti multimediali) e realizzazione di almeno un momento formale di restituzione interna (nota, report o presentazione).</p></div>
+<div class="fatto"><span class="etich">Cosa abbiamo realizzato</span>
+<p class="sintesi"><b>Sito online</b> questa pagina e le pagine di approfondimento</p>
+<ul class="prodotti">
+<li><a href="bussola.html">Bussola normativa sull’IA</a> <em>Pagina</em></li>
+<li><a href="assemblea.html">Iniziativa legislativa popolare</a> <em>Pagina</em></li>
+<li><a href="visite.html">Visite guidate</a> <em>Pagina</em></li>
+<li><a href="cerimoniale.html">Il cerimoniale istituzionale</a> <em>Pagina</em></li>
+</ul>
+<p class="avviso">Restituzione interna (nota, report o presentazione): da completare entro il 31 dicembre 2026.</p></div>
 </div>
 </section>
 
