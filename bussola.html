@@ -99,6 +99,15 @@ h2#avvertenze{font-size:.95rem;text-transform:uppercase;letter-spacing:.05em;col
 .doc{list-style:none;padding:0;margin:.6rem 0}
 .doc li{padding:.45rem 0;border-bottom:1px solid var(--bordo)}
 .doc em{color:var(--grigio);font-style:normal;font-size:.88rem;margin-left:.4rem}
+.output{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem;margin:1.2rem 0 .4rem}
+.output a{display:block;border:1px solid var(--bordo);border-left:5px solid var(--blu);border-radius:4px;padding:.8rem 1rem;text-decoration:none;color:var(--notte);font-weight:600}
+.output a:hover{border-color:var(--blu)}
+.output b{display:block;font-size:2rem;line-height:1;color:var(--blu)}
+.output small{display:block;font-weight:400;color:var(--grigio);font-size:.86rem;margin-top:.2rem}
+h4.liv{margin:1rem 0 .1rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--grigio)}
+.liv-tag{display:inline-block;font-size:.72rem;font-weight:700;padding:.05rem .45rem;border-radius:3px;margin-right:.45rem;vertical-align:middle;color:#fff}
+.liv-ue{background:#1d4f91}.liv-it{background:#13707f}
+h3[id]{scroll-margin-top:4rem}
 .blocchi summary{cursor:pointer;color:var(--blu);font-weight:600}
 .blocchi ol{margin:.4rem 0 .2rem;padding-left:1.6rem;font-size:.94rem}
 .blocchi li{padding:.15rem 0}
@@ -135,6 +144,11 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 <div class="testo">
 <p class="lead">La Bussola organizza le norme in sette aree tematiche, dalla A alla G. Scegli un’area sulla mappa: trovi gli articoli di riferimento della legge n. 132/2025 e della legge regionale n. 4/2026 e le domande e risposte collegate.</p>
 </div>
+<nav class="output" aria-label="Gli output dell’indicatore 2">
+<a href="#dataset"><b>530</b> domande e risposte<small>per aree A–G e per livello, con 5 test di verifica</small></a>
+<a href="#schede"><b>13</b> schede di sintesi<small>UE, Stato e Regione</small></a>
+<a href="#ia"><b>2</b> chatbot in test<small>NotebookLM e Copilot</small></a>
+</nav>
 
 <h2 id="mappa">La mappa delle aree tematiche</h2>
 <div class="mappa">
@@ -180,11 +194,11 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 <h2 id="documenti">I documenti della Bussola</h2>
 <div class="testo"><p>Sono gli output che la scheda dell’obiettivo chiede per l’indicatore 2: schede di sintesi, set di domande e risposte e prototipo di chatbot. Accanto a ogni documento è indicata la struttura che lo ha prodotto.</p></div>
 
-<h3 class="livello">Schede di sintesi</h3>
+<h3 class="livello" id="schede">Schede di sintesi</h3>
+<h4 class="liv">Unione europea</h4>
 <ul class="doc">
-<li><a target="_blank" rel="noopener" href="al-scheda-ai-act.pdf">Scheda finale sistematica – Regolamento (UE) 2024/1689 (AI Act)</a><em>PDF · Area legislativa</em></li>
-<li><a target="_blank" rel="noopener" href="al-scheda-statale-regionale.pdf">Scheda finale sistematica – Normativa statale e regionale sull’IA</a><em>PDF · Area legislativa</em></li>
-<li><details class="blocchi"><summary>Schede di sintesi dell’AI Act per blocchi di articoli (10)<em>Word · Area legislativa</em></summary>
+<li><span class="liv-tag liv-ue">UE</span><a target="_blank" rel="noopener" href="al-scheda-ai-act.pdf">Scheda finale sistematica – Regolamento (UE) 2024/1689 (AI Act)</a><em>PDF · Area legislativa</em></li>
+<li><details class="blocchi"><summary><span class="liv-tag liv-ue">UE</span>Schede di sintesi dell’AI Act per blocchi di articoli (10)<em>Word · Area legislativa</em></summary>
 <ol>
 <li><a target="_blank" rel="noopener" href="al-sintesi-blocco-01.docx">Disposizioni generali</a> <small>artt. 1–4</small></li>
 <li><a target="_blank" rel="noopener" href="al-sintesi-blocco-02.docx">Pratiche di IA vietate</a> <small>art. 5</small></li>
@@ -197,22 +211,29 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 <li><a target="_blank" rel="noopener" href="al-sintesi-blocco-09.docx">Sanzioni ed enforcement</a> <small>artt. 72–96 e 99–101</small></li>
 <li><a target="_blank" rel="noopener" href="al-sintesi-blocco-10.docx">Disposizioni finali</a> <small>artt. 97–98 e 102–113</small></li>
 </ol></details></li>
-<li><a target="_blank" rel="noopener" href="ptq-schede-lettura-lr4.pdf">Schede di lettura della legge regionale n. 4/2026</a><em>PDF · Settore Commissioni Prima, Terza e Quinta</em></li>
+<li><span class="liv-tag liv-ue">UE</span><a target="_blank" rel="noopener" href="aiact-architettura.jpg">Infografica – Architettura generale dell’AI Act, aree A–G</a><em>Immagine · Settore Commissione Seconda e Commissione speciale di Vigilanza</em></li>
+</ul>
+<h4 class="liv">Stato e Regione</h4>
+<ul class="doc">
+<li><span class="liv-tag liv-it">Stato e Regione</span><a target="_blank" rel="noopener" href="al-scheda-statale-regionale.pdf">Scheda finale sistematica – Normativa statale e regionale sull’IA</a><em>PDF · Area legislativa</em></li>
+<li><span class="liv-tag liv-it">Regione</span><a target="_blank" rel="noopener" href="ptq-schede-lettura-lr4.pdf">Schede di lettura della legge regionale n. 4/2026</a><em>PDF · Settore Commissioni Prima, Terza e Quinta</em></li>
+<li><span class="liv-tag liv-it">Stato e Regione</span><a target="_blank" rel="noopener" href="mappa.webp">Infografica – Bussola normativa: legge n. 132/2025 e l.r. n. 4/2026</a><em>Immagine · Settori Commissioni Prima, Terza e Quinta e Commissioni Quarta e Sesta e contro la ’ndrangheta</em></li>
+</ul>
+<h4 class="liv">Trasversali</h4>
+<ul class="doc">
 <li><a target="_blank" rel="noopener" href="bussola.pdf">Dossier integrato della Bussola normativa</a><em>PDF · Area legislativa</em></li>
 <li><a target="_blank" rel="noopener" href="repertorio.docx">Repertorio delle fonti</a><em>Word · Area legislativa</em></li>
-<li><a target="_blank" rel="noopener" href="aiact-architettura.jpg">Infografica – Architettura generale dell’AI Act, aree A–G</a><em>Immagine · Settore Commissione Seconda e Commissione speciale di Vigilanza</em></li>
-<li><a target="_blank" rel="noopener" href="mappa.webp">Infografica – Bussola normativa: legge n. 132/2025 e l.r. n. 4/2026</a><em>Immagine · Settori Commissioni Prima, Terza e Quinta e Commissioni Quarta e Sesta e contro la ’ndrangheta</em></li>
 </ul>
 
-<h3 class="livello">Dataset di base del chatbot</h3>
+<h3 class="livello" id="dataset">Dataset di base del chatbot</h3>
 <p class="nota">Domande e risposte costruite sulle norme e collocate nelle aree A–G secondo le infografiche. Alimentano il chatbot e la ricerca «Chiedi alla Bussola».</p>
 <ul class="doc">
-<li>Domande e risposte sull’AI Act per aree (225): <a target="_blank" rel="noopener" href="c2-area-a.docx">A</a> · <a target="_blank" rel="noopener" href="c2-area-b.docx">B</a> · <a target="_blank" rel="noopener" href="c2-area-c.docx">C</a> · <a target="_blank" rel="noopener" href="c2-area-d.docx">D</a> · <a target="_blank" rel="noopener" href="c2-area-e.docx">E</a> · <a target="_blank" rel="noopener" href="c2-area-f.docx">F</a> · <a target="_blank" rel="noopener" href="c2-area-g.docx">G</a><em>Word · Settore Commissione Seconda e Commissione speciale di Vigilanza</em></li>
-<li><a target="_blank" rel="noopener" href="ptq-qa.pdf">Domande e risposte su legge n. 132/2025 e l.r. n. 4/2026 (220: 140 sulle aree A–G, 80 sugli ambiti settoriali)</a><em>PDF · Settore Commissioni Prima, Terza e Quinta</em></li>
-<li><a target="_blank" rel="noopener" href="c46-qa.docx">Database conversazionale su legge n. 132/2025 e l.r. n. 4/2026 (85: 67 sulle aree A–G, 18 sugli ambiti settoriali)</a><em>Word · Settore Commissioni Quarta e Sesta e contro la ’ndrangheta</em></li>
+<li><span class="liv-tag liv-ue">UE</span>Domande e risposte sull’AI Act per aree (225): <a target="_blank" rel="noopener" href="c2-area-a.docx">A</a> · <a target="_blank" rel="noopener" href="c2-area-b.docx">B</a> · <a target="_blank" rel="noopener" href="c2-area-c.docx">C</a> · <a target="_blank" rel="noopener" href="c2-area-d.docx">D</a> · <a target="_blank" rel="noopener" href="c2-area-e.docx">E</a> · <a target="_blank" rel="noopener" href="c2-area-f.docx">F</a> · <a target="_blank" rel="noopener" href="c2-area-g.docx">G</a><em>Word · Settore Commissione Seconda e Commissione speciale di Vigilanza</em></li>
+<li><span class="liv-tag liv-it">Stato e Regione</span><a target="_blank" rel="noopener" href="ptq-qa.pdf">Domande e risposte su legge n. 132/2025 e l.r. n. 4/2026 (220: 140 sulle aree A–G, 80 sugli ambiti settoriali)</a><em>PDF · Settore Commissioni Prima, Terza e Quinta</em></li>
+<li><span class="liv-tag liv-it">Stato e Regione</span><a target="_blank" rel="noopener" href="c46-qa.docx">Database conversazionale su legge n. 132/2025 e l.r. n. 4/2026 (85: 67 sulle aree A–G, 18 sugli ambiti settoriali)</a><em>Word · Settore Commissioni Quarta e Sesta e contro la ’ndrangheta</em></li>
 </ul>
 
-<h3 class="livello">Test di verifica</h3>
+<h3 class="livello" id="test">Test di verifica</h3>
 <p class="nota">Prove sulle risposte prodotte dagli assistenti di IA (Copilot e NotebookLM), controllate dalle strutture prima del rilascio. Servono a verificare correttezza delle risposte, trasparenza e supervisione umana, come richiesto dalla normativa europea.</p>
 <ul class="doc">
 <li><a target="_blank" rel="noopener" href="garanti-qa-copilot.pdf">Domande e risposte per i cittadini sull’IA (Copilot)</a><em>PDF · Settore Assistenza Organismi e Garanti</em></li>

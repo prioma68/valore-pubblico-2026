@@ -65,6 +65,14 @@ th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--gri
 td.n{text-align:right;white-space:nowrap}
 .mini{display:inline-block;height:.55rem;background:var(--blu);border-radius:2px;vertical-align:middle;margin-right:.4rem}
 .si{background:var(--blu);color:#fff;padding:.05rem .45rem;border-radius:3px;font-weight:700}
+.evid{font-size:.92rem;margin:.4rem 0 1rem}
+.evid th{font-size:.72rem}
+.evid td:first-child{color:var(--grigio);width:34%}
+.evid td:last-child{white-space:nowrap;font-weight:700}
+.evid b{color:var(--verde)}
+.apri{display:inline-block;font-weight:700;text-decoration:none;background:var(--blu);color:#fff;padding:.5rem 1.1rem;border-radius:4px}
+.apri:hover{background:#004d99}
+.kpi a{color:#fff}
 .avviso{font-size:.88rem;color:var(--grigio);border-left:3px solid var(--bordo);padding-left:.8rem}
 footer{background:var(--chiaro);margin-top:3rem;padding:1.8rem 0;font-size:.92rem;color:var(--grigio)}
 @media (max-width:44rem){.confronto{grid-template-columns:1fr}.ind .num{font-size:2.4rem}body{font-size:17px}table{font-size:.82rem}th,td{padding:.4rem .35rem}.barra a{font-size:.75rem;min-width:1.8rem}}
@@ -81,6 +89,7 @@ footer{background:var(--chiaro);margin-top:3rem;padding:1.8rem 0;font-size:.92re
 <div class="kpi">
 <div><b>7</b><span>processi pilota mappati</span></div>
 <div><b>3</b><span>aree con prompt e FAQ</span></div>
+<div><b>3</b><span>tipologie di chatbot: <a href="#ind2">normativo</a>, <a href="assemblea.html">servizi all’utenza</a>, <a href="#ind3">media education</a></span></div>
 <div><b>21</b><span>video e audio divulgativi</span></div>
 <div><b>11</b><span>strutture coinvolte</span></div>
 </div>
@@ -145,32 +154,17 @@ footer{background:var(--chiaro);margin-top:3rem;padding:1.8rem 0;font-size:.92re
 <div class="chiede"><span class="etich">Cosa chiede la scheda</span>
 <p>Predisposizione di un set strutturato di domande e risposte e di schede di sintesi su normativa UE, statale e regionale (inclusa la legge regionale Calabria sull’IA) e rilascio di un prototipo di chatbot normativo operativo in ambiente di test.</p></div>
 <div class="fatto"><span class="etich">Cosa abbiamo realizzato</span>
-<p class="sintesi"><b>530 domande e risposte</b> nei dataset di base del chatbot, 5 test di verifica, schede di sintesi UE, statali e regionali</p>
-<ul class="prodotti">
-<li><a href="bussola.html"><b>Bussola interattiva</b></a> <em>mappa delle aree A–G, ricerca tra le domande e risposte, 19 fonti</em></li>
-</ul>
-<h4>Schede di sintesi</h4>
-<ul class="prodotti">
-<li><a target="_blank" rel="noopener" href="al-scheda-ai-act.pdf">Scheda finale sistematica – AI Act</a> <em>Area legislativa</em></li>
-<li><a target="_blank" rel="noopener" href="al-scheda-statale-regionale.pdf">Scheda finale sistematica – normativa statale e regionale</a> <em>Area legislativa</em></li>
-<li><a href="bussola.html#documenti">Schede di sintesi dell’AI Act per blocchi (10)</a> <em>Area legislativa</em></li>
-<li><a target="_blank" rel="noopener" href="ptq-schede-lettura-lr4.pdf">Schede di lettura della l.r. n. 4/2026</a> <em>Commissioni Prima, Terza e Quinta</em></li>
-<li><a target="_blank" rel="noopener" href="bussola.pdf">Dossier integrato</a> e <a target="_blank" rel="noopener" href="repertorio.docx">repertorio delle fonti</a> <em>Area legislativa</em></li>
-<li><a target="_blank" rel="noopener" href="aiact-architettura.jpg">Infografica AI Act A–G</a> <em>Commissione Seconda</em> · <a target="_blank" rel="noopener" href="mappa.webp">Infografica l. 132/2025 e l.r. 4/2026</a> <em>Commissioni Prima, Terza e Quinta; Quarta e Sesta</em></li>
-</ul>
-<h4>Dataset di base del chatbot</h4>
-<ul class="prodotti">
-<li><a href="bussola.html#documenti">Domande e risposte sull’AI Act per aree A–G (225)</a> <em>Commissione Seconda</em></li>
-<li><a target="_blank" rel="noopener" href="ptq-qa.pdf">Domande e risposte su l. 132/2025 e l.r. 4/2026 (220)</a> <em>Commissioni Prima, Terza e Quinta</em></li>
-<li><a target="_blank" rel="noopener" href="c46-qa.docx">Database conversazionale su l. 132/2025 e l.r. 4/2026 (85)</a> <em>Commissioni Quarta e Sesta e contro la ’ndrangheta</em></li>
-</ul>
-<h4>Test di verifica</h4>
-<ul class="prodotti">
-<li><a target="_blank" rel="noopener" href="garanti-qa-copilot.pdf">Copilot</a> e <a target="_blank" rel="noopener" href="garanti-qa-notebooklm.pdf">NotebookLM</a> <em>Assistenza Organismi e Garanti</em></li>
-<li><a target="_blank" rel="noopener" href="area-17.pdf">Copilot</a> e <a target="_blank" rel="noopener" href="area-20.pdf">NotebookLM</a> <em>Area istituzionale</em></li>
-<li><a target="_blank" rel="noopener" href="gab-qa-ia.pdf">Copilot</a> <em>Ufficio di Gabinetto</em></li>
-</ul>
-<p class="avviso">Prototipo di chatbot: il taccuino NotebookLM è raggiungibile dalla Bussola; l’agente Copilot «Bussola Normativa Digitale – AI Act» è in ambiente di test ed è riservato al personale.</p></div>
+<p class="sintesi"><b>Sì · target raggiunto</b> tutti gli output richiesti sono disponibili e consultabili nella Bussola</p>
+<table class="evid">
+<thead><tr><th>La scheda chiede</th><th>Evidenza</th><th>Dove</th></tr></thead>
+<tbody>
+<tr><td>Set strutturato di domande e risposte</td><td><b>530</b> domande e risposte per aree A–G e per livello: 225 UE, 305 Stato e Regione</td><td><a href="bussola.html#dataset">Dataset</a></td></tr>
+<tr><td>Validazione delle domande e risposte</td><td><b>5</b> test di verifica con Copilot e NotebookLM, svolti da 3 strutture</td><td><a href="bussola.html#test">Test</a></td></tr>
+<tr><td>Schede di sintesi UE, statali e regionali, inclusa la l.r. Calabria</td><td><b>3</b> schede finali (AI Act, normativa statale e regionale, l.r. 4/2026) e <b>10</b> schede per blocchi dell’AI Act</td><td><a href="bussola.html#schede">Schede</a></td></tr>
+<tr><td>Prototipo di chatbot in ambiente di test</td><td>Taccuino <b>NotebookLM</b> aperto a tutti; agente <b>Copilot</b> in test, riservato al personale</td><td><a href="bussola.html#ia">Chatbot</a></td></tr>
+</tbody>
+</table>
+<p><a class="apri" href="bussola.html">Apri la Bussola: mappa, ricerca e tutta la documentazione</a></p></div>
 </div>
 </section>
 
