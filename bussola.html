@@ -99,6 +99,17 @@ h2#avvertenze{font-size:.95rem;text-transform:uppercase;letter-spacing:.05em;col
 .doc{list-style:none;padding:0;margin:.6rem 0}
 .doc li{padding:.45rem 0;border-bottom:1px solid var(--bordo)}
 .doc em{color:var(--grigio);font-style:normal;font-size:.88rem;margin-left:.4rem}
+.blocchi summary{cursor:pointer;color:var(--blu);font-weight:600}
+.blocchi ol{margin:.4rem 0 .2rem;padding-left:1.6rem;font-size:.94rem}
+.blocchi li{padding:.15rem 0}
+.blocchi small{color:var(--grigio)}
+.filtri{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin-top:.8rem;font-size:.92rem;border:0;padding:0}
+.filtri legend{font-weight:700;padding:0;margin-bottom:.2rem}
+.filtri label{display:inline-flex;gap:.3rem;align-items:center;font-weight:400;margin:0;cursor:pointer}
+.rif{font-size:.88rem;color:var(--grigio)}
+.tag-test{display:inline-block;background:#fff2c8;color:#593e00;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:.05rem .45rem;border-radius:3px;margin-right:.4rem;vertical-align:middle}
+.conteggi{font-size:.9rem;color:var(--grigio);margin:.2rem 0 .6rem}
+.altro{font:inherit;font-weight:700;background:#fff;color:var(--blu);border:1px solid var(--blu);border-radius:4px;padding:.35rem .9rem;cursor:pointer;margin-top:.4rem}
 .indietro{display:inline-block;margin-top:1.5rem;font-weight:700}
 footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--grigio)}
 @media (max-width:48rem){.mappa{grid-template-columns:1fr}.ruota{max-width:20rem;margin:auto}.top nav{display:none}}
@@ -144,10 +155,16 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 </div>
 
 <h2 id="chiedi">Chiedi alla Bussola</h2>
-<div class="testo"><p>Cerca tra le domande e risposte già verificate dalle strutture del Consiglio. Le risposte sono testi scritti e controllati in anticipo: la ricerca non usa l’intelligenza artificiale e quello che scrivi non esce da questa pagina.</p></div>
+<div class="testo"><p>Cerca tra le domande e risposte dei dataset di base, predisposti dalle strutture del Consiglio, e tra i test di verifica. Le risposte sono testi scritti e controllati in anticipo: la ricerca non usa l’intelligenza artificiale e quello che scrivi non esce da questa pagina.</p></div>
 <form class="cerca" id="form-cerca" role="search">
 <label for="domanda">La tua domanda o qualche parola chiave</label>
 <div class="riga"><input id="domanda" type="search" autocomplete="off" placeholder="Per esempio: chi controlla l’uso dell’IA in Calabria?"><button class="vai" type="submit">Cerca</button></div>
+<fieldset class="filtri" id="filtri"><legend>Cerca in</legend>
+<label><input type="radio" name="insieme" value="tutte" checked> Tutte</label>
+<label><input type="radio" name="insieme" value="ue"> Normativa UE (AI Act)</label>
+<label><input type="radio" name="insieme" value="itcal"> Normativa statale e regionale</label>
+<label><input type="radio" name="insieme" value="test"> Test di verifica</label>
+</fieldset>
 <div class="esempi">Prova con: <span class="chips" style="display:inline-flex" id="esempi"></span></div>
 </form>
 <div class="risultati" id="risultati" aria-live="polite"></div>
@@ -156,17 +173,53 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 <div class="testo"><p>Per domande più articolate puoi usare un assistente di IA che lavora sulle fonti della Bussola.</p></div>
 <div class="ia">
 <article style="--c:#1a7f5a"><small>Aperto a tutti · serve un account Google</small><h3>Taccuino NotebookLM della Bussola</h3><p>Risponde basandosi solo sulle fonti caricate e indica il passaggio da cui ha tratto la risposta.</p><a class="bottone" id="link-notebooklm" target="_blank" rel="noopener" href="#ia" aria-disabled="true">Collegamento in preparazione</a></article>
-<article style="--c:#5b3fa0"><small>Riservato al personale del Consiglio</small><h3>Agente Copilot «Bussola IA Calabria»</h3><p>Prototipo di chatbot normativo in ambiente di test. Si apre solo con l’account istituzionale.</p><a class="bottone" id="link-copilot" target="_blank" rel="noopener" href="#ia" aria-disabled="true">Collegamento in preparazione</a></article>
+<article style="--c:#5b3fa0"><small>Riservato al personale del Consiglio</small><h3>Agente Copilot «Bussola Normativa Digitale – AI Act»</h3><p>Prototipo di chatbot normativo in ambiente di test. Si apre solo con l’account istituzionale.</p><a class="bottone" id="link-copilot" target="_blank" rel="noopener" href="#ia" aria-disabled="true">Collegamento in preparazione</a></article>
 </div>
 <p class="avvertenza"><b>Prima di aprire un assistente.</b> Stai per interagire con un sistema di intelligenza artificiale gestito da un fornitore esterno. Le risposte possono contenere errori: verifica sempre sulle fonti ufficiali. Non inserire dati personali o informazioni riservate. Leggi le <a href="#avvertenze">avvertenze d’uso</a>.</p>
 
 <h2 id="documenti">I documenti della Bussola</h2>
+<div class="testo"><p>Sono gli output che la scheda dell’obiettivo chiede per l’indicatore 2: schede di sintesi, set di domande e risposte e prototipo di chatbot. Accanto a ogni documento è indicata la struttura che lo ha prodotto.</p></div>
+
+<h3 class="livello">Schede di sintesi</h3>
 <ul class="doc">
-<li><a target="_blank" rel="noopener" href="bussola.pdf">Bussola normativa digitale – dossier integrato</a><em>PDF</em></li>
-<li><a target="_blank" rel="noopener" href="repertorio.docx">Repertorio delle fonti</a><em>Word</em></li>
-<li><a target="_blank" rel="noopener" href="mappa.webp">Mappa delle aree tematiche</a><em>Immagine</em></li>
-<li><a target="_blank" rel="noopener" href="garanti-qa-copilot.pdf">Domande e risposte per i cittadini sull’IA (Copilot)</a><em>Garanti e Organismi</em></li>
-<li><a target="_blank" rel="noopener" href="garanti-qa-notebooklm.pdf">Domande e risposte per i cittadini sull’IA (NotebookLM)</a><em>Garanti e Organismi</em></li>
+<li><a target="_blank" rel="noopener" href="al-scheda-ai-act.pdf">Scheda finale sistematica – Regolamento (UE) 2024/1689 (AI Act)</a><em>PDF · Area legislativa</em></li>
+<li><a target="_blank" rel="noopener" href="al-scheda-statale-regionale.pdf">Scheda finale sistematica – Normativa statale e regionale sull’IA</a><em>PDF · Area legislativa</em></li>
+<li><details class="blocchi"><summary>Schede di sintesi dell’AI Act per blocchi di articoli (10)<em>Word · Area legislativa</em></summary>
+<ol>
+<li><a target="_blank" rel="noopener" href="al-sintesi-blocco-01.docx">Disposizioni generali</a> <small>artt. 1–4</small></li>
+<li><a target="_blank" rel="noopener" href="al-sintesi-blocco-02.docx">Pratiche di IA vietate</a> <small>art. 5</small></li>
+<li><a target="_blank" rel="noopener" href="al-sintesi-blocco-03.docx">Sistemi di IA ad alto rischio</a> <small>artt. 6–15 e 28–49</small></li>
+<li><a target="_blank" rel="noopener" href="al-sintesi-blocco-04.docx">Obblighi dei fornitori, dei deployer e di altre parti</a> <small>artt. 16–27</small></li>
+<li><a target="_blank" rel="noopener" href="al-sintesi-blocco-05.docx">Obblighi di trasparenza</a> <small>art. 50</small></li>
+<li><a target="_blank" rel="noopener" href="al-sintesi-blocco-06.docx">Modelli di IA per finalità generali</a> <small>artt. 51–56</small></li>
+<li><a target="_blank" rel="noopener" href="al-sintesi-blocco-07.docx">Governance</a> <small>artt. 64–71</small></li>
+<li><a target="_blank" rel="noopener" href="al-sintesi-blocco-08.docx">Misure a sostegno dell’innovazione</a> <small>artt. 57–63</small></li>
+<li><a target="_blank" rel="noopener" href="al-sintesi-blocco-09.docx">Sanzioni ed enforcement</a> <small>artt. 72–96 e 99–101</small></li>
+<li><a target="_blank" rel="noopener" href="al-sintesi-blocco-10.docx">Disposizioni finali</a> <small>artt. 97–98 e 102–113</small></li>
+</ol></details></li>
+<li><a target="_blank" rel="noopener" href="ptq-schede-lettura-lr4.pdf">Schede di lettura della legge regionale n. 4/2026</a><em>PDF · Settore Commissioni Prima, Terza e Quinta</em></li>
+<li><a target="_blank" rel="noopener" href="bussola.pdf">Dossier integrato della Bussola normativa</a><em>PDF · Area legislativa</em></li>
+<li><a target="_blank" rel="noopener" href="repertorio.docx">Repertorio delle fonti</a><em>Word · Area legislativa</em></li>
+<li><a target="_blank" rel="noopener" href="aiact-architettura.jpg">Infografica – Architettura generale dell’AI Act, aree A–G</a><em>Immagine · Settore Commissione Seconda e Commissione speciale di Vigilanza</em></li>
+<li><a target="_blank" rel="noopener" href="mappa.webp">Infografica – Bussola normativa: legge n. 132/2025 e l.r. n. 4/2026</a><em>Immagine · Settori Commissioni Prima, Terza e Quinta e Commissioni Quarta e Sesta e contro la ’ndrangheta</em></li>
+</ul>
+
+<h3 class="livello">Dataset di base del chatbot</h3>
+<p class="nota">Domande e risposte costruite sulle norme e collocate nelle aree A–G secondo le infografiche. Alimentano il chatbot e la ricerca «Chiedi alla Bussola».</p>
+<ul class="doc">
+<li>Domande e risposte sull’AI Act per aree (225): <a target="_blank" rel="noopener" href="c2-area-a.docx">A</a> · <a target="_blank" rel="noopener" href="c2-area-b.docx">B</a> · <a target="_blank" rel="noopener" href="c2-area-c.docx">C</a> · <a target="_blank" rel="noopener" href="c2-area-d.docx">D</a> · <a target="_blank" rel="noopener" href="c2-area-e.docx">E</a> · <a target="_blank" rel="noopener" href="c2-area-f.docx">F</a> · <a target="_blank" rel="noopener" href="c2-area-g.docx">G</a><em>Word · Settore Commissione Seconda e Commissione speciale di Vigilanza</em></li>
+<li><a target="_blank" rel="noopener" href="ptq-qa.pdf">Domande e risposte su legge n. 132/2025 e l.r. n. 4/2026 (220: 140 sulle aree A–G, 80 sugli ambiti settoriali)</a><em>PDF · Settore Commissioni Prima, Terza e Quinta</em></li>
+<li><a target="_blank" rel="noopener" href="c46-qa.docx">Database conversazionale su legge n. 132/2025 e l.r. n. 4/2026 (85: 67 sulle aree A–G, 18 sugli ambiti settoriali)</a><em>Word · Settore Commissioni Quarta e Sesta e contro la ’ndrangheta</em></li>
+</ul>
+
+<h3 class="livello">Test di verifica</h3>
+<p class="nota">Prove sulle risposte prodotte dagli assistenti di IA (Copilot e NotebookLM), controllate dalle strutture prima del rilascio. Servono a verificare correttezza delle risposte, trasparenza e supervisione umana, come richiesto dalla normativa europea.</p>
+<ul class="doc">
+<li><a target="_blank" rel="noopener" href="garanti-qa-copilot.pdf">Domande e risposte per i cittadini sull’IA (Copilot)</a><em>PDF · Settore Assistenza Organismi e Garanti</em></li>
+<li><a target="_blank" rel="noopener" href="garanti-qa-notebooklm.pdf">Domande e risposte per i cittadini sull’IA (NotebookLM)</a><em>PDF · Settore Assistenza Organismi e Garanti</em></li>
+<li><a target="_blank" rel="noopener" href="area-17.pdf">Domande e risposte per i cittadini sulla normativa IA (Copilot)</a><em>PDF · Area istituzionale</em></li>
+<li><a target="_blank" rel="noopener" href="area-20.pdf">Domande e risposte per i cittadini sulla normativa IA (NotebookLM)</a><em>PDF · Area istituzionale</em></li>
+<li><a target="_blank" rel="noopener" href="gab-qa-ia.pdf">Consultazione normativa sull’IA – domande e risposte per i cittadini (Copilot)</a><em>PDF · Ufficio di Gabinetto</em></li>
 </ul>
 
 <h2 id="fonti">Le fonti</h2>
@@ -226,7 +279,7 @@ const FONTI = [
  {k:"UE02",g:"UE",e:"Regolamento (UE) 2026/1744 dell’8 luglio 2026",t:"Omnibus digitale sull’IA — modifiche all’AI Act",s:"In vigore dal 27 luglio 2026.",r:"Modifica l’AI Act, comprese alfabetizzazione e decorrenze. Il capo III, sezioni 1–3, si applica, salvo eccezioni, dal 2 dicembre 2027 per l’allegato III e dal 2 agosto 2028 per l’allegato I.",u:"https://eur-lex.europa.eu/eli/reg/2026/1744/oj"},
  {k:"UE03",g:"UE",e:"Regolamento (UE) 2016/679 del 27 aprile 2016",t:"GDPR — Protezione dei dati personali",s:"In vigore; applicabile dal 25 maggio 2018.",r:"Artt. 5, 6 e 9; informative e diritti; art. 22 sulle decisioni automatizzate; artt. 25, 28, 32 e 35; trasferimenti extra UE. Coordinare con IT04.",u:"https://eur-lex.europa.eu/eli/reg/2016/679/oj/?locale=it"},
  {k:"UE04",g:"UE",e:"Regolamento (UE) 2022/868 del 30 maggio 2022",t:"Data Governance Act",s:"In vigore; applicabile dal 24 settembre 2023.",r:"Riuso di dati protetti detenuti da enti pubblici, intermediazione e altruismo dei dati. Capo II quando il progetto IA usa dati pubblici protetti.",u:"https://eur-lex.europa.eu/eli/reg/2022/868/oj"},
- {k:"UE05",g:"UE",e:"Regolamento (UE) 2023/2854 del 13 dicembre 2023",t:"Data Act — Accesso equo ai dati e loro utilizzo",s:"In vigore; applicazione generale dal 12 settembre 2025.",r:"Dati generati da prodotti connessi; accesso pubblico in circostanze eccezionali; passaggio tra servizi di trattamento dati. Non autorizza in generale il trattamento di dati personali.",u:"https://eur-lex.europa.eu/eli/reg/2023/2854/oj"},
+ {k:"UE05",g:"UE",e:"Regolamento (UE) 2023/2854 del 13 dicembre 2023",t:"Data Act — Accesso equo ai dati e loro utilizzo",s:"In vigore; applicazione generale dal 12 settembre 2025.",r:"Dati generati da prodotti connessi; accesso pubblico in circostanze eccezionali; passaggio tra servizi di trattamento dati. Non autorizza in generale il trattamento di dati personali."},
  {k:"UE06",g:"UE",e:"Direttiva (UE) 2022/2555 del 14 dicembre 2022",t:"NIS2 — Cibersicurezza",s:"In vigore; per il quadro italiano vedi IT08.",r:"Ambito soggettivo, gestione dei rischi e segnalazione degli incidenti, per infrastrutture e servizi su cui operano i sistemi IA.",u:"https://eur-lex.europa.eu/eli/dir/2022/2555/oj"},
  {k:"UE07",g:"UE",e:"Regolamento (UE) 2024/2847 del 23 ottobre 2024",t:"Cyber Resilience Act",s:"In vigore; applicazione generale dall’11 dicembre 2027.",r:"Requisiti di cibersicurezza per prodotti digitali che integrano IA; calendario dell’art. 71.",u:"https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R2847"},
  {k:"UE08",g:"UE",e:"Direttiva (UE) 2024/2853 del 23 ottobre 2024",t:"Responsabilità per danno da prodotti difettosi",s:"Termine di recepimento 9 dicembre 2026.",r:"Include il software nella responsabilità da prodotto. Rilevante per danni connessi a sistemi IA; coordinare con IT02.",u:"https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024L2853"},
@@ -238,33 +291,33 @@ const FONTI = [
  {k:"IT06",g:"IT",e:"D.lgs. 7 marzo 2005, n. 82",t:"Codice dell’amministrazione digitale (CAD)",s:"In vigore, con successive modificazioni.",r:"Organizzazione digitale, dati, interoperabilità, acquisizione di soluzioni informatiche: artt. 17, 50, 50-ter, 68 e 71.",u:"https://www.agid.gov.it/it/agenzia/strategia-quadro-normativo/codice-amministrazione-digitale"},
  {k:"IT07",g:"IT",e:"Legge 7 agosto 1990, n. 241",t:"Procedimento amministrativo e diritto di accesso",s:"In vigore, con successive modificazioni.",r:"Responsabile del procedimento, istruttoria, partecipazione e accesso; art. 3: motivazione. Rileva per l’uso dell’IA nei procedimenti.",u:"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1990-08-07;241!vig="},
  {k:"IT08",g:"IT",e:"D.lgs. 4 settembre 2024, n. 138",t:"Recepimento della direttiva NIS2",s:"In vigore dal 16 ottobre 2024.",r:"Soggetti interessati, gestione del rischio cibernetico, notifica degli incidenti.",u:"https://www.normattiva.it/eli/id/2024/10/01/24G00155/CONSOLIDATED"},
- {k:"IT09",g:"IT",e:"D.lgs. 31 marzo 2023, n. 36",t:"Codice dei contratti pubblici",s:"In vigore, con regimi transitori.",r:"Art. 30: procedure automatizzate nel ciclo di vita dei contratti; acquisizione di sistemi IA.",u:"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-03-31;36!vig="},
+ {k:"IT09",g:"IT",e:"D.lgs. 31 marzo 2023, n. 36",t:"Codice dei contratti pubblici",s:"In vigore, con regimi transitori.",r:"Art. 30: procedure automatizzate nel ciclo di vita dei contratti; acquisizione di sistemi IA."},
  {k:"CAL01",g:"CAL",e:"Legge regionale 2 febbraio 2026, n. 4",t:"Impiego di sistemi di intelligenza artificiale in ambito regionale",s:"Pubblicata nel BURC n. 22 del 2 febbraio 2026.",r:"Artt. 1–3: finalità, definizioni e promozione; art. 4: sperimentazione sanitaria; art. 5: Registro regionale IA; artt. 6–7: Ufficio regionale; art. 8: clausola valutativa; artt. 9–10: rinvio e invarianza finanziaria.",u:"https://www.consiglioregionale.calabria.it/bdf/api/BDF?anno=2026&numero=4"},
  {k:"CAL02",g:"CAL",e:"Regolamento regionale 2 luglio 2026, n. 5",t:"Funzionamento dell’Ufficio regionale per l’intelligenza artificiale",s:"In vigore dal 4 luglio 2026.",r:"Attua l’art. 6, c. 3, della l.r. 4/2026: organizzazione e attività, programmazione e monitoraggio, rapporti istituzionali, dati e procurement.",u:"https://www.regione.calabria.it/normative-regionali/regolamento-regionale-n-5-del-2-luglio-2026/"}
 ];
 const GRUPPI = {UE:["Unione europea","#1d4f91"],IT:["Stato","#13707f"],CAL:["Regione Calabria","#b35900"]};
 
 const QA = [
- {q:"La Regione può usare l’intelligenza artificiale per gestire pratiche e servizi pubblici senza il controllo di una persona?",a:["No. L’IA può essere usata come strumento di supporto, ma non sostituisce la responsabilità e il controllo umano. La l.r. Calabria n. 4/2026 prevede che i sistemi di IA dell’amministrazione regionale siano soggetti a revisione umana e rispettino i principi di trasparenza, responsabilità ed equità.","La legge n. 132/2025 stabilisce che nella PA l’IA ha funzione strumentale e di supporto e che la persona resta l’unica responsabile dei procedimenti e dei provvedimenti. Un algoritmo può aiutare un ufficio a elaborare dati o accelerare una pratica, ma la decisione finale è sempre di un funzionario o di un dirigente."],aree:"EA",amb:["PA"],f:"Copilot"},
- {q:"Come vengono protetti i miei dati personali quando uso servizi basati sull’intelligenza artificiale?",a:["La legge n. 132/2025 impone che ogni uso dell’IA rispetti la normativa europea sulla protezione dei dati e garantisca trattamenti leciti, corretti e trasparenti. Le informazioni sull’uso dei dati devono essere chiare e comprensibili, perché ogni cittadino possa conoscerne i rischi.","Anche la l.r. n. 4/2026 ribadisce che i sistemi di IA della Regione devono rispettare integralmente le norme sulla protezione dei dati e sulla sicurezza informatica."],aree:"DA",amb:["Dati personali","Cybersicurezza"],f:"Copilot"},
+ {q:"La Regione può usare l’intelligenza artificiale per gestire pratiche e servizi pubblici senza il controllo di una persona?",a:["No. L’IA può essere usata come strumento di supporto, ma non sostituisce la responsabilità e il controllo umano. La l.r. Calabria n. 4/2026 prevede che i sistemi di IA dell’amministrazione regionale siano soggetti a revisione umana e rispettino i principi di trasparenza, responsabilità ed equità.","La legge n. 132/2025 stabilisce che nella PA l’IA ha funzione strumentale e di supporto e che la persona resta l’unica responsabile dei procedimenti e dei provvedimenti. Un algoritmo può aiutare un ufficio a elaborare dati o accelerare una pratica, ma la decisione finale è sempre di un funzionario o di un dirigente."],aree:"C",amb:["PA"],f:"Copilot"},
+ {q:"Come vengono protetti i miei dati personali quando uso servizi basati sull’intelligenza artificiale?",a:["La legge n. 132/2025 impone che ogni uso dell’IA rispetti la normativa europea sulla protezione dei dati e garantisca trattamenti leciti, corretti e trasparenti. Le informazioni sull’uso dei dati devono essere chiare e comprensibili, perché ogni cittadino possa conoscerne i rischi.","Anche la l.r. n. 4/2026 ribadisce che i sistemi di IA della Regione devono rispettare integralmente le norme sulla protezione dei dati e sulla sicurezza informatica."],aree:"A",amb:["Dati personali","Cybersicurezza"],f:"Copilot"},
  {q:"L’intelligenza artificiale può aiutare a migliorare la sanità pubblica in Calabria?",a:["Sì. La l.r. n. 4/2026 considera la sanità un ambito prioritario di sperimentazione, con un programma di sanità digitale per ridurre i tempi di attesa, supportare la diagnostica e favorire il monitoraggio domiciliare con la telemedicina.","L’IA però non sostituisce il medico: la legge n. 132/2025 stabilisce che i sistemi di IA sono un supporto alla prevenzione, alla diagnosi e alla cura, e la decisione finale resta al professionista sanitario. I sistemi devono essere affidabili, aggiornati e verificati periodicamente."],aree:"CF",amb:["Sanità"],f:"Copilot"},
  {q:"Se un servizio pubblico usa l’intelligenza artificiale, ho il diritto di saperlo?",a:["Sì. La trasparenza è uno dei principi cardine. La legge n. 132/2025 stabilisce che le pubbliche amministrazioni assicurano ai cittadini la conoscibilità del funzionamento dei sistemi di IA e la tracciabilità del loro utilizzo.","Anche il Libro Bianco della Commissione europea sottolinea che i cittadini devono essere informati quando interagiscono con un sistema di IA anziché con una persona."],aree:"D",amb:["PA"],f:"Copilot"},
- {q:"L’intelligenza artificiale può prendere decisioni discriminatorie?",a:["La normativa è costruita proprio per prevenire questo rischio. La legge n. 132/2025 impone il rispetto dei principi di non discriminazione, parità dei sessi e tutela dei diritti fondamentali.","Il Libro Bianco europeo evidenzia che algoritmi addestrati su dati distorti possono produrre effetti discriminatori, e per questo prevede requisiti di qualità dei dati, controlli e supervisione umana."],aree:"BC",amb:[],f:"Copilot"},
+ {q:"L’intelligenza artificiale può prendere decisioni discriminatorie?",a:["La normativa è costruita proprio per prevenire questo rischio. La legge n. 132/2025 impone il rispetto dei principi di non discriminazione, parità dei sessi e tutela dei diritti fondamentali.","Il Libro Bianco europeo evidenzia che algoritmi addestrati su dati distorti possono produrre effetti discriminatori, e per questo prevede requisiti di qualità dei dati, controlli e supervisione umana."],aree:"A",amb:[],f:"Copilot"},
  {q:"La Regione userà l’intelligenza artificiale anche per sostenere le imprese e lo sviluppo economico?",a:["Sì. La l.r. n. 4/2026 promuove lo sviluppo del mercato regionale delle tecnologie basate sull’IA, istituisce un Registro regionale per le imprese che sviluppano sistemi di IA e prevede possibili premialità nei bandi regionali.","Anche la legge n. 132/2025 incoraggia un mercato dell’IA innovativo e competitivo e la collaborazione tra imprese, enti di ricerca e pubbliche amministrazioni."],aree:"FE",amb:["Sviluppo economico"],f:"Copilot"},
- {q:"Che vantaggi offre la piattaforma blockchain e intelligenza artificiale per i prodotti agroalimentari calabresi?",a:["La l.r. n. 33/2025 ha introdotto un sistema per la tracciabilità dei prodotti agroalimentari e ittici della Calabria. Con una piattaforma su blockchain pubblica e strumenti di IA generativa il consumatore può conoscere origine delle materie prime, fasi di produzione, distribuzione e qualità.","La blockchain rende le informazioni trasparenti e non modificabili; l’IA elabora i dati, produce report comprensibili e offre interfacce conversazionali."],aree:"FD",amb:["Sviluppo economico"],f:"Copilot"},
- {q:"I minori possono usare liberamente strumenti di intelligenza artificiale?",a:["La legge n. 132/2025 stabilisce che per i minori di quattordici anni l’accesso a tecnologie di IA che trattano dati personali richiede il consenso di chi esercita la responsabilità genitoriale.","Chi ha compiuto quattordici anni può esprimere il consenso da solo, purché le informazioni siano facilmente comprensibili e adeguate all’età."],aree:"C",amb:["Dati personali"],f:"Copilot"},
- {q:"Perché l’Unione europea insiste tanto sulla supervisione umana dei sistemi di intelligenza artificiale?",a:["La supervisione umana è una garanzia fondamentale per i diritti e le libertà delle persone: riduce il rischio di errori, discriminazioni e decisioni non comprensibili.","Il principio è recepito dalla legge n. 132/2025 e dalla l.r. n. 4/2026, che richiedono l’intervento umano in tutte le fasi rilevanti del funzionamento dei sistemi di IA."],aree:"BE",amb:[],f:"Copilot"},
+ {q:"Che vantaggi offre la piattaforma blockchain e intelligenza artificiale per i prodotti agroalimentari calabresi?",a:["La l.r. n. 33/2025 ha introdotto un sistema per la tracciabilità dei prodotti agroalimentari e ittici della Calabria. Con una piattaforma su blockchain pubblica e strumenti di IA generativa il consumatore può conoscere origine delle materie prime, fasi di produzione, distribuzione e qualità.","La blockchain rende le informazioni trasparenti e non modificabili; l’IA elabora i dati, produce report comprensibili e offre interfacce conversazionali."],aree:"",amb:["Sviluppo economico"],f:"Copilot"},
+ {q:"I minori possono usare liberamente strumenti di intelligenza artificiale?",a:["La legge n. 132/2025 stabilisce che per i minori di quattordici anni l’accesso a tecnologie di IA che trattano dati personali richiede il consenso di chi esercita la responsabilità genitoriale.","Chi ha compiuto quattordici anni può esprimere il consenso da solo, purché le informazioni siano facilmente comprensibili e adeguate all’età."],aree:"A",amb:["Dati personali"],f:"Copilot"},
+ {q:"Perché l’Unione europea insiste tanto sulla supervisione umana dei sistemi di intelligenza artificiale?",a:["La supervisione umana è una garanzia fondamentale per i diritti e le libertà delle persone: riduce il rischio di errori, discriminazioni e decisioni non comprensibili.","Il principio è recepito dalla legge n. 132/2025 e dalla l.r. n. 4/2026, che richiedono l’intervento umano in tutte le fasi rilevanti del funzionamento dei sistemi di IA."],aree:"B",amb:[],f:"Copilot"},
  {q:"Qual è la finalità generale delle nuove norme sull’intelligenza artificiale?",a:["Le norme non vogliono frenare l’innovazione, ma orientarla verso un modello affidabile e rispettoso dei diritti. La legge n. 132/2025 promuove un uso corretto, trasparente e responsabile dell’IA, in una visione centrata sulla persona.","La l.r. n. 4/2026 favorisce l’adozione dell’IA per migliorare i servizi pubblici e lo sviluppo del territorio, nel rispetto delle libertà fondamentali, della protezione dei dati, della sicurezza e dell’equità."],aree:"A",amb:[],f:"Copilot"},
- {q:"Come mi aiuta la blockchain quando faccio la spesa, e quali informazioni posso verificare sui prodotti?",a:["La l.r. n. 33 del 30 giugno 2025 ha istituito un sistema di gestione dei dati in blockchain pubblica, che confluisce in una piattaforma multimediale concepita come registro pubblico aperto, trasparente e immutabile.","Il consumatore può verificare origine, natura, composizione e qualità dei prodotti agroalimentari e ittici calabresi lungo l’intera filiera. La legge promuove anche interfacce conversazionali basate sull’IA generativa, con la validazione scientifica delle Università calabresi e dell’Istituto Zooprofilattico Sperimentale del Mezzogiorno."],aree:"FD",amb:["Sviluppo economico"],f:"NotebookLM"},
- {q:"I produttori locali sono obbligati ad aderire al sistema blockchain? Ci sono costi?",a:["Per i consumatori l’accesso alla piattaforma è gratuito. Per le imprese della filiera agroalimentare e ittica con sede in Calabria l’adesione è libera, gratuita e volontaria.","La Regione prevede contributi per acquisire la dotazione tecnica necessaria, finanziati con la programmazione comunitaria CSR 2023/2027: fino a 150.000 euro per il 2025 e 50.000 euro per il 2026 (l.r. n. 33/2025)."],aree:"F",amb:["Sviluppo economico"],f:"NotebookLM"},
- {q:"Come si integra l’intelligenza artificiale generativa con la blockchain per tracciare i prodotti alimentari?",a:["Secondo gli artt. 1 e 5 della l.r. n. 33/2025, l’IA generativa elabora i dati forniti dai partecipanti alla filiera (coltivazione, allevamento, lavorazione, stoccaggio, distribuzione) e genera report chiari, guidando un’interfaccia di dialogo con i consumatori.","L’uso dell’IA avviene nel rispetto dei principi di trasparenza, equità, protezione della privacy e accuratezza delle informazioni."],aree:"FD",amb:["Sviluppo economico"],f:"NotebookLM"},
- {q:"Che cos’è la legge regionale n. 4 del 2026 sull’intelligenza artificiale e come cambierà i servizi pubblici?",a:["La l.r. 2 febbraio 2026, n. 4 detta le norme sull’impiego dei sistemi di IA nella pubblica amministrazione della Regione Calabria, per migliorare l’efficienza dei processi interni e la qualità dei servizi.","Tutti i sistemi adottati devono essere «affidabili», cioè sempre soggetti a supervisione umana, con capacità costante di intervento dell’uomo in tutte le fasi, nel rispetto dei diritti fondamentali, della riservatezza dei dati e della sicurezza informatica."],aree:"AE",amb:["PA"],f:"NotebookLM"},
+ {q:"Come mi aiuta la blockchain quando faccio la spesa, e quali informazioni posso verificare sui prodotti?",a:["La l.r. n. 33 del 30 giugno 2025 ha istituito un sistema di gestione dei dati in blockchain pubblica, che confluisce in una piattaforma multimediale concepita come registro pubblico aperto, trasparente e immutabile.","Il consumatore può verificare origine, natura, composizione e qualità dei prodotti agroalimentari e ittici calabresi lungo l’intera filiera. La legge promuove anche interfacce conversazionali basate sull’IA generativa, con la validazione scientifica delle Università calabresi e dell’Istituto Zooprofilattico Sperimentale del Mezzogiorno."],aree:"",amb:["Sviluppo economico"],f:"NotebookLM"},
+ {q:"I produttori locali sono obbligati ad aderire al sistema blockchain? Ci sono costi?",a:["Per i consumatori l’accesso alla piattaforma è gratuito. Per le imprese della filiera agroalimentare e ittica con sede in Calabria l’adesione è libera, gratuita e volontaria.","La Regione prevede contributi per acquisire la dotazione tecnica necessaria, finanziati con la programmazione comunitaria CSR 2023/2027: fino a 150.000 euro per il 2025 e 50.000 euro per il 2026 (l.r. n. 33/2025)."],aree:"",amb:["Sviluppo economico"],f:"NotebookLM"},
+ {q:"Come si integra l’intelligenza artificiale generativa con la blockchain per tracciare i prodotti alimentari?",a:["Secondo gli artt. 1 e 5 della l.r. n. 33/2025, l’IA generativa elabora i dati forniti dai partecipanti alla filiera (coltivazione, allevamento, lavorazione, stoccaggio, distribuzione) e genera report chiari, guidando un’interfaccia di dialogo con i consumatori.","L’uso dell’IA avviene nel rispetto dei principi di trasparenza, equità, protezione della privacy e accuratezza delle informazioni."],aree:"",amb:["Sviluppo economico"],f:"NotebookLM"},
+ {q:"Che cos’è la legge regionale n. 4 del 2026 sull’intelligenza artificiale e come cambierà i servizi pubblici?",a:["La l.r. 2 febbraio 2026, n. 4 detta le norme sull’impiego dei sistemi di IA nella pubblica amministrazione della Regione Calabria, per migliorare l’efficienza dei processi interni e la qualità dei servizi.","Tutti i sistemi adottati devono essere «affidabili», cioè sempre soggetti a supervisione umana, con capacità costante di intervento dell’uomo in tutte le fasi, nel rispetto dei diritti fondamentali, della riservatezza dei dati e della sicurezza informatica."],aree:"A",amb:["PA"],f:"NotebookLM"},
  {q:"Quali novità ci sono per gli ospedali e i pazienti? Chi mi assicura che un algoritmo non decida sulle mie cure?",a:["La l.r. n. 4/2026 promuove un programma sperimentale di sanità digitale con progetti pilota su tre esigenze: gestione intelligente delle agende per ridurre le liste d’attesa, supporto alla diagnostica radiologica e telemedicina domiciliare per le cronicità.","La legge n. 132/2025 chiarisce che in sanità l’IA è solo un supporto a diagnosi, cura e prevenzione: la decisione terapeutica resta sempre al medico, e il paziente ha diritto di essere informato sull’uso di queste tecnologie."],aree:"CF",amb:["Sanità"],f:"NotebookLM"},
  {q:"Chi controlla che l’intelligenza artificiale in Calabria sia usata in modo sicuro ed etico?",a:["In Calabria la l.r. n. 4/2026 istituisce presso il dipartimento per la transizione digitale l’Ufficio regionale per l’IA, che monitora le implicazioni etiche, normative e di sostenibilità dei sistemi usati nella PA e si raccorda con l’Ufficio europeo per l’IA.","A livello nazionale la legge n. 132/2025 designa come autorità per l’IA l’Agenzia per l’Italia Digitale (AgID) e l’Agenzia per la Cybersicurezza Nazionale (ACN). Il Garante per la protezione dei dati personali tutela la privacy."],aree:"E",amb:["Cybersicurezza","Dati personali","PA"],f:"NotebookLM"},
  {q:"Come mi tutela la legge se un algoritmo viene usato per valutare i lavoratori o selezionare il personale?",a:["La legge n. 132/2025 e il Libro Bianco europeo considerano ad alto rischio l’uso dell’IA nella selezione del personale e nel lavoro. L’IA deve migliorare le condizioni di lavoro e tutelare la salute psicofisica dei lavoratori.","Il datore di lavoro deve informare prima il lavoratore dell’uso dell’IA, senza discriminazioni basate su sesso, età, origine etnica, credo o disabilità. Presso il Ministero del Lavoro è istituito un Osservatorio sull’adozione dell’IA nel mondo del lavoro."],aree:"CB",amb:["Lavoro"],f:"NotebookLM"},
  {q:"Se subisco un danno per un malfunzionamento dell’IA o per contenuti falsi creati con l’IA, quali tutele e sanzioni ci sono?",a:["Nella PA la responsabilità del provvedimento resta sempre in capo alla persona (legge n. 132/2025). Chi subisce un danno conserva il diritto al ricorso giurisdizionale e al risarcimento.","Sul piano penale la legge n. 132/2025 ha introdotto l’art. 612-quater del codice penale, che punisce con la reclusione da uno a cinque anni chi cagiona un danno ingiusto diffondendo immagini, video o voci falsificati con l’IA senza consenso. L’uso insidioso dell’IA è inoltre un’aggravante."],aree:"G",amb:["Giustizia","Diritto d’autore e penale"],f:"NotebookLM"},
- {q:"Come funzionano i marchi di qualità per i cibi e il Registro regionale per le aziende di IA?",a:["Con la l.r. n. 33/2025 la Regione promuove un regime di qualità per la filiera agroalimentare, con marchi di certificazione e disciplinari integrati nella piattaforma blockchain.","Con la l.r. n. 4/2026 è previsto il Registro regionale IA, che censisce su base volontaria chi sviluppa sistemi di IA in Calabria. Le imprese iscritte sono premiate nei bandi regionali."],aree:"FE",amb:["Sviluppo economico"],f:"NotebookLM"},
- {q:"In quale cornice europea e nazionale si collocano le scelte della Calabria su blockchain e intelligenza artificiale?",a:["Le iniziative della Regione seguono l’approccio del Libro Bianco della Commissione europea, recepito con la legge n. 132/2025: un «ecosistema di eccellenza» per lo sviluppo economico e un «ecosistema di fiducia» per i diritti, la privacy e la sicurezza.","La Calabria applica questa visione centrata sulla persona con la tracciabilità alimentare in blockchain e con regole severe per un’IA affidabile e vigilata nell’amministrazione e nella sanità."],aree:"AF",amb:[],f:"NotebookLM"}
+ {q:"Come funzionano i marchi di qualità per i cibi e il Registro regionale per le aziende di IA?",a:["Con la l.r. n. 33/2025 la Regione promuove un regime di qualità per la filiera agroalimentare, con marchi di certificazione e disciplinari integrati nella piattaforma blockchain.","Con la l.r. n. 4/2026 è previsto il Registro regionale IA, che censisce su base volontaria chi sviluppa sistemi di IA in Calabria. Le imprese iscritte sono premiate nei bandi regionali."],aree:"E",amb:["Sviluppo economico"],f:"NotebookLM"},
+ {q:"In quale cornice europea e nazionale si collocano le scelte della Calabria su blockchain e intelligenza artificiale?",a:["Le iniziative della Regione seguono l’approccio del Libro Bianco della Commissione europea, recepito con la legge n. 132/2025: un «ecosistema di eccellenza» per lo sviluppo economico e un «ecosistema di fiducia» per i diritti, la privacy e la sicurezza.","La Calabria applica questa visione centrata sulla persona con la tracciabilità alimentare in blockchain e con regole severe per un’IA affidabile e vigilata nell’amministrazione e nella sanità."],aree:"A",amb:[],f:"NotebookLM"}
 ];
 
 const $ = s => document.querySelector(s);
@@ -294,21 +347,51 @@ const LETTERE = Object.keys(AREE);
 const fonte = k => FONTI.find(f=>f.k===k);
 const badge = L => `<a href="#area-${L}" title="${esc(AREE[L].t)}"><span class="lettera" style="background:${AREE[L].c};width:1.3rem;height:1.3rem;font-size:.75rem;vertical-align:middle">${L}</span> ${esc(AREE[L].t)}</a>`;
 
+/* ---- domande e risposte: dataset di base (file bussola-qa.json) e test di verifica ---- */
+const INSIEMI = {
+ c2:{n:"Settore Commissione Seconda e Commissione speciale di Vigilanza",d:"dataset di base sull’AI Act",g:"ue"},
+ ptq:{n:"Settore Commissioni Prima, Terza e Quinta",d:"dataset di base su legge n. 132/2025 e l.r. n. 4/2026",g:"itcal"},
+ c46:{n:"Settore Commissioni Quarta e Sesta e contro la ’ndrangheta",d:"dataset di base su legge n. 132/2025 e l.r. n. 4/2026",g:"itcal"},
+ test:{n:"Settore Assistenza Organismi e Garanti",d:"test di verifica",g:"test"}
+};
+let TUTTE = QA.map((x,i)=>({s:"test",id:"T"+(i+1),ar:x.aree,amb:x.amb,q:x.q,a:x.a,r:"",f:x.f}));
+const paragrafi = a => (Array.isArray(a)?a:String(a).split("\n")).filter(p=>p.trim());
+
 function qaHtml(x, aperta){
- return `<details class="qa"${aperta?" open":""}><summary>${esc(x.q)}</summary><div class="corpo">${x.a.map(p=>`<p>${esc(p)}</p>`).join("")}
- <ul class="chips">${[...x.aree].map(L=>`<li>${badge(L)}</li>`).join("")}</ul>
- <p class="fontecit">Fonte: Settore Assistenza ai Garanti e Organismi, domande e risposte per i cittadini elaborate con ${x.f} e verificate. Ricontrolla sempre il testo vigente delle norme.</p></div></details>`;
+ const I = INSIEMI[x.s], test = x.s==="test";
+ const chip = x.ar ? [...x.ar].map(L=>`<li>${badge(L)}</li>`).join("") : (test?`<li><span class="vuota">Fuori dalle aree A–G: legge regionale n. 33/2025</span></li>`:"");
+ const amb = (x.amb||[]).map(m=>`<li><span class="vuota">${esc(m)}</span></li>`).join("");
+ return `<details class="qa"${aperta?" open":""}><summary>${test?`<span class="tag-test">Test</span>`:""}${esc(x.q)}</summary><div class="corpo">${paragrafi(x.a).map(p=>`<p>${esc(p)}</p>`).join("")}
+ ${x.r?`<p class="rif"><b>Riferimenti:</b> ${esc(x.r)}</p>`:""}
+ <ul class="chips">${chip}${amb}</ul>
+ <p class="fontecit">${test
+  ? `Fonte: ${I.n}, test di verifica con ${x.f}: risposta prodotta dall’assistente e controllata dal settore.`
+  : `Fonte: ${I.n}, ${I.d}.`} Ricontrolla sempre il testo vigente delle norme.</p></div></details>`;
+}
+
+function elencoQA(contenitore, lista, primi){
+ let n = primi;
+ const disegna = () => {
+  contenitore.innerHTML = lista.slice(0,n).map(x=>qaHtml(x)).join("") +
+   (lista.length>n?`<button type="button" class="altro">Mostra altre ${Math.min(20,lista.length-n)} (in tutto ${lista.length})</button>`:"");
+  const b = contenitore.querySelector(".altro"); if(b) b.addEventListener("click",()=>{ n+=20; disegna(); });
+ };
+ disegna();
 }
 
 function mostraArea(L, sposta){
  const A = AREE[L]; if(!A) return;
  const s = $("#scheda"); s.style.setProperty("--c",A.c);
- const qa = QA.filter(x=>x.aree.includes(L));
+ const qa = TUTTE.filter(x=>x.ar.includes(L));
+ const conta = k => qa.filter(x=>x.s===k).length;
  s.innerHTML = `<p class="occhiello" style="color:${A.c};opacity:1">Area ${L}${A.ruolo?" · "+A.ruolo:""}</p><h3>${esc(A.t)}</h3>
  <div class="livelli">
  <div><b>Legge n. 132/2025</b>${esc(A.l132)}</div>
  <div><b>L.r. Calabria n. 4/2026</b>${esc(A.lr4)}</div></div>
- <h4>Domande e risposte su quest’area (${qa.length})</h4>${qa.length?qa.map(x=>qaHtml(x)).join(""):`<p class="vuota">Nessuna domanda ancora collegata a quest’area.</p>`}`;
+ <h4>Domande e risposte su quest’area (${qa.length})</h4>
+ ${qa.length?`<p class="conteggi">AI Act: ${conta("c2")} · legge n. 132/2025 e l.r. n. 4/2026: ${conta("ptq")+conta("c46")} · test di verifica: ${conta("test")}</p>`:""}
+ <div id="qa-area">${qa.length?"":`<p class="vuota">Caricamento delle domande in corso…</p>`}</div>`;
+ if(qa.length) elencoQA($("#qa-area"), qa, 6);
  document.querySelectorAll("#ruota a").forEach(a=>a.classList.toggle("attiva",a.dataset.l===L));
  document.querySelectorAll("#elenco-aree a").forEach(a=>a.dataset.l===L?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"));
  if(sposta){ s.scrollIntoView({behavior:"smooth",block:"start"}); s.focus({preventScroll:true}); }
@@ -319,7 +402,7 @@ $("#elenco-fonti").innerHTML = `<div class="fonti">${Object.entries(GRUPPI).map(
  const ff = FONTI.filter(f=>f.g===g);
  return `<section class="gruppo" style="--c:${col}"><h3 class="livello">${nome} (${ff.length})</h3>${ff.map(f=>`<details class="fonte" id="fonte-${f.k}">
  <summary><span class="cod">${f.k}</span> ${esc(f.t.split(" — ")[0])}<small>${esc(f.e)}</small></summary>
- <div class="dett">${f.t.includes(" — ")?`<p><b>${esc(f.t)}</b></p>`:""}<p>${esc(f.s)}</p><p>${esc(f.r)}</p><a target="_blank" rel="noopener" href="${f.u}">Testo ufficiale</a></div></details>`).join("")}</section>`;
+ <div class="dett">${f.t.includes(" — ")?`<p><b>${esc(f.t)}</b></p>`:""}<p>${esc(f.s)}</p><p>${esc(f.r)}</p>${f.u?`<a target="_blank" rel="noopener" href="${f.u}">Testo ufficiale</a>`:""}</div></details>`).join("")}</section>`;
 }).join("")}</div>`;
 function apriFonte(){ const m=location.hash.match(/^#fonte-([A-Z0-9]+)$/); if(m){ const d=document.getElementById("fonte-"+m[1]); if(d){ d.open=true; d.scrollIntoView({behavior:"smooth",block:"center"}); } } }
 window.addEventListener("hashchange",apriFonte); apriFonte();
@@ -329,13 +412,17 @@ const VUOTE = new Set("il lo la i gli le un una uno di a da in con su per tra fr
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g," ");
 const radici = s => norm(s).split(/[^a-z0-9]+/).filter(w=>w.length>2 && !VUOTE.has(w)).map(w=>w.slice(0,6));
 const SIN = {privacy:"dati person",garante:"dati person",medic:"sanita",ospedal:"sanita",salute:"sanita",paziente:"sanita",lavorator:"lavoro",impresa:"impres",aziend:"impres",controll:"vigila",sanzion:"penale",reato:"penale",trasparen:"conosc",cibo:"agroal",spesa:"agroal",bambin:"minori",figli:"minori",deepfake:"falsificati",falso:"falsificati",falsi:"falsificati",danno:"risarcimento"};
-const indice = QA.map(x=>({x, q:new Set(radici(x.q)), a:radici(x.a.join(" ")+" "+x.amb.join(" ")+" "+[...x.aree].map(L=>AREE[L].t).join(" "))}));
+let indice = [];
+const indicizza = () => { indice = TUTTE.map(x=>({x, q:new Set(radici(x.q)), a:radici(paragrafi(x.a).join(" ")+" "+(x.r||"")+" "+(x.amb||[]).join(" ")+" "+[...x.ar].map(L=>AREE[L].t).join(" "))})); };
+indicizza();
+const insiemeScelto = () => (document.querySelector('input[name="insieme"]:checked')||{}).value || "tutte";
 function cerca(testo){
  let parole = radici(testo); parole.forEach(w=>{for(const k in SIN) if(w.startsWith(k.slice(0,6))) parole.push(...radici(SIN[k]));});
  parole=[...new Set(parole)];
  const out = $("#risultati");
  if(!parole.length){ out.innerHTML=`<p class="vuota">Scrivi qualche parola in più, per esempio «sanità», «lavoro» o «dati personali».</p>`; return; }
- const ris = indice.map(i=>({x:i.x,p:parole.reduce((t,w)=>t+(i.q.has(w)?3:0)+i.a.filter(v=>v===w).length,0)})).filter(r=>r.p>0).sort((a,b)=>b.p-a.p).filter((r,i,v)=>r.p>=v[0].p*.5).slice(0,4);
+ const ins = insiemeScelto();
+ const ris = indice.filter(i=>ins==="tutte"||INSIEMI[i.x.s].g===ins).map(i=>({x:i.x,p:parole.reduce((t,w)=>t+(i.q.has(w)?3:0)+Math.min(3,i.a.filter(v=>v===w).length),0)})).filter(r=>r.p>0).sort((a,b)=>b.p-a.p).filter((r,i,v)=>r.p>=v[0].p*.5).slice(0,6);
  const ff = FONTI.filter(f=>{const t=radici(f.t+" "+f.r); return parole.some(w=>t.includes(w));}).slice(0,4);
  out.innerHTML = ris.length
   ? `<p><b>${ris.length===1?"Una risposta pertinente":ris.length+" risposte pertinenti"}</b>, dalla più vicina alla tua domanda:</p>${ris.map((r,i)=>qaHtml(r.x,i===0)).join("")}`
@@ -343,6 +430,7 @@ function cerca(testo){
  if(ff.length) out.innerHTML += `<h4>Fonti che potrebbero interessarti</h4><ul class="chips">${ff.map(f=>`<li><a href="#fonte-${f.k}">${f.k} · ${esc(f.t.split(" — ")[0])}</a></li>`).join("")}</ul>`;
 }
 $("#form-cerca").addEventListener("submit",e=>{e.preventDefault(); cerca($("#domanda").value);});
+$("#filtri").addEventListener("change",()=>{ if($("#domanda").value.trim()) cerca($("#domanda").value); });
 const ESEMPI=["Chi controlla l’IA in Calabria?","IA e sanità","Algoritmi e lavoratori","Dati personali","Contenuti falsi creati con l’IA"];
 $("#esempi").innerHTML = ESEMPI.map(t=>`<button type="button">${t}</button>`).join("");
 $("#esempi").addEventListener("click",e=>{ if(e.target.tagName==="BUTTON"){ $("#domanda").value=e.target.textContent; cerca(e.target.textContent);} });
@@ -358,6 +446,14 @@ $("#ambiti").addEventListener("click",e=>{ const m=e.target.dataset.ambito; if(m
 function daIndirizzo(sposta){ const m=location.hash.match(/^#area-([A-G])$/); if(m) mostraArea(m[1],sposta); }
 window.addEventListener("hashchange",()=>daIndirizzo(true));
 daIndirizzo(true);
+
+/* ---- caricamento dei dataset di base ---- */
+fetch("bussola-qa.json").then(r=>r.ok?r.json():Promise.reject(r.status)).then(base=>{
+ TUTTE = base.map(x=>({...x, ar:x.ar||""})).concat(TUTTE);
+ indicizza();
+ const m = location.hash.match(/^#area-([A-G])$/); if(m) mostraArea(m[1],false);
+ if($("#domanda").value.trim()) cerca($("#domanda").value);
+}).catch(()=>{});
 </script>
 </body>
 </html>
