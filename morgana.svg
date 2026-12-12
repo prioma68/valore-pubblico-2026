@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<title>Morgana, la guida della Bussola</title>
+<defs><clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="200" height="200" fill="#f4cba6"/>
+<rect y="128" width="200" height="72" fill="#2f6f8f"/>
+<g fill="#d9906f"><rect x="8" y="112" width="10" height="16"/><rect x="20" y="104" width="8" height="24"/><rect x="30" y="116" width="14" height="12"/><rect x="150" y="108" width="9" height="20"/><rect x="162" y="100" width="7" height="28"/><rect x="172" y="114" width="16" height="14"/></g>
+<g fill="#3f86a6"><rect x="8" y="128" width="10" height="10"/><rect x="20" y="128" width="8" height="15"/><rect x="30" y="128" width="14" height="8"/><rect x="150" y="128" width="9" height="12"/><rect x="162" y="128" width="7" height="17"/><rect x="172" y="128" width="16" height="9"/></g>
+<path d="M60,110 C48,46 152,46 140,110 C146,140 160,150 176,160 L24,160 C40,150 54,140 60,110Z" fill="#141414"/>
+<rect x="88" y="122" width="24" height="26" fill="#e3b08f"/>
+<path d="M0,150 Q25,138 50,150 T100,150 T150,150 T200,150 L200,200 L0,200Z" fill="#185fa5"/>
+<path d="M0,166 Q25,154 50,166 T100,166 T150,166 T200,166 L200,200 L0,200Z" fill="#378add"/>
+<path d="M0,182 Q25,170 50,182 T100,182 T150,182 T200,182 L200,200 L0,200Z" fill="#85b7eb"/>
+<ellipse cx="100" cy="98" rx="28" ry="35" fill="#e8b99a"/>
+<path d="M71,96 C66,56 134,56 129,96 C124,70 98,66 71,96Z" fill="#141414"/>
+<path d="M84,101 Q89,104 94,101 M106,101 Q111,104 116,101" stroke="#2a1a14" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M83,93 Q89,90 95,93 M105,93 Q111,90 117,93" stroke="#141414" stroke-width="1.6" fill="none"/>
+<path d="M93,117 Q100,121 107,117" stroke="#a84a44" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g>
+</svg>

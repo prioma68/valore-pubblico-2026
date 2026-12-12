@@ -38,6 +38,9 @@ h2{font-size:1.45rem;line-height:1.25;margin:2.4rem 0 .6rem;padding-top:1.2rem;b
 .ruota a:hover path,.ruota a:focus path{opacity:.8}
 .ruota a.attiva path{stroke:#ff9900;stroke-width:5}
 .ruota text{fill:#fff;font-weight:700;pointer-events:none}
+.guida-centro{cursor:pointer}.guida-centro:focus{outline:none}.guida-centro:focus circle{stroke:#ff9900}
+.guida{display:flex;gap:.9rem;align-items:flex-start;margin:0 0 1rem}.guida img{flex:none;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--bordo)}
+.fumetto{position:relative;margin:0;background:var(--chiaro);border-radius:6px;padding:.7rem .9rem;font-size:.98rem;line-height:1.5}.fumetto::before{content:"";position:absolute;left:-8px;top:1.4rem;border:8px solid transparent;border-left:0;border-right-color:var(--chiaro)}.fumetto b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--blu);margin-bottom:.2rem}
 .elenco-aree{list-style:none;padding:0;margin:.8rem 0 0;display:grid;gap:.3rem;font-size:.95rem}
 .elenco-aree a{text-decoration:none;display:flex;gap:.5rem;align-items:center;padding:.15rem .3rem;border-radius:3px}
 .elenco-aree a[aria-current]{background:var(--chiaro);font-weight:700}
@@ -157,8 +160,8 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 <ul class="elenco-aree" id="elenco-aree"></ul>
 </div>
 <section class="scheda" id="scheda" aria-live="polite" tabindex="-1">
+<div class="guida"><img src="morgana.svg" alt="" width="76" height="76"><p class="fumetto"><b>Morgana, la guida della Bussola</b>«Le norme possono sembrare lontane. Scelga un’area: Le indicherò gli articoli di riferimento e le domande e risposte collegate.»</p></div>
 <h3>Architettura generale A–G</h3>
-<p class="ruolo">Scegli un’area sulla mappa o nell’elenco.</p>
 <div class="livelli">
 <div><b>Blocco C</b>Destinatari operativi della norma</div>
 <div><b>Blocco E</b>Soggetti di governance, vigilanza e controllo</div>
@@ -359,8 +362,11 @@ const LETTERE = Object.keys(AREE);
   t.setAttribute("x",tx); t.setAttribute("y",ty+12); t.setAttribute("text-anchor","middle"); t.setAttribute("font-size","34"); t.textContent=L;
   a.append(p,t); svg.append(a);
  });
- const c = document.createElementNS(ns,"text"); c.setAttribute("x",cx); c.setAttribute("y",cy-4); c.setAttribute("text-anchor","middle"); c.setAttribute("font-size","17"); c.setAttribute("style","fill:#17324d"); c.textContent="Architettura";
- const c2 = c.cloneNode(); c2.setAttribute("y",cy+18); c2.textContent="generale A–G"; svg.append(c,c2);
+ const g = document.createElementNS(ns,"a"); g.setAttribute("href","#scheda"); g.setAttribute("class","guida-centro"); g.setAttribute("aria-label","Morgana, la guida della Bussola: torna alla vista generale");
+ const im = document.createElementNS(ns,"image"); im.setAttribute("href","morgana.svg"); im.setAttribute("x",cx-r+3); im.setAttribute("y",cy-r+3); im.setAttribute("width",2*r-6); im.setAttribute("height",2*r-6);
+ const bo = document.createElementNS(ns,"circle"); bo.setAttribute("cx",cx); bo.setAttribute("cy",cy); bo.setAttribute("r",r-3); bo.setAttribute("fill","none"); bo.setAttribute("stroke","#fff"); bo.setAttribute("stroke-width","4");
+ g.append(im,bo); svg.append(g);
+ g.addEventListener("click",e=>{ e.preventDefault(); vistaGenerale(); });
  $("#elenco-aree").innerHTML = LETTERE.map(L=>`<li><a href="#area-${L}" data-l="${L}"><span class="lettera" style="background:${AREE[L].c}">${L}</span>${AREE[L].t}</a></li>`).join("");
  $("#ambiti").innerHTML = AMBITI.map(m=>`<li><button type="button" data-ambito="${m}">${m}</button></li>`).join("");
 })();
@@ -400,6 +406,8 @@ function elencoQA(contenitore, lista, primi){
  disegna();
 }
 
+const GENERALE = $("#scheda").innerHTML;
+function vistaGenerale(){ const s=$("#scheda"); s.style.removeProperty("--c"); s.innerHTML=GENERALE; $("#ambiti").innerHTML = AMBITI.map(m=>`<li><button type="button" data-ambito="${m}">${m}</button></li>`).join(""); document.querySelectorAll("#ruota a").forEach(a=>a.classList.remove("attiva")); document.querySelectorAll("#elenco-aree a").forEach(a=>a.removeAttribute("aria-current")); if(location.hash.startsWith("#area-")) history.replaceState(null,"",location.pathname); }
 function mostraArea(L, sposta){
  const A = AREE[L]; if(!A) return;
  const s = $("#scheda"); s.style.setProperty("--c",A.c);
@@ -455,7 +463,7 @@ $("#filtri").addEventListener("change",()=>{ if($("#domanda").value.trim()) cerc
 const ESEMPI=["Chi controlla l’IA in Calabria?","IA e sanità","Algoritmi e lavoratori","Dati personali","Contenuti falsi creati con l’IA"];
 $("#esempi").innerHTML = ESEMPI.map(t=>`<button type="button">${t}</button>`).join("");
 $("#esempi").addEventListener("click",e=>{ if(e.target.tagName==="BUTTON"){ $("#domanda").value=e.target.textContent; cerca(e.target.textContent);} });
-$("#ambiti").addEventListener("click",e=>{ const m=e.target.dataset.ambito; if(m){ $("#domanda").value=m; cerca(m); $("#chiedi").scrollIntoView({block:"start"}); } });
+$("#scheda").addEventListener("click",e=>{ const m=e.target.dataset.ambito; if(m){ $("#domanda").value=m; cerca(m); $("#chiedi").scrollIntoView({block:"start"}); } });
 
 /* ---- assistenti ---- */
 [["#link-notebooklm",LINK_NOTEBOOKLM,"Apri il taccuino NotebookLM"],["#link-copilot",LINK_COPILOT,"Apri l’agente Copilot"]].forEach(([id,url,txt])=>{
