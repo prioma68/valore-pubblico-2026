@@ -337,11 +337,11 @@ const AMBITI = ["Sanità","Dati personali","Lavoro","PA","Giustizia","Cybersicur
 
 const FONTI = [
  {k:"UE01",g:"UE",e:"Regolamento (UE) 2024/1689 del 13 giugno 2024",t:"AI Act — Regole armonizzate sull’intelligenza artificiale",s:"In vigore dal 1° agosto 2024; applicazione progressiva. Da leggere con UE02.",r:"Artt. 2–6: ambito, definizioni, alfabetizzazione, divieti e classificazione. Artt. 25–27: obblighi degli utilizzatori. Art. 50: trasparenza. Artt. 111 e 113: transitorio e decorrenze. Allegati I e III: alto rischio.",u:"https://ai-act-service-desk.ec.europa.eu/it/ai-act-explorer"},
- {k:"UE02",g:"UE",e:"Regolamento (UE) 2026/1744 dell’8 luglio 2026",t:"Omnibus digitale sull’IA — modifiche all’AI Act",s:"In vigore dal 27 luglio 2026.",r:"Modifica l’AI Act, comprese alfabetizzazione e decorrenze. Il capo III, sezioni 1–3, si applica, salvo eccezioni, dal 2 dicembre 2027 per l’allegato III e dal 2 agosto 2028 per l’allegato I.",u:"https://eur-lex.europa.eu/eli/reg/2026/1744/oj"},
+ {k:"UE02",g:"UE",e:"Regolamento (UE) 2026/1744 dell’8 luglio 2026",t:"Omnibus digitale sull’IA — modifiche all’AI Act",s:"In vigore dal 27 luglio 2026.",r:"Modifica l’AI Act, comprese alfabetizzazione e decorrenze. Il capo III, sezioni 1–3, si applica, salvo eccezioni, dal 2 dicembre 2027 per l’allegato III e dal 2 agosto 2028 per l’allegato I.",u:"https://eur-lex.europa.eu/eli/reg/2026/1744/oj/?locale=it"},
  {k:"UE03",g:"UE",e:"Regolamento (UE) 2016/679 del 27 aprile 2016",t:"GDPR — Protezione dei dati personali",s:"In vigore; applicabile dal 25 maggio 2018.",r:"Artt. 5, 6 e 9; informative e diritti; art. 22 sulle decisioni automatizzate; artt. 25, 28, 32 e 35; trasferimenti extra UE. Coordinare con IT04.",u:"https://eur-lex.europa.eu/eli/reg/2016/679/oj/?locale=it"},
- {k:"UE04",g:"UE",e:"Regolamento (UE) 2022/868 del 30 maggio 2022",t:"Data Governance Act",s:"In vigore; applicabile dal 24 settembre 2023.",r:"Riuso di dati protetti detenuti da enti pubblici, intermediazione e altruismo dei dati. Capo II quando il progetto IA usa dati pubblici protetti.",u:"https://eur-lex.europa.eu/eli/reg/2022/868/oj"},
+ {k:"UE04",g:"UE",e:"Regolamento (UE) 2022/868 del 30 maggio 2022",t:"Data Governance Act",s:"In vigore; applicabile dal 24 settembre 2023.",r:"Riuso di dati protetti detenuti da enti pubblici, intermediazione e altruismo dei dati. Capo II quando il progetto IA usa dati pubblici protetti.",u:"https://eur-lex.europa.eu/eli/reg/2022/868/oj/?locale=it"},
  {k:"UE05",g:"UE",e:"Regolamento (UE) 2023/2854 del 13 dicembre 2023",t:"Data Act — Accesso equo ai dati e loro utilizzo",s:"In vigore; applicazione generale dal 12 settembre 2025.",r:"Dati generati da prodotti connessi; accesso pubblico in circostanze eccezionali; passaggio tra servizi di trattamento dati. Non autorizza in generale il trattamento di dati personali."},
- {k:"UE06",g:"UE",e:"Direttiva (UE) 2022/2555 del 14 dicembre 2022",t:"NIS2 — Cibersicurezza",s:"In vigore; per il quadro italiano vedi IT08.",r:"Ambito soggettivo, gestione dei rischi e segnalazione degli incidenti, per infrastrutture e servizi su cui operano i sistemi IA.",u:"https://eur-lex.europa.eu/eli/dir/2022/2555/oj"},
+ {k:"UE06",g:"UE",e:"Direttiva (UE) 2022/2555 del 14 dicembre 2022",t:"NIS2 — Cibersicurezza",s:"In vigore; per il quadro italiano vedi IT08.",r:"Ambito soggettivo, gestione dei rischi e segnalazione degli incidenti, per infrastrutture e servizi su cui operano i sistemi IA.",u:"https://eur-lex.europa.eu/eli/dir/2022/2555/oj/?locale=it"},
  {k:"UE07",g:"UE",e:"Regolamento (UE) 2024/2847 del 23 ottobre 2024",t:"Cyber Resilience Act",s:"In vigore; applicazione generale dall’11 dicembre 2027.",r:"Requisiti di cibersicurezza per prodotti digitali che integrano IA; calendario dell’art. 71.",u:"https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R2847"},
  {k:"UE08",g:"UE",e:"Direttiva (UE) 2024/2853 del 23 ottobre 2024",t:"Responsabilità per danno da prodotti difettosi",s:"Termine di recepimento 9 dicembre 2026.",r:"Include il software nella responsabilità da prodotto. Rilevante per danni connessi a sistemi IA; coordinare con IT02.",u:"https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024L2853"},
  {k:"IT01",g:"IT",e:"Legge 23 settembre 2025, n. 132",t:"Disposizioni e deleghe al Governo in materia di intelligenza artificiale",s:"In vigore dal 10 ottobre 2025.",r:"Fonte nazionale centrale. Art. 14: IA nella PA; artt. 19–20: strategia e autorità; art. 24: deleghe legislative.",u:"https://www.normattiva.it/eli/id/2025/09/25/25G00143/CONSOLIDATED"},
@@ -436,23 +436,33 @@ const normaDi = s => { const t = s.replace(/\([^)]*\)/g," ");
 const NUM = "\\d+(?:-?(?:bis|ter|quater|quinquies))?";
 const RE_ART = new RegExp(`(Artt?\\.?\\s*)(${NUM}(?:\\s*(?:,|e|-)\\s*${NUM})*)`, "gi");
 const ALTRA = /^\s*,?\s*(?:del|della|dello|d\.\s*l|d\.\s*lgs|dl\b|c\.\s*p|c\.\s*c|cod|reg|t\.\s*u)/i;
+function linkArticoli(seg, N){
+ if(!N) return esc(seg);
+ let out = "", ultimo = 0, m;
+ RE_ART.lastIndex = 0;
+ while((m = RE_ART.exec(seg))){
+  out += esc(seg.slice(ultimo, m.index));
+  const dopo = seg.slice(m.index + m[0].length);
+  if(ALTRA.test(dopo)) out += esc(m[0]);
+  else out += esc(m[1]) + m[2].replace(new RegExp(NUM,"gi"), n=>`<a class="art" target="_blank" rel="noopener" href="${N.url(n.toLowerCase())}" title="Apri l’art. ${n} ${N.nome}">${esc(n)}</a>`);
+  ultimo = m.index + m[0].length;
+ }
+ return out + esc(seg.slice(ultimo));
+}
+/* fuori dalle parentesi vale la norma del segmento (o la precedente);
+   tra parentesi si collega solo se la parentesi stessa nomina una delle tre norme (es. «(Art. 185 TUF)» resta testo) */
 function rifLink(r){
  let norma = null;
  return String(r).split(/(;)/).map(seg=>{
   if(seg===";") return seg;
   norma = normaDi(seg) || norma;
-  const N = NORME[norma];
-  if(!N) return esc(seg);
-  let out = "", ultimo = 0, m;
-  RE_ART.lastIndex = 0;
-  while((m = RE_ART.exec(seg))){
-   out += esc(seg.slice(ultimo, m.index));
-   const dopo = seg.slice(m.index + m[0].length);
-   if(ALTRA.test(dopo)) out += esc(m[0]);
-   else out += esc(m[1]) + m[2].replace(new RegExp(NUM,"gi"), n=>`<a class="art" target="_blank" rel="noopener" href="${N.url(n.toLowerCase())}" title="Apri l’art. ${n} ${N.nome}">${esc(n)}</a>`);
-   ultimo = m.index + m[0].length;
-  }
-  return out + esc(seg.slice(ultimo));
+  return seg.split(/(\([^)]*\))/).map(p=>{
+   if(!p.startsWith("(")) return linkArticoli(p, NORME[norma]);
+   const dentro = p.slice(1,-1), propria = normaDi(dentro);
+   /* senza norma propria eredita solo se contiene soltanto articoli, commi e lettere (es. «(Art. 3 c. 3)») */
+   const soloArticoli = !dentro.replace(/\b(?:artt?|articol[oi]|c|commi?|lett|lettera|n)\b\.?/gi," ").replace(new RegExp(NUM,"gi")," ").replace(/\b[a-z]\b\)?/gi," ").replace(/[\s,.;:()–-]+/g,"");
+   return linkArticoli(p, NORME[propria || (soloArticoli ? norma : null)]);
+  }).join("");
  }).join("");
 }
 
