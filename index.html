@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pubblicazione provvisoria in demo · Valore Pubblico 4.0 – Risultati 2026</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--blu:#0066cc;--notte:#17324d;--grigio:#5c6f82;--chiaro:#f2f7fc;--bordo:#d9e1e8;--verde:#00704a;
 --c1:#0066cc;--c2:#6a4fb3;--c3:#00704a;--c4:#b35900;--c5:#17324d}
@@ -77,10 +75,12 @@ td.n{text-align:right;white-space:nowrap}
 footer{background:var(--chiaro);margin-top:3rem;padding:1.8rem 0;font-size:.92rem;color:var(--grigio)}
 @media (max-width:44rem){.confronto{grid-template-columns:1fr}.kpi div:last-child:nth-child(odd){grid-column:1/-1}.ind .num{font-size:2.4rem}body{font-size:17px}table{font-size:.82rem}th,td{padding:.4rem .35rem}.barra a{font-size:.75rem;min-width:1.8rem}}
 </style>
+<link rel="stylesheet" href="comune.css">
+<script src="comune.js" defer></script>
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
-<div class="top"><div class="wrap"><b>Consiglio regionale della Calabria · Performance 2026</b><span class="demo">Pubblicazione provvisoria in demo</span></div></div>
+<div class="top"><div class="wrap"><b>Consiglio regionale della Calabria<span class="solo-pc"> · Performance 2026</span></b><span class="demo">Pubblicazione provvisoria in demo</span></div></div>
 
 <header class="copertina"><div class="wrap">
 <p class="occhiello">Report di risultato 2026 · Obiettivo intersettoriale n. 1</p>
@@ -156,12 +156,13 @@ footer{background:var(--chiaro);margin-top:3rem;padding:1.8rem 0;font-size:.92re
 <div class="fatto"><span class="etich">Cosa abbiamo realizzato</span>
 <p class="sintesi"><b>Sì · target raggiunto</b> tutti gli output richiesti sono disponibili e consultabili nella Bussola</p>
 <table class="evid">
+<caption class="sr-only">Evidenze richieste dalla scheda e dove trovarle</caption>
 <thead><tr><th>La scheda chiede</th><th>Evidenza</th><th>Dove</th></tr></thead>
 <tbody>
 <tr><td>Set strutturato di domande e risposte</td><td><b>530</b> domande e risposte per aree A–G e per livello: 225 UE, 305 Stato e Regione</td><td><a href="bussola.html#dataset">Dataset</a></td></tr>
 <tr><td>Validazione delle domande e risposte</td><td><b>5</b> test di verifica con Copilot e NotebookLM, svolti da 3 strutture</td><td><a href="bussola.html#test">Test</a></td></tr>
 <tr><td>Schede di sintesi UE, statali e regionali, inclusa la l.r. Calabria</td><td><b>3</b> schede finali (AI Act, normativa statale e regionale, l.r. 4/2026) e <b>10</b> schede per blocchi dell’AI Act</td><td><a href="bussola.html#schede">Schede</a></td></tr>
-<tr><td>Prototipo di chatbot in ambiente di test</td><td>Taccuino <b>NotebookLM</b> aperto a tutti; agente <b>Copilot</b> in test, riservato al personale</td><td><a href="bussola.html#ia">Chatbot</a></td></tr>
+<tr><td>Prototipo di chatbot in ambiente di test</td><td>Taccuino <b>NotebookLM</b> aperto a tutti; agente <b>Copilot</b> predisposto, collegamento in attivazione</td><td><a href="bussola.html#ia">Chatbot</a></td></tr>
 <tr><td>Fruibilità degli output</td><td>Ricerca conversazionale sui dataset, senza servizi esterni. Su 40 domande di prova la risposta giusta è al primo posto in <b>25</b> casi e tra le prime tre in <b>38</b> (con la ricerca precedente: 17 e 26)</td><td><a href="bussola.html#chiedi">Chiedi</a></td></tr>
 </tbody>
 </table>
@@ -260,6 +261,7 @@ footer{background:var(--chiaro);margin-top:3rem;padding:1.8rem 0;font-size:.92re
 <h2 class="sez" id="strutture">Le strutture</h2>
 <p class="sotto">Undici strutture partecipano all’obiettivo. La barra indica il peso dell’obiettivo per ciascuna.</p>
 <div class="tab"><table>
+<caption class="sr-only">Strutture che partecipano all’obiettivo: coordinamento, grado di partecipazione e peso</caption>
 <thead><tr><th>Struttura</th><th><abbr title="Coordinamento">Coord.</abbr></th><th><abbr title="Grado di partecipazione">Partec.</abbr></th><th>Peso</th></tr></thead>
 <tbody>
 <tr><td>Segretariato generale</td><td>No</td><td class="n">9%</td><td class="n"><span class="mini" style="width:.4rem"></span>10%</td></tr>
@@ -281,6 +283,7 @@ footer{background:var(--chiaro);margin-top:3rem;padding:1.8rem 0;font-size:.92re
 <footer><div class="wrap">
 <p>Consiglio regionale della Calabria · Obiettivo specifico intersettoriale n. 1, PIAO 2026–2028, scheda rimodulata (pp. 24–28).<br>
 Coordinamento: Settore Commissione Seconda e Commissione speciale di Vigilanza, responsabile dott. Maurizio Priolo · Pagina aggiornata al 12 dicembre 2026 · Pubblicazione provvisoria in demo.</p>
+<p><a href="accessibilita.html">Accessibilità del sito</a></p>
 </div></footer>
 </body>
 </html>

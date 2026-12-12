@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pubblicazione provvisoria in demo · Bussola normativa sull’IA – Valore Pubblico 4.0</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--blu:#0066cc;--notte:#17324d;--grigio:#5c6f82;--chiaro:#f2f7fc;--bordo:#d9e1e8;--verde:#00704a;--ocra:#b35900}
 *{box-sizing:border-box}
@@ -147,13 +145,23 @@ h3[id]{scroll-margin-top:4rem}
 .altro{font:inherit;font-weight:700;background:#fff;color:var(--blu);border:1px solid var(--blu);border-radius:4px;padding:.35rem .9rem;cursor:pointer;margin-top:.4rem}
 .indietro{display:inline-block;margin-top:1.5rem;font-weight:700}
 footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--grigio)}
-@media (max-width:48rem){.mappa{grid-template-columns:1fr}.ruota{max-width:20rem;margin:auto}.top nav{display:none}}
-@media (max-width:40rem){body{font-size:17px}.conv{max-height:none;padding:.6rem}.msg img{width:30px;height:30px}.msg .nuvola{padding:.5rem .6rem}.msg .qa .corpo{padding:.5rem .7rem}.top{position:static}.scheda{padding:1rem}}
+@media (max-width:48rem){.mappa{grid-template-columns:1fr}.ruota{max-width:20rem;margin:auto}
+ .top nav{order:3;flex:1 0 100%;display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -1.25rem;padding:0 1.25rem;border-top:1px solid var(--bordo)}.top nav::-webkit-scrollbar{display:none}
+ .top nav a{margin:0;padding:0 .75rem;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}.top nav a:first-child{padding-left:0}}
+@media (max-width:40rem){body{font-size:17px}.conv{max-height:none;padding:.6rem}.msg img{width:30px;height:30px}.msg .nuvola{padding:.5rem .6rem}.msg .qa .corpo{padding:.5rem .7rem}.scheda{padding:1rem}
+ .top{position:sticky}
+ .liv-tag{font-size:.78rem}.chips a,.chips button{min-height:40px;padding:.35rem .8rem;display:inline-flex;align-items:center}
+ .filtri{gap:0 .6rem}.filtri label{min-height:44px}
+ .cerca{padding:1rem}
+ .cerca input{flex:1 1 10rem;min-height:48px}.cerca button.vai{min-height:48px}
+ .scheda h3{font-size:1.15rem}}
 </style>
+<link rel="stylesheet" href="comune.css">
+<script src="comune.js" defer></script>
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
-<div class="top"><div class="wrap"><a class="home" href="./">← Torna alla pagina principale</a><nav aria-label="Sezioni della pagina"><a href="#mappa">Mappa</a><a href="#chiedi">Chiedi</a><a href="#ia">Con l’IA</a><a href="#documenti">Documenti</a><a href="#fonti">Fonti</a><a href="#avvertenze">Avvertenze</a></nav><span class="demo">Pubblicazione provvisoria in demo</span></div></div>
+<div class="top"><div class="wrap"><a class="home" href="./">← <span class="solo-pc">Torna alla pagina principale</span><span class="solo-mob">Pagina principale</span></a><nav aria-label="Sezioni della pagina"><a href="#mappa">Mappa</a><a href="#chiedi">Chiedi</a><a href="#ia">Con l’IA</a><a href="#documenti">Documenti</a><a href="#fonti">Fonti</a><a href="#avvertenze">Avvertenze</a></nav><span class="demo">Pubblicazione provvisoria in demo</span></div></div>
 
 <header class="copertina"><div class="wrap">
 <p class="occhiello">Consiglio regionale della Calabria · Performance 2026 · Indicatore 2</p>
@@ -312,6 +320,7 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 
 <footer><div class="wrap">
 <p>Consiglio regionale della Calabria · Obiettivo specifico intersettoriale n. 1, PIAO 2026–2028 · Coordinamento: Settore Commissione Seconda e Commissione speciale di Vigilanza, responsabile dott. Maurizio Priolo · Pubblicazione provvisoria in demo. La Bussola è un repertorio ragionato con rinvii ai testi ufficiali e non ne sostituisce la lettura.</p>
+<p><a href="accessibilita.html">Accessibilità del sito</a></p>
 </div></footer>
 
 <script src="bussola-motore.js"></script>

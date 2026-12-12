@@ -1,0 +1,56 @@
+/* Regole comuni a tutte le pagine: accessibilità (WCAG 2.1 AA, linee guida AgID) e resa su cellulare.
+   Va caricato dopo lo stile della pagina, così ne prevale. */
+
+/* Font Titillium Web ospitato sul sito (licenza SIL OFL, vedi font/OFL.txt): nessuna richiesta a server esterni */
+@font-face{font-family:"Titillium Web";font-style:normal;font-weight:400;font-display:swap;src:url(font/titillium-web-400.woff2) format("woff2")}
+@font-face{font-family:"Titillium Web";font-style:normal;font-weight:600;font-display:swap;src:url(font/titillium-web-600.woff2) format("woff2")}
+@font-face{font-family:"Titillium Web";font-style:normal;font-weight:700;font-display:swap;src:url(font/titillium-web-700.woff2) format("woff2")}
+
+/* 1.4.4 testo in unità relative: segue anche la dimensione del carattere scelta nel browser */
+body{font-size:1.125rem}
+
+/* 2.4.7 / 1.4.11 focus ben visibile su fondo chiaro e scuro: anello blu notte e bordo arancione */
+a:focus,button:focus,input:focus,select:focus,textarea:focus,summary:focus,[tabindex]:focus{outline:3px solid #ff9900;outline-offset:3px;box-shadow:0 0 0 3px #17324d}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:focus-visible){outline:none;box-shadow:none}
+.ruota a:focus{box-shadow:none}
+
+.solo-mob{display:none}
+/* testo solo per lettori di schermo */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* pulsante «Torna su» (comune.js) */
+.torna-su{position:fixed;right:1rem;bottom:1rem;z-index:20;min-width:44px;min-height:44px;border:0;border-radius:999px;background:#17324d;color:#fff;font:inherit;font-weight:700;font-size:.9rem;padding:.5rem .9rem;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer}
+.torna-su[hidden]{display:none}
+
+/* ---------- cellulare ---------- */
+@media (max-width:44rem){
+ body{font-size:1.0625rem}
+ /* testata compatta */
+ .top{font-size:.85rem}
+ .top .wrap{min-height:0;padding-top:.35rem;padding-bottom:.35rem;gap:.35rem .6rem}
+ .top a.home{margin:0;padding:.55rem .65rem;min-height:44px;display:inline-flex;align-items:center}
+ .demo{font-size:.8rem;padding:.2rem .5rem}
+ .solo-pc{display:none}
+ .solo-mob{display:inline}
+ .top .wrap{flex-wrap:wrap}
+ .top .demo{max-width:9rem;line-height:1.25;font-size:.78rem}
+ .dett a{display:inline-flex;align-items:center;min-height:44px}
+ .top{transition:transform .2s ease}
+ .top.nascosta{transform:translateY(-100%)}
+ /* aree da toccare di almeno 44 px */
+ .azione,.bottone,.indietro,button{min-height:44px}
+ .azione,.bottone{display:inline-flex;align-items:center}
+ .indietro{display:inline-flex;align-items:center}
+ input[type=radio],input[type=checkbox]{width:1.2rem;height:1.2rem}
+ /* testo mai sotto i 13 px */
+ th,.evid th{font-size:.8rem}
+ /* tabelle trasformate in schede (comune.js aggiunge le etichette) */
+ table.schede-mobili,table.schede-mobili tbody,table.schede-mobili tr,table.schede-mobili td{display:block;width:100%}
+ table.schede-mobili thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ table.schede-mobili tr{border:1px solid #d9e1e8;border-radius:6px;padding:.5rem .8rem;margin:0 0 .7rem;background:#fff}
+ table.schede-mobili td{border:0;padding:.2rem 0;text-align:left!important;white-space:normal!important;width:auto!important}
+ table.schede-mobili td[data-etichetta]::before{content:attr(data-etichetta);display:block;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5c6f82}
+ table.schede-mobili td a{display:inline-flex;align-items:center;min-height:44px}
+ .tab{overflow:visible}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
