@@ -122,7 +122,7 @@ h3[id]{scroll-margin-top:4rem}
 .indietro{display:inline-block;margin-top:1.5rem;font-weight:700}
 footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--grigio)}
 @media (max-width:48rem){.mappa{grid-template-columns:1fr}.ruota{max-width:20rem;margin:auto}.top nav{display:none}}
-@media (max-width:40rem){body{font-size:17px}.scheda{padding:1rem}}
+@media (max-width:40rem){body{font-size:17px}.top{position:static}.scheda{padding:1rem}}
 </style>
 </head>
 <body>
@@ -415,7 +415,7 @@ function mostraArea(L, sposta){
  if(qa.length) elencoQA($("#qa-area"), qa, 6);
  document.querySelectorAll("#ruota a").forEach(a=>a.classList.toggle("attiva",a.dataset.l===L));
  document.querySelectorAll("#elenco-aree a").forEach(a=>a.dataset.l===L?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"));
- if(sposta){ s.scrollIntoView({behavior:"smooth",block:"start"}); s.focus({preventScroll:true}); }
+ if(sposta){ s.scrollIntoView({block:"start"}); s.focus({preventScroll:true}); }
 }
 
 /* ---- fonti ---- */
@@ -425,7 +425,7 @@ $("#elenco-fonti").innerHTML = `<div class="fonti">${Object.entries(GRUPPI).map(
  <summary><span class="cod">${f.k}</span> ${esc(f.t.split(" — ")[0])}<small>${esc(f.e)}</small></summary>
  <div class="dett">${f.t.includes(" — ")?`<p><b>${esc(f.t)}</b></p>`:""}<p>${esc(f.s)}</p><p>${esc(f.r)}</p>${f.u?`<a target="_blank" rel="noopener" href="${f.u}">Testo ufficiale</a>`:""}</div></details>`).join("")}</section>`;
 }).join("")}</div>`;
-function apriFonte(){ const m=location.hash.match(/^#fonte-([A-Z0-9]+)$/); if(m){ const d=document.getElementById("fonte-"+m[1]); if(d){ d.open=true; d.scrollIntoView({behavior:"smooth",block:"center"}); } } }
+function apriFonte(){ const m=location.hash.match(/^#fonte-([A-Z0-9]+)$/); if(m){ const d=document.getElementById("fonte-"+m[1]); if(d){ d.open=true; d.scrollIntoView({block:"center"}); } } }
 window.addEventListener("hashchange",apriFonte); apriFonte();
 
 /* ---- ricerca ---- */
@@ -455,7 +455,7 @@ $("#filtri").addEventListener("change",()=>{ if($("#domanda").value.trim()) cerc
 const ESEMPI=["Chi controlla l’IA in Calabria?","IA e sanità","Algoritmi e lavoratori","Dati personali","Contenuti falsi creati con l’IA"];
 $("#esempi").innerHTML = ESEMPI.map(t=>`<button type="button">${t}</button>`).join("");
 $("#esempi").addEventListener("click",e=>{ if(e.target.tagName==="BUTTON"){ $("#domanda").value=e.target.textContent; cerca(e.target.textContent);} });
-$("#ambiti").addEventListener("click",e=>{ const m=e.target.dataset.ambito; if(m){ $("#domanda").value=m; cerca(m); $("#chiedi").scrollIntoView({behavior:"smooth"}); } });
+$("#ambiti").addEventListener("click",e=>{ const m=e.target.dataset.ambito; if(m){ $("#domanda").value=m; cerca(m); $("#chiedi").scrollIntoView({block:"start"}); } });
 
 /* ---- assistenti ---- */
 [["#link-notebooklm",LINK_NOTEBOOKLM,"Apri il taccuino NotebookLM"],["#link-copilot",LINK_COPILOT,"Apri l’agente Copilot"]].forEach(([id,url,txt])=>{
