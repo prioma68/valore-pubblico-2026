@@ -440,11 +440,53 @@ function rifLink(r){
  }).join("");
 }
 
+/* articoli citati nel testo delle risposte: la norma è quella nominata subito dopo il numero.
+   Se non è nominata, si usa quella della risposta solo per l'AI Act o quando la frase comincia con «L'art. …»;
+   gli articoli di altri atti (codici, decreti, altre leggi) restano senza collegamento. */
+const RE_ART_TESTO = new RegExp(`\\b(artt?\\.\\s*|articol[oi]\\s+)(${NUM}(?:\\s*(?:,|e|-)\\s*${NUM})*)`, "gi");
+const ATTI = [
+ ["ue", /AI\s*Act|2024\/1689/i],
+ ["it", /132\s*\/\s*2025|legge\s+statale|legge\s+(?:n\.?\s*)?132\b|n\.?\s*132\s+del\s+2025/i],
+ ["cal", /L\.\s*R\.|legge\s+regionale|4\s*\/\s*2026/i],
+ ["altro", /TUF\b|testo unico|c\.\s?p\.|c\.\s?c\.|codice|d\.\s?lgs|decreto|d\.\s?l\.|2016\/679|GDPR|Costituzione|TFUE|TUE\b|Carta dei diritti|direttiva|diritto d.autore|stessa legge|legge\s+n\.\s*(?!132)\d|l\.\s*n\.\s*(?!132)\d|l\.\s*r\.\s*(?:n\.\s*)?(?!4\s*\/)\d+\s*\/\s*\d{4}|legge regionale\s+(?:n\.\s*)?(?!4\s*\/)\d+\s*\/|\b(?!132|4\/)\d{1,4}\/(?!2025|2026)\d{4}/i]
+];
+function attoDopo(t){
+ const fine = t.search(/[.;:]\s+[A-ZÀ-Ü(«]|\n/); if(fine>=0) t = t.slice(0,fine);
+ const prossimo = t.search(/\bart(?:t?\.|icol)/i); if(prossimo>0) t = t.slice(0,prossimo);
+ t = t.slice(0,70);
+ let meglio = null, pos = Infinity, lung = 0;
+ for(const [k,re] of ATTI){ const m = t.match(re); if(!m) continue;
+  if(m.index<pos || (m.index===pos && m[0].length>lung)){ pos = m.index; lung = m[0].length; meglio = k; } }
+ if(!meglio && /\b(?:del|della|dello|dell[’']|ex)\s*(?!regolamento|presente|medesim)\S/i.test(t)) return "altro";
+ return meglio;
+}
+function normaRecord(x){
+ if(x.s==="c2") return "ue";
+ const n = new Set(String(x.r||"").split(";").map(s=>normaDi(s)).filter(Boolean));
+ return n.size===1 ? [...n][0] : null;
+}
+function testoLink(p, base){
+ let out = "", ultimo = 0, m;
+ RE_ART_TESTO.lastIndex = 0;
+ while((m = RE_ART_TESTO.exec(p))){
+  let dopo = p.slice(m.index + m[0].length);
+  const prima = p.slice(0, m.index);
+  if(prima.lastIndexOf("(") > prima.lastIndexOf(")")){ const c = dopo.indexOf(")"); if(c>=0) dopo = dopo.slice(0,c); }
+  const atto = attoDopo(dopo);
+  const inizio = /(?:^|[.;:!?]\s+)L?[’']?\s*$/i.test(p.slice(0, m.index));
+  const k = atto==="altro" ? null : (atto || ((base==="ue" || inizio) ? base : null));
+  out += esc(p.slice(ultimo, m.index));
+  out += k ? esc(m[1]) + m[2].replace(new RegExp(NUM,"gi"), n=>`<a class="art" target="_blank" rel="noopener" href="${NORME[k].url(n.toLowerCase())}" title="Apri l’art. ${n} ${NORME[k].nome}">${esc(n)}</a>`) : esc(m[0]);
+  ultimo = m.index + m[0].length;
+ }
+ return out + esc(p.slice(ultimo));
+}
+
 function qaHtml(x, aperta){
  const I = INSIEMI[x.s], test = x.s==="test";
  const chip = x.ar ? [...x.ar].map(L=>`<li>${badge(L)}</li>`).join("") : (test?`<li><span class="vuota">Fuori dalle aree A–G: legge regionale n. 33/2025</span></li>`:"");
  const amb = (x.amb||[]).map(m=>`<li><span class="vuota">${esc(m)}</span></li>`).join("");
- return `<details class="qa"${aperta?" open":""}><summary>${test?`<span class="tag-test">Test</span>`:""}${esc(x.q)}</summary><div class="corpo">${paragrafi(x.a).map(p=>`<p>${esc(p)}</p>`).join("")}
+ return `<details class="qa"${aperta?" open":""}><summary>${test?`<span class="tag-test">Test</span>`:""}${esc(x.q)}</summary><div class="corpo">${paragrafi(x.a).map(p=>`<p>${testoLink(p, normaRecord(x))}</p>`).join("")}
  ${x.r?`<p class="rif"><b>Riferimenti:</b> ${rifLink(x.r)}</p>`:""}
  <ul class="chips">${chip}${amb}</ul>
  <p class="fontecit">${test
