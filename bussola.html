@@ -85,6 +85,10 @@ details.qa .corpo p{margin:.3rem 0 .6rem}
 .ia article p{font-size:.95rem;color:var(--grigio);margin:.3rem 0 .8rem}
 .bottone{display:inline-block;font-weight:700;text-decoration:none;background:var(--c);color:#fff;padding:.45rem 1rem;border-radius:4px}
 .bottone[aria-disabled="true"]{background:#e6ebf0;color:var(--grigio);cursor:not-allowed}
+.avvertenze h3{font-size:1.1rem;margin:1.4rem 0 .3rem}
+.avvertenze h4{font-size:1rem;margin:1rem 0 .2rem}
+.avvertenze ul{padding-left:1.2rem;margin:.3rem 0}
+.avvertenze li{margin:.35rem 0}
 .avvertenza{border-left:4px solid #cc9900;background:#fff8e1;padding:.8rem 1rem;font-size:.92rem;margin-top:1rem}
 .doc{list-style:none;padding:0;margin:.6rem 0}
 .doc li{padding:.45rem 0;border-bottom:1px solid var(--bordo)}
@@ -97,12 +101,12 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
-<div class="top"><div class="wrap"><a class="home" href="./">← Torna alla pagina principale</a><nav aria-label="Sezioni della pagina"><a href="#mappa">Mappa</a><a href="#fonti">Fonti</a><a href="#chiedi">Chiedi</a><a href="#ia">Con l’IA</a></nav><span class="demo">Pubblicazione provvisoria in demo</span></div></div>
+<div class="top"><div class="wrap"><a class="home" href="./">← Torna alla pagina principale</a><nav aria-label="Sezioni della pagina"><a href="#mappa">Mappa</a><a href="#chiedi">Chiedi</a><a href="#ia">Con l’IA</a><a href="#documenti">Documenti</a><a href="#fonti">Fonti</a><a href="#avvertenze">Avvertenze</a></nav><span class="demo">Pubblicazione provvisoria in demo</span></div></div>
 
 <header class="copertina"><div class="wrap">
 <p class="occhiello">Consiglio regionale della Calabria · Performance 2026 · Indicatore 2</p>
 <h1>Bussola normativa integrata sull’intelligenza artificiale</h1>
-<p>Una mappa per orientarsi tra le regole europee, statali e regionali sull’IA. Le fonti statale e regionale si sviluppano in coerenza con il Regolamento UE.</p>
+<p>Una mappa per orientarsi tra le regole europee, statali e regionali sull’IA.</p>
 <ol class="catena" aria-label="Gerarchia delle fonti">
 <li>AI Act (fonte primaria UE)</li>
 <li><span>Legge statale n. 132/2025</span></li>
@@ -112,7 +116,7 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 
 <main id="contenuto"><div class="wrap">
 <div class="testo">
-<p class="lead">La Bussola organizza le norme in sette aree tematiche, dalla A alla G. Scegli un’area sulla mappa: trovi gli articoli di riferimento, le fonti ufficiali, le domande e risposte collegate e le aree vicine da cui proseguire.</p>
+<p class="lead">La Bussola organizza le norme in sette aree tematiche, dalla A alla G. Scegli un’area sulla mappa: trovi gli articoli di riferimento della legge n. 132/2025 e della legge regionale n. 4/2026 e le domande e risposte collegate.</p>
 </div>
 
 <h2 id="mappa">La mappa delle aree tematiche</h2>
@@ -133,10 +137,6 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 </section>
 </div>
 
-<h2 id="fonti">Le fonti</h2>
-<p class="testo">Il repertorio censisce 19 atti: 8 europei, 9 statali e 2 calabresi, con ricognizione aggiornata al 20 ottobre 2026. «In vigore» non significa che ogni obbligo sia già applicabile: prima di ogni istruttoria va consultato il testo vigente.</p>
-<div id="elenco-fonti"></div>
-
 <h2 id="chiedi">Chiedi alla Bussola</h2>
 <div class="testo"><p>Cerca tra le domande e risposte già verificate dalle strutture del Consiglio. Le risposte sono testi scritti e controllati in anticipo: la ricerca non usa l’intelligenza artificiale e quello che scrivi non esce da questa pagina.</p></div>
 <form class="cerca" id="form-cerca" role="search">
@@ -146,13 +146,13 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 </form>
 <div class="risultati" id="risultati" aria-live="polite"></div>
 
-<h2 id="ia">Approfondisci con l’intelligenza artificiale</h2>
+<h2 id="ia">Approfondisci con l’IA</h2>
 <div class="testo"><p>Per domande più articolate puoi usare un assistente di IA che lavora sulle fonti della Bussola.</p></div>
 <div class="ia">
 <article style="--c:#1a7f5a"><small>Aperto a tutti · serve un account Google</small><h3>Taccuino NotebookLM della Bussola</h3><p>Risponde basandosi solo sulle fonti caricate e indica il passaggio da cui ha tratto la risposta.</p><a class="bottone" id="link-notebooklm" target="_blank" rel="noopener" href="#ia" aria-disabled="true">Collegamento in preparazione</a></article>
 <article style="--c:#5b3fa0"><small>Riservato al personale del Consiglio</small><h3>Agente Copilot «Bussola IA Calabria»</h3><p>Prototipo di chatbot normativo in ambiente di test. Si apre solo con l’account istituzionale.</p><a class="bottone" id="link-copilot" target="_blank" rel="noopener" href="#ia" aria-disabled="true">Collegamento in preparazione</a></article>
 </div>
-<p class="avvertenza"><b>Prima di aprire un assistente.</b> Stai per interagire con un sistema di intelligenza artificiale gestito da un fornitore esterno. Le risposte possono contenere errori: verifica sempre sulle fonti ufficiali. Non inserire dati personali o informazioni riservate.</p>
+<p class="avvertenza"><b>Prima di aprire un assistente.</b> Stai per interagire con un sistema di intelligenza artificiale gestito da un fornitore esterno. Le risposte possono contenere errori: verifica sempre sulle fonti ufficiali. Non inserire dati personali o informazioni riservate. Leggi le <a href="#avvertenze">avvertenze d’uso</a>.</p>
 
 <h2 id="documenti">I documenti della Bussola</h2>
 <ul class="doc">
@@ -163,11 +163,40 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 <li><a target="_blank" rel="noopener" href="garanti-qa-notebooklm.pdf">Domande e risposte per i cittadini sull’IA (NotebookLM)</a><em>Garanti e Organismi</em></li>
 </ul>
 
+<h2 id="fonti">Le fonti</h2>
+<p class="testo">Il repertorio censisce 19 atti: 8 europei, 9 statali e 2 calabresi, con ricognizione aggiornata al 20 ottobre 2026. «In vigore» non significa che ogni obbligo sia già applicabile: prima di ogni istruttoria va consultato il testo vigente.</p>
+<div id="elenco-fonti"></div>
+
+<h2 id="avvertenze">Disclaimer e avvertenze d’uso</h2>
+<div class="avvertenze testo">
+<h3>1. Natura del servizio e valore legale</h3>
+<p>La <b>Bussola normativa digitale</b> è un repertorio ragionato di orientamento integrato tra le regole europee (Regolamento UE 2024/1689 – AI Act), statali (Legge 23 settembre 2025, n. 132) e regionali (Legge regionale Calabria 2 febbraio 2026, n. 4), sviluppato nell’ambito dell’Obiettivo specifico intersettoriale n. 1 del PIAO 2026–2028 e dell’indicatore di performance del Consiglio regionale della Calabria.</p>
+<ul>
+<li><b>Assenza di valore legale sostitutivo.</b> La Bussola ha natura esclusivamente divulgativa e di ausilio conoscitivo; essa <b>non sostituisce in alcun modo la lettura dei testi normativi ufficiali</b> pubblicati sulle Gazzette Ufficiali o sul Bollettino Ufficiale della Regione Calabria.</li>
+<li><b>Verifica della vigenza e delle decorrenze.</b> Il repertorio censisce atti europei, statali e regionali aggiornati. La dicitura «in vigore» indica la presenza dell’atto nell’ordinamento, ma non implica che ogni singolo obbligo sia già applicabile, stante il regime di applicazione progressiva e differita delle norme europee e dei decreti attuativi nazionali. Prima di svolgere qualsiasi attività istruttoria o procedimentale, è necessario consultare il testo vigente e ufficiale.</li>
+</ul>
+<h3>2. Distinzione tra i due strumenti di ricerca della piattaforma</h3>
+<h4>A) Sezione «Chiedi alla Bussola» (ricerca deterministica senza IA)</h4>
+<ul>
+<li><b>Modalità di funzionamento.</b> La consultazione all’interno del repertorio di domande e risposte verificate dalle strutture del Consiglio regionale viene effettuata <b>senza l’impiego di algoritmi di intelligenza artificiale</b>.</li>
+<li><b>Riservatezza dei dati locali.</b> Le risposte consultabili sono testi scritti e controllati in anticipo. I termini digitati nel campo di ricerca rimangono all’interno della pagina dell’utente e non vengono trasmessi a sistemi esterni.</li>
+</ul>
+<h4>B) Sezione «Approfondisci con l’IA» (assistente conversazionale)</h4>
+<ul>
+<li><b>Avviso di interazione con IA (art. 50 Regolamento UE 2024/1689).</b> L’utilizzo dei sistemi di approfondimento (taccuino NotebookLM o agente Copilot) comporta l’interazione diretta con un sistema di intelligenza artificiale generativa gestito da un fornitore tecnologico esterno.</li>
+<li><b>Possibilità di inesattezze.</b> Le risposte dell’assistente IA sono generate automaticamente a partire dai documenti caricati; esse <b>possono contenere errori o inesattezze</b>. L’utente è tenuto a verificare sempre la rispondenza delle informazioni consultando le fonti ufficiali di riferimento.</li>
+<li><b>Supervisione e riserva decisionale umana (art. 14 L. 132/2025; art. 2 L.R. 4/2026).</b> L’assistente IA svolge una funzione strettamente ausiliaria. Nessun output generato dal sistema costituisce parere giuridico, consulenza vincolante o determinazione amministrativa.</li>
+<li><b>Divieto di inserimento di dati personali o riservati (Regolamento UE 2016/679 – GDPR).</b> È fatto divieto agli utenti di inserire all’interno della chat dell’IA <b>dati personali riservati, informazioni sensibili, dati sanitari o notizie coperte da segreto d’ufficio</b>.</li>
+</ul>
+<h3>3. Stato della pubblicazione</h3>
+<p>La piattaforma è attualmente resa accessibile in <b>modalità di pubblicazione provvisoria in ambiente demo e di test</b> ai fini di verifica della funzionalità. L’amministrazione si riserva la facoltà di aggiornare o modificare i contenuti e gli strumenti in qualsiasi momento per garantire il costante allineamento normativo.</p>
+</div>
+
 <a class="indietro" href="./">← Torna al report di risultato</a>
 </div></main>
 
 <footer><div class="wrap">
-<p>Consiglio regionale della Calabria · Obiettivo specifico intersettoriale n. 1, PIAO 2026–2028 · Coordinamento: Settore Commissione Seconda e Commissione speciale di Vigilanza · Pubblicazione provvisoria in demo. La Bussola è un repertorio ragionato con rinvii ai testi ufficiali e non ne sostituisce la lettura.</p>
+<p>Consiglio regionale della Calabria · Obiettivo specifico intersettoriale n. 1, PIAO 2026–2028 · Coordinamento: Settore Commissione Seconda e Commissione speciale di Vigilanza, responsabile dott. Maurizio Priolo · Pubblicazione provvisoria in demo. La Bussola è un repertorio ragionato con rinvii ai testi ufficiali e non ne sostituisce la lettura.</p>
 </div></footer>
 
 <script>
@@ -176,13 +205,13 @@ const LINK_NOTEBOOKLM = "https://notebook.google.com/notebook/fcac6fb9-2bed-4af8
 const LINK_COPILOT = "";
 
 const AREE = {
- A:{t:"Principi generali e finalità",c:"#1d4f91",l132:"artt. 1–4 — finalità, definizioni, principi, informazione e dati",lr4:"artt. 1–2 e art. 3 c.1 — oggetto, finalità, definizioni, IA affidabile",ue:"artt. 2–4 — ambito, definizioni, alfabetizzazione",fonti:["UE01","UE02","IT01","CAL01","IT05"],vicine:{B:"come i principi si traducono nella gestione del rischio",D:"trasparenza come principio",F:"promozione dell’innovazione"}},
- B:{t:"Approccio basato sul rischio",c:"#1a6496",l132:"art. 1 c.1; art. 3 c.6; art. 24 c.5 lett. d) — rischio, cybersicurezza, classificazione",lr4:"art. 1 c.1; art. 3 c.1; art. 8 c.1 — prevenzione dei rischi, sistemi ad alto rischio",ue:"artt. 5–6 e allegati I e III — divieti, classificazione, alto rischio",fonti:["UE01","UE02","UE06","UE07","IT08"],vicine:{C:"chi deve rispettare gli obblighi",E:"chi vigila",G:"cosa succede se le regole non sono rispettate"}},
- C:{t:"Obblighi dei soggetti coinvolti",c:"#13707f",ruolo:"Destinatari operativi della norma",l132:"artt. 7–15 — sanità, ricerca, lavoro, professioni, PA, giustizia",lr4:"artt. 1 c.3, 3, 4, 5, 7 — Regione, PA, soggetti iscritti al Registro, aziende sanitarie",ue:"artt. 25–27 — ruoli e obblighi degli utilizzatori, impatto sui diritti",fonti:["UE01","UE03","IT01","IT04","IT07","IT09","CAL01"],vicine:{B:"il livello di rischio da cui dipendono gli obblighi",D:"gli obblighi di informazione",E:"chi controlla"}},
- D:{t:"Trasparenza, documentazione e tracciabilità",c:"#0f6e6e",l132:"artt. 3, 4, 7, 10, 11, 13, 14 — conoscibilità, informazione, tracciabilità",lr4:"artt. 1 c.3, 4 c.3, 7 lett. e/g/h, 8 c.5–6 — trasparenza, open data, divulgazione",ue:"art. 50 — obblighi di trasparenza",fonti:["UE01","UE03","UE04","IT04","IT06","IT07"],vicine:{A:"i principi di partenza",C:"chi deve informare",E:"la documentazione per i controlli"}},
- E:{t:"Governance, vigilanza e controlli",c:"#0e6655",ruolo:"Soggetti di governance, vigilanza e controllo",l132:"artt. 12, 19, 20, 24 — Osservatorio, Strategia nazionale, AgID, ACN, autorità",lr4:"artt. 5, 6, 7, 8 — Registro regionale IA, Ufficio regionale IA, Giunta, Consiglio",ue:"",fonti:["IT01","IT03","IT08","CAL01","CAL02"],vicine:{B:"i rischi da sorvegliare",C:"i soggetti controllati",G:"le sanzioni"}},
- F:{t:"Misure di supporto, innovazione e ambienti di sperimentazione",c:"#2a5db0",l132:"artt. 5, 8, 10, 18, 21, 22, 23, 24 — ricerca, piattaforme, cybersicurezza, investimenti, sperimentazione",lr4:"artt. 3, 4, 5 c.2, 7 — formazione, mercato regionale, sanità digitale, collaborazione, R&S",ue:"",fonti:["IT01","CAL01","CAL02","UE04","UE05"],vicine:{A:"le finalità",C:"gli obblighi di chi sperimenta",E:"il Registro e l’Ufficio regionale"}},
- G:{t:"Regime sanzionatorio e disposizioni finali",c:"#17324d",l132:"artt. 24–28 — deleghe, sanzioni, diritto d’autore, penale, clausola finanziaria, finali",lr4:"artt. 8–10 — clausola valutativa, norma di rinvio, invarianza finanziaria",ue:"artt. 111 e 113 — disposizioni transitorie e decorrenze",fonti:["IT01","IT02","UE08","CAL01"],vicine:{B:"le violazioni più gravi",E:"chi applica le sanzioni"}}
+ A:{t:"Principi generali e finalità",c:"#1d4f91",l132:"artt. 1–4 — finalità, definizioni, principi, informazione e dati",lr4:"artt. 1–2 e art. 3 c.1 — oggetto, finalità, definizioni, IA affidabile"},
+ B:{t:"Approccio basato sul rischio",c:"#1a6496",l132:"art. 1 c.1; art. 3 c.6; art. 24 c.5 lett. d) — rischio, cybersicurezza, classificazione",lr4:"art. 1 c.1; art. 3 c.1; art. 8 c.1 — prevenzione dei rischi, sistemi ad alto rischio"},
+ C:{t:"Obblighi dei soggetti coinvolti",c:"#13707f",ruolo:"Destinatari operativi della norma",l132:"artt. 7–15 — sanità, ricerca, lavoro, professioni, PA, giustizia",lr4:"artt. 1 c.3, 3, 4, 5, 7 — Regione, PA, soggetti iscritti al Registro, aziende sanitarie"},
+ D:{t:"Trasparenza, documentazione e tracciabilità",c:"#0f6e6e",l132:"artt. 3, 4, 7, 10, 11, 13, 14 — conoscibilità, informazione, tracciabilità",lr4:"artt. 1 c.3, 4 c.3, 7 lett. e/g/h, 8 c.5–6 — trasparenza, open data, divulgazione"},
+ E:{t:"Governance, vigilanza e controlli",c:"#0e6655",ruolo:"Soggetti di governance, vigilanza e controllo",l132:"artt. 12, 19, 20, 24 — Osservatorio, Strategia nazionale, AgID, ACN, autorità",lr4:"artt. 5, 6, 7, 8 — Registro regionale IA, Ufficio regionale IA, Giunta, Consiglio"},
+ F:{t:"Misure di supporto, innovazione e ambienti di sperimentazione",c:"#2a5db0",l132:"artt. 5, 8, 10, 18, 21, 22, 23, 24 — ricerca, piattaforme, cybersicurezza, investimenti, sperimentazione",lr4:"artt. 3, 4, 5 c.2, 7 — formazione, mercato regionale, sanità digitale, collaborazione, R&S"},
+ G:{t:"Regime sanzionatorio e disposizioni finali",c:"#17324d",l132:"artt. 24–28 — deleghe, sanzioni, diritto d’autore, penale, clausola finanziaria, finali",lr4:"artt. 8–10 — clausola valutativa, norma di rinvio, invarianza finanziaria"}
 };
 const AMBITI = ["Sanità","Dati personali","Lavoro","PA","Giustizia","Cybersicurezza","Sviluppo economico","Diritto d’autore e penale"];
 
@@ -257,7 +286,6 @@ const LETTERE = Object.keys(AREE);
 })();
 
 const fonte = k => FONTI.find(f=>f.k===k);
-const areeDiFonte = k => LETTERE.filter(L=>AREE[L].fonti.includes(k));
 const badge = L => `<a href="#area-${L}" title="${esc(AREE[L].t)}"><span class="lettera" style="background:${AREE[L].c};width:1.3rem;height:1.3rem;font-size:.75rem;vertical-align:middle">${L}</span> ${esc(AREE[L].t)}</a>`;
 
 function qaHtml(x, aperta){
@@ -272,11 +300,8 @@ function mostraArea(L, sposta){
  const qa = QA.filter(x=>x.aree.includes(L));
  s.innerHTML = `<p class="occhiello" style="color:${A.c};opacity:1">Area ${L}${A.ruolo?" · "+A.ruolo:""}</p><h3>${esc(A.t)}</h3>
  <div class="livelli">
- ${A.ue?`<div><b>AI Act</b>${esc(A.ue)}</div>`:""}
  <div><b>Legge n. 132/2025</b>${esc(A.l132)}</div>
  <div><b>L.r. Calabria n. 4/2026</b>${esc(A.lr4)}</div></div>
- <h4>Fonti da consultare</h4><ul class="chips">${A.fonti.map(k=>`<li><a href="#fonte-${k}">${k} · ${esc(fonte(k).t.split(" — ")[0])}</a></li>`).join("")}</ul>
- <h4>Prosegui con le aree collegate</h4><ul class="chips">${Object.entries(A.vicine).map(([V,perche])=>`<li><a href="#area-${V}"><b>${V}</b> · ${esc(perche)}</a></li>`).join("")}</ul>
  <h4>Domande e risposte su quest’area (${qa.length})</h4>${qa.length?qa.map(x=>qaHtml(x)).join(""):`<p class="vuota">Nessuna domanda ancora collegata a quest’area.</p>`}`;
  document.querySelectorAll("#ruota a").forEach(a=>a.classList.toggle("attiva",a.dataset.l===L));
  document.querySelectorAll("#elenco-aree a").forEach(a=>a.dataset.l===L?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"));
@@ -288,8 +313,7 @@ $("#elenco-fonti").innerHTML = Object.entries(GRUPPI).map(([g,[nome,col]])=>{
  const ff = FONTI.filter(f=>f.g===g);
  return `<h3 class="livello">${nome} (${ff.length})</h3><div class="fonti">${ff.map(f=>`<div class="fonte" id="fonte-${f.k}" style="--c:${col}">
  <span class="cod">${f.k}</span><h4>${esc(f.t)}</h4><p><b>${esc(f.e)}</b> · ${esc(f.s)}</p><p>${esc(f.r)}</p>
- <a target="_blank" rel="noopener" href="${f.u}">Testo ufficiale</a>
- ${areeDiFonte(f.k).length?`<ul class="chips aree">${areeDiFonte(f.k).map(L=>`<li><a href="#area-${L}">Area ${L}</a></li>`).join("")}</ul>`:""}</div>`).join("")}</div>`;
+ <a target="_blank" rel="noopener" href="${f.u}">Testo ufficiale</a></div>`).join("")}</div>`;
 }).join("");
 
 /* ---- ricerca ---- */
