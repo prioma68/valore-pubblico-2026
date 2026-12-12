@@ -54,13 +54,16 @@ h2{font-size:1.45rem;line-height:1.25;margin:2.4rem 0 .6rem;padding-top:1.2rem;b
 .chips a:hover,.chips button:hover{border-color:var(--blu)}
 .vuota{color:var(--grigio)}
 /* fonti */
-.fonti{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.9rem;margin-top:.6rem}
-.fonte{border:1px solid var(--bordo);border-left:5px solid var(--c);border-radius:4px;padding:.8rem 1rem;scroll-margin-top:4rem;font-size:.93rem}
-.fonte:target{box-shadow:0 0 0 3px #ff9900}
-.fonte .cod{font-weight:700;font-size:.8rem;color:var(--c);letter-spacing:.05em}
-.fonte h4{margin:.1rem 0 .3rem;font-size:1rem;line-height:1.3}
-.fonte p{margin:.25rem 0;color:var(--grigio)}
-.fonte .aree{margin-top:.4rem}
+.fonti{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem 1.6rem;margin-top:.6rem;align-items:start}
+.gruppo{border-top:4px solid var(--c)}
+.gruppo h3.livello{margin:.5rem 0 .2rem;font-size:1rem;color:var(--c)}
+.fonte{border-bottom:1px solid var(--bordo);scroll-margin-top:5rem;font-size:.92rem}
+.fonte:target summary{background:#fff3d6}
+.fonte summary{cursor:pointer;padding:.4rem .2rem;line-height:1.3;font-weight:600}
+.fonte summary small{display:block;font-weight:400;color:var(--grigio);font-size:.82rem;margin-left:3.1rem}
+.fonte .cod{display:inline-block;min-width:2.8rem;font-weight:700;font-size:.8rem;color:var(--c);letter-spacing:.04em}
+.fonte .dett{padding:.1rem .2rem .7rem 3.3rem;color:var(--grigio)}
+.fonte .dett p{margin:.25rem 0}
 h3.livello{margin:1.6rem 0 .2rem;font-size:1.1rem}
 /* ricerca */
 .cerca{background:var(--chiaro);border-radius:6px;padding:1.2rem 1.4rem;margin-top:1rem}
@@ -85,10 +88,13 @@ details.qa .corpo p{margin:.3rem 0 .6rem}
 .ia article p{font-size:.95rem;color:var(--grigio);margin:.3rem 0 .8rem}
 .bottone{display:inline-block;font-weight:700;text-decoration:none;background:var(--c);color:#fff;padding:.45rem 1rem;border-radius:4px}
 .bottone[aria-disabled="true"]{background:#e6ebf0;color:var(--grigio);cursor:not-allowed}
-.avvertenze h3{font-size:1.1rem;margin:1.4rem 0 .3rem}
-.avvertenze h4{font-size:1rem;margin:1rem 0 .2rem}
-.avvertenze ul{padding-left:1.2rem;margin:.3rem 0}
-.avvertenze li{margin:.35rem 0}
+h2#avvertenze{font-size:.95rem;text-transform:uppercase;letter-spacing:.05em;color:var(--grigio);margin-top:3rem}
+.avvertenze{font-size:.78rem;line-height:1.5;color:var(--grigio);max-width:56rem}
+.avvertenze p{margin:.3rem 0}
+.avvertenze h3{font-size:.8rem;margin:.9rem 0 .15rem;color:var(--grigio)}
+.avvertenze h4{font-size:.78rem;margin:.5rem 0 .1rem;color:var(--grigio)}
+.avvertenze ul{padding-left:1rem;margin:.2rem 0}
+.avvertenze li{margin:.15rem 0}
 .avvertenza{border-left:4px solid #cc9900;background:#fff8e1;padding:.8rem 1rem;font-size:.92rem;margin-top:1rem}
 .doc{list-style:none;padding:0;margin:.6rem 0}
 .doc li{padding:.45rem 0;border-bottom:1px solid var(--bordo)}
@@ -168,7 +174,7 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 <div id="elenco-fonti"></div>
 
 <h2 id="avvertenze">Disclaimer e avvertenze d’uso</h2>
-<div class="avvertenze testo">
+<div class="avvertenze">
 <h3>1. Natura del servizio e valore legale</h3>
 <p>La <b>Bussola normativa digitale</b> è un repertorio ragionato di orientamento integrato tra le regole europee (Regolamento UE 2024/1689 – AI Act), statali (Legge 23 settembre 2025, n. 132) e regionali (Legge regionale Calabria 2 febbraio 2026, n. 4), sviluppato nell’ambito dell’Obiettivo specifico intersettoriale n. 1 del PIAO 2026–2028 e dell’indicatore di performance del Consiglio regionale della Calabria.</p>
 <ul>
@@ -309,12 +315,14 @@ function mostraArea(L, sposta){
 }
 
 /* ---- fonti ---- */
-$("#elenco-fonti").innerHTML = Object.entries(GRUPPI).map(([g,[nome,col]])=>{
+$("#elenco-fonti").innerHTML = `<div class="fonti">${Object.entries(GRUPPI).map(([g,[nome,col]])=>{
  const ff = FONTI.filter(f=>f.g===g);
- return `<h3 class="livello">${nome} (${ff.length})</h3><div class="fonti">${ff.map(f=>`<div class="fonte" id="fonte-${f.k}" style="--c:${col}">
- <span class="cod">${f.k}</span><h4>${esc(f.t)}</h4><p><b>${esc(f.e)}</b> · ${esc(f.s)}</p><p>${esc(f.r)}</p>
- <a target="_blank" rel="noopener" href="${f.u}">Testo ufficiale</a></div>`).join("")}</div>`;
-}).join("");
+ return `<section class="gruppo" style="--c:${col}"><h3 class="livello">${nome} (${ff.length})</h3>${ff.map(f=>`<details class="fonte" id="fonte-${f.k}">
+ <summary><span class="cod">${f.k}</span> ${esc(f.t.split(" — ")[0])}<small>${esc(f.e)}</small></summary>
+ <div class="dett">${f.t.includes(" — ")?`<p><b>${esc(f.t)}</b></p>`:""}<p>${esc(f.s)}</p><p>${esc(f.r)}</p><a target="_blank" rel="noopener" href="${f.u}">Testo ufficiale</a></div></details>`).join("")}</section>`;
+}).join("")}</div>`;
+function apriFonte(){ const m=location.hash.match(/^#fonte-([A-Z0-9]+)$/); if(m){ const d=document.getElementById("fonte-"+m[1]); if(d){ d.open=true; d.scrollIntoView({behavior:"smooth",block:"center"}); } } }
+window.addEventListener("hashchange",apriFonte); apriFonte();
 
 /* ---- ricerca ---- */
 const VUOTE = new Set("il lo la i gli le un una uno di a da in con su per tra fra e o ma se che chi come cosa quale quali quando dove perche del della dei delle degli al alla ai alle dal dalla nel nella nei sul sulla mi ti ci si non ho ha hanno sono e anche piu puo possono essere viene vengono questo questa intelligenza artificiale ia ai sistemi sistema uso usare utilizzo legge norma norme".split(" "));
