@@ -38,9 +38,8 @@ h2{font-size:1.45rem;line-height:1.25;margin:2.4rem 0 .6rem;padding-top:1.2rem;b
 .ruota a:hover path,.ruota a:focus path{opacity:.8}
 .ruota a.attiva path{stroke:#ff9900;stroke-width:5}
 .ruota text{fill:#fff;font-weight:700;pointer-events:none}
-.guida-centro{cursor:pointer}.guida-centro:focus{outline:none}.guida-centro:focus circle{stroke:#ff9900}
-.guida{display:flex;gap:.9rem;align-items:flex-start;margin:0 0 1rem}.guida img{flex:none;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--bordo)}
-.fumetto{position:relative;margin:0;background:var(--chiaro);border-radius:6px;padding:.7rem .9rem;font-size:.98rem;line-height:1.5}.fumetto::before{content:"";position:absolute;left:-8px;top:1.4rem;border:8px solid transparent;border-left:0;border-right-color:var(--chiaro)}.fumetto b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--blu);margin-bottom:.2rem}
+.ruota .centro text{fill:#1d4f91}.ruota .centro:hover circle{fill:#eef3f9}
+.centro{cursor:pointer}.centro:focus{outline:none}.centro:focus circle{stroke:#ff9900}
 .elenco-aree{list-style:none;padding:0;margin:.8rem 0 0;display:grid;gap:.3rem;font-size:.95rem}
 .elenco-aree a{text-decoration:none;display:flex;gap:.5rem;align-items:center;padding:.15rem .3rem;border-radius:3px}
 .elenco-aree a[aria-current]{background:var(--chiaro);font-weight:700}
@@ -81,7 +80,6 @@ h3.livello{margin:1.6rem 0 .2rem;font-size:1.1rem}
 .chat{border:1px solid var(--bordo);border-radius:6px;margin-top:1rem;overflow:hidden}
 .conv{position:relative;padding:.8rem 1rem;max-height:36rem;min-height:9rem;overflow-y:auto;background:#fff}
 .msg{display:flex;gap:.6rem;margin:.7rem 0;align-items:flex-start}
-.msg img{flex:none;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--bordo)}
 .msg .nuvola{background:var(--chiaro);border-radius:8px;padding:.6rem .9rem;min-width:0;flex:1 1 auto}
 .msg .nuvola>p{margin:.2rem 0 .5rem}
 .msg.u{justify-content:flex-end}.msg.u .nuvola{flex:0 1 auto;max-width:80%;background:var(--notte);color:#fff}
@@ -148,7 +146,7 @@ h3[id]{scroll-margin-top:4rem}
 .indietro{display:inline-block;margin-top:1.5rem;font-weight:700}
 footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--grigio)}
 @media (max-width:48rem){.mappa{grid-template-columns:1fr}.ruota{max-width:20rem;margin:auto}.top nav{display:none}}
-@media (max-width:40rem){body{font-size:17px}.conv{max-height:none;padding:.6rem}.msg img{width:30px;height:30px}.msg .nuvola{padding:.5rem .6rem}.msg .qa .corpo{padding:.5rem .7rem}.top{position:static}.scheda{padding:1rem}}
+@media (max-width:40rem){body{font-size:17px}.conv{max-height:none;padding:.6rem}.msg .nuvola{padding:.5rem .6rem}.msg .qa .corpo{padding:.5rem .7rem}.top{position:static}.scheda{padding:1rem}}
 </style>
 </head>
 <body>
@@ -183,7 +181,6 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 <ul class="elenco-aree" id="elenco-aree"></ul>
 </div>
 <section class="scheda" id="scheda" aria-live="polite" tabindex="-1">
-<div class="guida"><img src="morgana.svg" alt="" width="76" height="76"><p class="fumetto"><b>Morgana, la guida della Bussola</b>«Le norme possono sembrare lontane. Scelga un’area: Le indicherò gli articoli di riferimento e le domande e risposte collegate.»</p></div>
 <h3>Architettura generale A–G</h3>
 <div class="livelli">
 <div><b>Blocco C</b>Destinatari operativi della norma</div>
@@ -195,9 +192,9 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 </div>
 
 <h2 id="chiedi">Chiedi alla Bussola</h2>
-<div class="testo"><p>Scrivi la domanda come la faresti a voce. Morgana cerca tra le domande e risposte dei dataset di base e dei test di verifica e ti propone la risposta già scritta e controllata dalle strutture del Consiglio, sempre con la fonte. Morgana non genera testi: la ricerca avviene in questa pagina e quello che scrivi non viene inviato a nessuno.</p></div>
+<div class="testo"><p>Scrivi la domanda come la faresti a voce. La Bussola cerca tra le domande e risposte dei dataset di base e dei test di verifica e ti propone la risposta già scritta e controllata dalle strutture del Consiglio, sempre con la fonte. Non genera testi: la ricerca avviene in questa pagina e quello che scrivi non viene inviato a nessuno.</p></div>
 <div class="chat">
-<div class="conv" id="conv" role="log" aria-live="polite" aria-label="Conversazione con Morgana"></div>
+<div class="conv" id="conv" role="log" aria-live="polite" aria-label="Conversazione con la Bussola"></div>
 <form class="cerca" id="form-cerca" role="search">
 <label for="domanda">La tua domanda</label>
 <div class="riga"><input id="domanda" type="search" autocomplete="off" aria-describedby="sugg" placeholder="Per esempio: chi controlla l’uso dell’IA in Calabria?"><button class="vai" type="submit">Invia</button></div>
@@ -402,10 +399,10 @@ const LETTERE = Object.keys(AREE);
   t.setAttribute("x",tx); t.setAttribute("y",ty+12); t.setAttribute("text-anchor","middle"); t.setAttribute("font-size","34"); t.textContent=L;
   a.append(p,t); svg.append(a);
  });
- const g = document.createElementNS(ns,"a"); g.setAttribute("href","#scheda"); g.setAttribute("class","guida-centro"); g.setAttribute("aria-label","Morgana, la guida della Bussola: torna alla vista generale");
- const im = document.createElementNS(ns,"image"); im.setAttribute("href","morgana.svg"); im.setAttribute("x",cx-r+3); im.setAttribute("y",cy-r+3); im.setAttribute("width",2*r-6); im.setAttribute("height",2*r-6);
- const bo = document.createElementNS(ns,"circle"); bo.setAttribute("cx",cx); bo.setAttribute("cy",cy); bo.setAttribute("r",r-3); bo.setAttribute("fill","none"); bo.setAttribute("stroke","#fff"); bo.setAttribute("stroke-width","4");
- g.append(im,bo); svg.append(g);
+ const g = document.createElementNS(ns,"a"); g.setAttribute("href","#scheda"); g.setAttribute("class","centro"); g.setAttribute("aria-label","Torna alla vista generale delle aree A–G");
+ const bo = document.createElementNS(ns,"circle"); bo.setAttribute("cx",cx); bo.setAttribute("cy",cy); bo.setAttribute("r",r-3); bo.setAttribute("fill","#fff"); bo.setAttribute("stroke","#1d4f91"); bo.setAttribute("stroke-width","4");
+ const tc = document.createElementNS(ns,"text"); tc.setAttribute("x",cx); tc.setAttribute("y",cy+13); tc.setAttribute("text-anchor","middle"); tc.setAttribute("font-size","38"); tc.setAttribute("font-weight","700"); tc.setAttribute("fill","#1d4f91"); tc.textContent="A–G";
+ g.append(bo,tc); svg.append(g);
  g.addEventListener("click",e=>{ e.preventDefault(); vistaGenerale(); });
  $("#elenco-aree").innerHTML = LETTERE.map(L=>`<li><a href="#area-${L}" data-l="${L}"><span class="lettera" style="background:${AREE[L].c}">${L}</span>${AREE[L].t}</a></li>`).join("");
  $("#ambiti").innerHTML = AMBITI.map(m=>`<li><button type="button" data-ambito="${m}">${m}</button></li>`).join("");
@@ -553,7 +550,7 @@ $("#elenco-fonti").innerHTML = `<div class="fonti">${Object.entries(GRUPPI).map(
 function apriFonte(){ const m=location.hash.match(/^#fonte-([A-Z0-9]+)$/); if(m){ const d=document.getElementById("fonte-"+m[1]); if(d){ d.open=true; d.scrollIntoView({block:"center"}); } } }
 window.addEventListener("hashchange",apriFonte); apriFonte();
 
-/* ---- Chiedi alla Bussola: conversazione con Morgana (motore in bussola-motore.js) ---- */
+/* ---- Chiedi alla Bussola: conversazione (motore in bussola-motore.js) ---- */
 let motore = null;
 const indicizza = () => { motore = MotoreBussola.crea(TUTTE.map(x=>({...x, peso:x.s==="test"?.9:1, testo:paragrafi(x.a).join(" "),
  meta:(x.r||"")+" "+(x.amb||[]).join(" ")+" "+[...(x.ar||"")].map(L=>AREE[L].t).join(" ")}))); };
@@ -561,7 +558,7 @@ indicizza();
 const insiemeScelto = () => (document.querySelector('input[name="insieme"]:checked')||{}).value || "tutte";
 const filtroInsieme = () => { const g = insiemeScelto(); return g==="tutte" ? null : (x => INSIEMI[x.s].g===g); };
 const SOGLIA = .5;           /* quota minima della domanda riconosciuta per dare una risposta */
-let contesto = "";           /* ultima domanda a cui Morgana ha risposto, per le domande brevi di seguito */
+let contesto = "";           /* ultima domanda a cui è stata data risposta, per le domande brevi di seguito */
 const conv = $("#conv");
 const LIVELLO = x => x.s==="test" ? "dai test di verifica" : INSIEMI[x.s].g==="ue" ? "dalla normativa europea (AI Act)" : "dalla normativa statale e regionale";
 const ETICHETTA = x => x.s==="test" ? "Test di verifica" : INSIEMI[x.s].g==="ue" ? "AI Act" : "Legge n. 132/2025 e l.r. n. 4/2026";
@@ -569,13 +566,13 @@ const bottone = (x, liv) => `<li><button type="button" data-id="${esc(x.id)}">${
 
 function messaggio(chi, html){
  const d = document.createElement("div"); d.className = "msg "+chi;
- d.innerHTML = chi==="m" ? `<img src="morgana.svg" alt="Morgana" width="40" height="40"><div class="nuvola">${html}</div>` : `<div class="nuvola"><span class="sr-only">Tu: </span>${html}</div>`;
+ d.innerHTML = chi==="m" ? `<div class="nuvola"><span class="sr-only">Bussola: </span>${html}</div>` : `<div class="nuvola"><span class="sr-only">Tu: </span>${html}</div>`;
  conv.append(d);
  if(conv.scrollHeight > conv.clientHeight + 2) conv.scrollTop = Math.max(0, d.offsetTop - 12);
  else if(conv.children.length > 1 && chi==="m"){ const t = d.getBoundingClientRect().top; if(t < 0 || t > innerHeight*.7) d.scrollIntoView({block:"start"}); }
  return d;
 }
-const SALUTO = `<p>Buongiorno, sono Morgana. Scriva la Sua domanda sull’intelligenza artificiale: Le propongo la risposta già predisposta e controllata dalle strutture del Consiglio, con la fonte.</p>`;
+const SALUTO = `<p>Scrivi la tua domanda sull’intelligenza artificiale: ti propongo la risposta già predisposta e controllata dalle strutture del Consiglio, con la fonte.</p>`;
 const ricomincia = () => { conv.innerHTML = ""; contesto = ""; messaggio("m", SALUTO); };
 ricomincia();
 
@@ -589,7 +586,7 @@ function mostra(x, R, testo){
  const anche = altri.slice(0,12).filter(r=>motore.simili(r,{qset:new Set(motore.radici(x.q))})>=.6).slice(0,3);
  const collegate = altri.slice(0,12).filter(r=>!anche.includes(r) && r.cop>=SOGLIA).slice(0,3);
  const ff = fontiUtili(testo||x.q);
- messaggio("m", `<p>Ecco la risposta più vicina alla Sua domanda, ${LIVELLO(x)}:</p>${qaHtml(x,true)}`
+ messaggio("m", `<p>Ecco la risposta più vicina alla tua domanda, ${LIVELLO(x)}:</p>${qaHtml(x,true)}`
   + (anche.length ? `<p class="anche">Ne parlano anche</p><ul class="chips domande">${anche.map(r=>bottone(r.x,true)).join("")}</ul>` : "")
   + (collegate.length ? `<p class="anche">Domande collegate</p><ul class="chips domande">${collegate.map(r=>bottone(r.x)).join("")}</ul>` : "")
   + (ff.length ? `<p class="anche">Fonti utili</p><ul class="chips">${ff.map(f=>`<li><a href="#fonte-${f.k}">${f.k} · ${esc(f.t.split(" — ")[0])}</a></li>`).join("")}</ul>` : ""));
@@ -601,17 +598,17 @@ function cerca(testo){
  const seguito = contesto && motore.radici(testo).length<=2 && /^(e|ed|ma|anche|invece|quindi|allora)\b/i.test(testo);
  const R = motore.cerca(testo, {filtro:filtroInsieme(), contesto: seguito ? contesto : ""}).risultati;
  if(!R.length){
-  messaggio("m", `<p>Non ho trovato una risposta già pronta per questa domanda. Può riformularla con altre parole, scegliere un’area sulla <a href="#mappa">mappa</a> oppure approfondire con un <a href="#ia">assistente di IA</a>.</p>`);
+  messaggio("m", `<p>Non ho trovato una risposta già pronta per questa domanda. Puoi riformularla con altre parole, scegliere un’area sulla <a href="#mappa">mappa</a> oppure approfondire con un <a href="#ia">assistente di IA</a>.</p>`);
   return;
  }
  const top = R[0];
  if(top.cop < SOGLIA){
-  messaggio("m", `<p>Non ho una risposta precisa a questa domanda. Forse Le interessa una di queste:</p><ul class="chips domande">${R.slice(0,3).map(r=>bottone(r.x)).join("")}</ul><p class="fontecit">Se nessuna corrisponde, provi a riformulare la domanda o a scegliere un’area sulla <a href="#mappa">mappa</a>.</p>`);
+  messaggio("m", `<p>Non ho una risposta precisa a questa domanda. Forse ti interessa una di queste:</p><ul class="chips domande">${R.slice(0,3).map(r=>bottone(r.x)).join("")}</ul><p class="fontecit">Se nessuna corrisponde, prova a riformulare la domanda o a scegliere un’area sulla <a href="#mappa">mappa</a>.</p>`);
   return;
  }
  const rivale = top.x.s!=="test" && R.slice(1,6).find(r=>r.x.s!=="test" && INSIEMI[r.x.s].g!==INSIEMI[top.x.s].g && r.p>=top.p*.85 && r.cop>=SOGLIA);
  if(rivale && insiemeScelto()==="tutte"){
-  messaggio("m", `<p>La Sua domanda può riguardare due livelli normativi. Quale Le interessa?</p><ul class="chips domande">${bottone(top.x,true)}${bottone(rivale.x,true)}</ul>`);
+  messaggio("m", `<p>La tua domanda può riguardare due livelli normativi. Quale ti interessa?</p><ul class="chips domande">${bottone(top.x,true)}${bottone(rivale.x,true)}</ul>`);
   contesto = testo; return;
  }
  mostra(top.x, R, testo); contesto = testo;
