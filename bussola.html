@@ -77,6 +77,21 @@ h3.livello{margin:1.6rem 0 .2rem;font-size:1.1rem}
 .cerca .esempi{margin-top:.7rem;font-size:.9rem}
 .nota{font-size:.88rem;color:var(--grigio);margin:.8rem 0 0}
 .risultati{margin-top:1rem}
+.chat{border:1px solid var(--bordo);border-radius:6px;margin-top:1rem;overflow:hidden}
+.conv{position:relative;padding:.8rem 1rem;max-height:36rem;min-height:9rem;overflow-y:auto;background:#fff}
+.msg{display:flex;gap:.6rem;margin:.7rem 0;align-items:flex-start}
+.msg img{flex:none;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--bordo)}
+.msg .nuvola{background:var(--chiaro);border-radius:8px;padding:.6rem .9rem;min-width:0;flex:1 1 auto}
+.msg .nuvola>p{margin:.2rem 0 .5rem}
+.msg.u{justify-content:flex-end}.msg.u .nuvola{flex:0 1 auto;max-width:80%;background:var(--notte);color:#fff}
+.msg .qa{background:#fff}
+.anche{margin:.7rem 0 .3rem;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--grigio)}
+.chips.domande{flex-direction:column;align-items:flex-start}
+.chips.domande button{text-align:left;border-radius:6px;line-height:1.35;padding:.3rem .7rem}
+.chat .cerca{margin-top:0;border-radius:0;border-top:1px solid var(--bordo)}
+.sugg{margin-top:.5rem;font-size:.9rem}.sugg>span{color:var(--grigio);display:block;margin-bottom:.3rem}
+.ricomincia{margin-top:.7rem;background:none;border:0;padding:0;color:var(--blu);text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 details.qa{border:1px solid var(--bordo);border-radius:4px;margin:.5rem 0;background:#fff}
 details.qa summary{cursor:pointer;padding:.7rem 1rem;font-weight:600;line-height:1.35}
 details.qa[open] summary{border-bottom:1px solid var(--bordo)}
@@ -125,7 +140,7 @@ h3[id]{scroll-margin-top:4rem}
 .indietro{display:inline-block;margin-top:1.5rem;font-weight:700}
 footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--grigio)}
 @media (max-width:48rem){.mappa{grid-template-columns:1fr}.ruota{max-width:20rem;margin:auto}.top nav{display:none}}
-@media (max-width:40rem){body{font-size:17px}.top{position:static}.scheda{padding:1rem}}
+@media (max-width:40rem){body{font-size:17px}.conv{max-height:none;padding:.6rem}.msg img{width:30px;height:30px}.msg .nuvola{padding:.5rem .6rem}.msg .qa .corpo{padding:.5rem .7rem}.top{position:static}.scheda{padding:1rem}}
 </style>
 </head>
 <body>
@@ -172,10 +187,13 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 </div>
 
 <h2 id="chiedi">Chiedi alla Bussola</h2>
-<div class="testo"><p>Cerca tra le domande e risposte dei dataset di base, predisposti dalle strutture del Consiglio, e tra i test di verifica. Le risposte sono testi scritti e controllati in anticipo: la ricerca non usa l’intelligenza artificiale e quello che scrivi non esce da questa pagina.</p></div>
+<div class="testo"><p>Scrivi la domanda come la faresti a voce. Morgana cerca tra le domande e risposte dei dataset di base e dei test di verifica e ti propone la risposta già scritta e controllata dalle strutture del Consiglio, sempre con la fonte. Morgana non genera testi: la ricerca avviene in questa pagina e quello che scrivi non viene inviato a nessuno.</p></div>
+<div class="chat">
+<div class="conv" id="conv" role="log" aria-live="polite" aria-label="Conversazione con Morgana"></div>
 <form class="cerca" id="form-cerca" role="search">
-<label for="domanda">La tua domanda o qualche parola chiave</label>
-<div class="riga"><input id="domanda" type="search" autocomplete="off" placeholder="Per esempio: chi controlla l’uso dell’IA in Calabria?"><button class="vai" type="submit">Cerca</button></div>
+<label for="domanda">La tua domanda</label>
+<div class="riga"><input id="domanda" type="search" autocomplete="off" aria-describedby="sugg" placeholder="Per esempio: chi controlla l’uso dell’IA in Calabria?"><button class="vai" type="submit">Invia</button></div>
+<div class="sugg" id="sugg"></div>
 <fieldset class="filtri" id="filtri"><legend>Cerca in</legend>
 <label><input type="radio" name="insieme" value="tutte" checked> Tutte</label>
 <label><input type="radio" name="insieme" value="ue"> Normativa UE (AI Act)</label>
@@ -183,8 +201,9 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 <label><input type="radio" name="insieme" value="test"> Test di verifica</label>
 </fieldset>
 <div class="esempi">Prova con: <span class="chips" style="display:inline-flex" id="esempi"></span></div>
+<button type="button" class="ricomincia" id="ricomincia">Nuova conversazione</button>
 </form>
-<div class="risultati" id="risultati" aria-live="polite"></div>
+</div>
 
 <h2 id="ia">Approfondisci con l’IA</h2>
 <div class="testo"><p>Per domande più articolate puoi usare un assistente di IA che lavora sulle fonti della Bussola.</p></div>
@@ -282,6 +301,7 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 <p>Consiglio regionale della Calabria · Obiettivo specifico intersettoriale n. 1, PIAO 2026–2028 · Coordinamento: Settore Commissione Seconda e Commissione speciale di Vigilanza, responsabile dott. Maurizio Priolo · Pubblicazione provvisoria in demo. La Bussola è un repertorio ragionato con rinvii ai testi ufficiali e non ne sostituisce la lettura.</p>
 </div></footer>
 
+<script src="bussola-motore.js"></script>
 <script>
 /* Collegamenti agli assistenti: incollare qui l’indirizzo quando è disponibile */
 const LINK_NOTEBOOKLM = "https://notebook.google.com/notebook/fcac6fb9-2bed-4af8-9efc-563e463c36e5";
@@ -436,34 +456,93 @@ $("#elenco-fonti").innerHTML = `<div class="fonti">${Object.entries(GRUPPI).map(
 function apriFonte(){ const m=location.hash.match(/^#fonte-([A-Z0-9]+)$/); if(m){ const d=document.getElementById("fonte-"+m[1]); if(d){ d.open=true; d.scrollIntoView({block:"center"}); } } }
 window.addEventListener("hashchange",apriFonte); apriFonte();
 
-/* ---- ricerca ---- */
-const VUOTE = new Set("il lo la i gli le un una uno di a da in con su per tra fra e o ma se che chi come cosa quale quali quando dove perche del della dei delle degli al alla ai alle dal dalla nel nella nei sul sulla mi ti ci si non ho ha hanno sono e anche piu puo possono essere viene vengono questo questa intelligenza artificiale ia ai sistemi sistema uso usare utilizzo legge norma norme".split(" "));
-const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g," ");
-const radici = s => norm(s).split(/[^a-z0-9]+/).filter(w=>w.length>2 && !VUOTE.has(w)).map(w=>w.slice(0,6));
-const SIN = {privacy:"dati person",garante:"dati person",medic:"sanita",ospedal:"sanita",salute:"sanita",paziente:"sanita",lavorator:"lavoro",impresa:"impres",aziend:"impres",controll:"vigila",sanzion:"penale",reato:"penale",trasparen:"conosc",cibo:"agroal",spesa:"agroal",bambin:"minori",figli:"minori",deepfake:"falsificati",falso:"falsificati",falsi:"falsificati",danno:"risarcimento"};
-let indice = [];
-const indicizza = () => { indice = TUTTE.map(x=>({x, q:new Set(radici(x.q)), a:radici(paragrafi(x.a).join(" ")+" "+(x.r||"")+" "+(x.amb||[]).join(" ")+" "+[...x.ar].map(L=>AREE[L].t).join(" "))})); };
+/* ---- Chiedi alla Bussola: conversazione con Morgana (motore in bussola-motore.js) ---- */
+let motore = null;
+const indicizza = () => { motore = MotoreBussola.crea(TUTTE.map(x=>({...x, peso:x.s==="test"?.9:1, testo:paragrafi(x.a).join(" "),
+ meta:(x.r||"")+" "+(x.amb||[]).join(" ")+" "+[...(x.ar||"")].map(L=>AREE[L].t).join(" ")}))); };
 indicizza();
 const insiemeScelto = () => (document.querySelector('input[name="insieme"]:checked')||{}).value || "tutte";
-function cerca(testo){
- let parole = radici(testo); parole.forEach(w=>{for(const k in SIN) if(w.startsWith(k.slice(0,6))) parole.push(...radici(SIN[k]));});
- parole=[...new Set(parole)];
- const out = $("#risultati");
- if(!parole.length){ out.innerHTML=`<p class="vuota">Scrivi qualche parola in più, per esempio «sanità», «lavoro» o «dati personali».</p>`; return; }
- const ins = insiemeScelto();
- const ris = indice.filter(i=>ins==="tutte"||INSIEMI[i.x.s].g===ins).map(i=>({x:i.x,p:parole.reduce((t,w)=>t+(i.q.has(w)?3:0)+Math.min(3,i.a.filter(v=>v===w).length),0)})).filter(r=>r.p>0).sort((a,b)=>b.p-a.p).filter((r,i,v)=>r.p>=v[0].p*.5).slice(0,6);
- const ff = FONTI.filter(f=>{const t=radici(f.t+" "+f.r); return parole.some(w=>t.includes(w));}).slice(0,4);
- out.innerHTML = ris.length
-  ? `<p><b>${ris.length===1?"Una risposta pertinente":ris.length+" risposte pertinenti"}</b>, dalla più vicina alla tua domanda:</p>${ris.map((r,i)=>qaHtml(r.x,i===0)).join("")}`
-  : `<p class="vuota">Nessuna risposta già pronta per questa domanda. Prova con altre parole, sfoglia le aree della mappa o approfondisci con un assistente di IA più sotto.</p>`;
- if(ff.length) out.innerHTML += `<h4>Fonti che potrebbero interessarti</h4><ul class="chips">${ff.map(f=>`<li><a href="#fonte-${f.k}">${f.k} · ${esc(f.t.split(" — ")[0])}</a></li>`).join("")}</ul>`;
+const filtroInsieme = () => { const g = insiemeScelto(); return g==="tutte" ? null : (x => INSIEMI[x.s].g===g); };
+const SOGLIA = .5;           /* quota minima della domanda riconosciuta per dare una risposta */
+let contesto = "";           /* ultima domanda a cui Morgana ha risposto, per le domande brevi di seguito */
+const conv = $("#conv");
+const LIVELLO = x => x.s==="test" ? "dai test di verifica" : INSIEMI[x.s].g==="ue" ? "dalla normativa europea (AI Act)" : "dalla normativa statale e regionale";
+const ETICHETTA = x => x.s==="test" ? "Test di verifica" : INSIEMI[x.s].g==="ue" ? "AI Act" : "Legge n. 132/2025 e l.r. n. 4/2026";
+const bottone = (x, liv) => `<li><button type="button" data-id="${esc(x.id)}">${liv?`<b>${ETICHETTA(x)}</b> · `:""}${esc(x.q)}</button></li>`;
+
+function messaggio(chi, html){
+ const d = document.createElement("div"); d.className = "msg "+chi;
+ d.innerHTML = chi==="m" ? `<img src="morgana.svg" alt="Morgana" width="40" height="40"><div class="nuvola">${html}</div>` : `<div class="nuvola"><span class="sr-only">Tu: </span>${html}</div>`;
+ conv.append(d);
+ if(conv.scrollHeight > conv.clientHeight + 2) conv.scrollTop = Math.max(0, d.offsetTop - 12);
+ else if(conv.children.length > 1 && chi==="m"){ const t = d.getBoundingClientRect().top; if(t < 0 || t > innerHeight*.7) d.scrollIntoView({block:"start"}); }
+ return d;
 }
-$("#form-cerca").addEventListener("submit",e=>{e.preventDefault(); cerca($("#domanda").value);});
-$("#filtri").addEventListener("change",()=>{ if($("#domanda").value.trim()) cerca($("#domanda").value); });
+const SALUTO = `<p>Buongiorno, sono Morgana. Scriva la Sua domanda sull’intelligenza artificiale: Le propongo la risposta già predisposta e controllata dalle strutture del Consiglio, con la fonte.</p>`;
+const ricomincia = () => { conv.innerHTML = ""; contesto = ""; messaggio("m", SALUTO); };
+ricomincia();
+
+function fontiUtili(testo){
+ const t = new Set(motore.radici(testo));
+ return FONTI.filter(f=>motore.radici(f.t+" "+f.r).some(w=>t.has(w))).slice(0,3);
+}
+
+function mostra(x, R, testo){
+ const altri = R.filter(r=>r.x!==x);
+ const anche = altri.slice(0,12).filter(r=>motore.simili(r,{qset:new Set(motore.radici(x.q))})>=.6).slice(0,3);
+ const collegate = altri.slice(0,12).filter(r=>!anche.includes(r) && r.cop>=SOGLIA).slice(0,3);
+ const ff = fontiUtili(testo||x.q);
+ messaggio("m", `<p>Ecco la risposta più vicina alla Sua domanda, ${LIVELLO(x)}:</p>${qaHtml(x,true)}`
+  + (anche.length ? `<p class="anche">Ne parlano anche</p><ul class="chips domande">${anche.map(r=>bottone(r.x,true)).join("")}</ul>` : "")
+  + (collegate.length ? `<p class="anche">Domande collegate</p><ul class="chips domande">${collegate.map(r=>bottone(r.x)).join("")}</ul>` : "")
+  + (ff.length ? `<p class="anche">Fonti utili</p><ul class="chips">${ff.map(f=>`<li><a href="#fonte-${f.k}">${f.k} · ${esc(f.t.split(" — ")[0])}</a></li>`).join("")}</ul>` : ""));
+}
+
+function cerca(testo){
+ testo = String(testo||"").trim(); if(!testo) return;
+ messaggio("u", esc(testo)); $("#domanda").value = ""; $("#sugg").innerHTML = "";
+ const seguito = contesto && motore.radici(testo).length<=2 && /^(e|ed|ma|anche|invece|quindi|allora)\b/i.test(testo);
+ const R = motore.cerca(testo, {filtro:filtroInsieme(), contesto: seguito ? contesto : ""}).risultati;
+ if(!R.length){
+  messaggio("m", `<p>Non ho trovato una risposta già pronta per questa domanda. Può riformularla con altre parole, scegliere un’area sulla <a href="#mappa">mappa</a> oppure approfondire con un <a href="#ia">assistente di IA</a>.</p>`);
+  return;
+ }
+ const top = R[0];
+ if(top.cop < SOGLIA){
+  messaggio("m", `<p>Non ho una risposta precisa a questa domanda. Forse Le interessa una di queste:</p><ul class="chips domande">${R.slice(0,3).map(r=>bottone(r.x)).join("")}</ul><p class="fontecit">Se nessuna corrisponde, provi a riformulare la domanda o a scegliere un’area sulla <a href="#mappa">mappa</a>.</p>`);
+  return;
+ }
+ const rivale = top.x.s!=="test" && R.slice(1,6).find(r=>r.x.s!=="test" && INSIEMI[r.x.s].g!==INSIEMI[top.x.s].g && r.p>=top.p*.85 && r.cop>=SOGLIA);
+ if(rivale && insiemeScelto()==="tutte"){
+  messaggio("m", `<p>La Sua domanda può riguardare due livelli normativi. Quale Le interessa?</p><ul class="chips domande">${bottone(top.x,true)}${bottone(rivale.x,true)}</ul>`);
+  contesto = testo; return;
+ }
+ mostra(top.x, R, testo); contesto = testo;
+}
+
+function rispondiId(id){
+ const x = TUTTE.find(y=>y.id===id); if(!x) return;
+ messaggio("u", esc(x.q)); $("#sugg").innerHTML = "";
+ mostra(x, motore.cerca(x.q, {filtro:filtroInsieme()}).risultati, x.q); contesto = x.q;
+}
+
+/* suggerimenti mentre si scrive */
+let attesa;
+$("#domanda").addEventListener("input", ()=>{ clearTimeout(attesa); attesa = setTimeout(()=>{
+ const t = $("#domanda").value; const s = $("#sugg");
+ if(t.trim().length<3){ s.innerHTML = ""; return; }
+ const r = motore.suggerisci(t, 4, filtroInsieme()).filter(o=>o.cop>=SOGLIA);
+ s.innerHTML = r.length ? `<span>Forse cerchi:</span><ul class="chips domande">${r.map(o=>bottone(o.x)).join("")}</ul>` : "";
+}, 180); });
+
+$("#form-cerca").addEventListener("submit", e=>{ e.preventDefault(); cerca($("#domanda").value); });
+$("#ricomincia").addEventListener("click", ricomincia);
+$("#filtri").addEventListener("change", ()=>{ const g = document.querySelector('input[name="insieme"]:checked'); messaggio("m", `<p>D’accordo: da ora cerco in «${esc(g.parentNode.textContent.trim())}».</p>`); });
+document.querySelector(".chat").addEventListener("click", e=>{ const b = e.target.closest("button[data-id]"); if(b){ e.preventDefault(); rispondiId(b.dataset.id); } });
 const ESEMPI=["Chi controlla l’IA in Calabria?","IA e sanità","Algoritmi e lavoratori","Dati personali","Contenuti falsi creati con l’IA"];
 $("#esempi").innerHTML = ESEMPI.map(t=>`<button type="button">${t}</button>`).join("");
-$("#esempi").addEventListener("click",e=>{ if(e.target.tagName==="BUTTON"){ $("#domanda").value=e.target.textContent; cerca(e.target.textContent);} });
-$("#scheda").addEventListener("click",e=>{ const m=e.target.dataset.ambito; if(m){ $("#domanda").value=m; cerca(m); $("#chiedi").scrollIntoView({block:"start"}); } });
+$("#esempi").addEventListener("click",e=>{ if(e.target.tagName==="BUTTON") cerca(e.target.textContent); });
+$("#scheda").addEventListener("click",e=>{ const m=e.target.dataset.ambito; if(m){ cerca(m); $("#chiedi").scrollIntoView({block:"start"}); } });
 
 /* ---- assistenti ---- */
 [["#link-notebooklm",LINK_NOTEBOOKLM,"Apri il taccuino NotebookLM"],["#link-copilot",LINK_COPILOT,"Apri l’agente Copilot"]].forEach(([id,url,txt])=>{
@@ -481,7 +560,6 @@ fetch("bussola-qa.json").then(r=>r.ok?r.json():Promise.reject(r.status)).then(ba
  TUTTE = base.map(x=>({...x, ar:x.ar||""})).concat(TUTTE);
  indicizza();
  const m = location.hash.match(/^#area-([A-G])$/); if(m) mostraArea(m[1],false);
- if($("#domanda").value.trim()) cerca($("#domanda").value);
 }).catch(()=>{});
 </script>
 </body>
