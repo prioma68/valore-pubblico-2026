@@ -38,7 +38,9 @@ h2{font-size:1.45rem;line-height:1.25;margin:2.4rem 0 .6rem;padding-top:1.2rem;b
 .ruota a:hover path,.ruota a:focus path{opacity:.8}
 .ruota a.attiva path{stroke:#ff9900;stroke-width:5}
 .ruota text{fill:#fff;font-weight:700;pointer-events:none}
-.ruota .centro text{fill:#1d4f91}.ruota .centro:hover circle{fill:#eef3f9}
+.guida{display:flex;gap:.9rem;align-items:flex-start;margin:0 0 1rem}.guida img{flex:none;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--bordo)}
+.fumetto{position:relative;margin:0;background:var(--chiaro);border-radius:6px;padding:.7rem .9rem;font-size:.98rem;line-height:1.5}.fumetto::before{content:"";position:absolute;left:-8px;top:1.4rem;border:8px solid transparent;border-left:0;border-right-color:var(--chiaro)}.fumetto b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--blu);margin-bottom:.2rem}
+.msg img{flex:none;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--bordo)}
 .centro{cursor:pointer}.centro:focus{outline:none}.centro:focus circle{stroke:#ff9900}
 .elenco-aree{list-style:none;padding:0;margin:.8rem 0 0;display:grid;gap:.3rem;font-size:.95rem}
 .elenco-aree a{text-decoration:none;display:flex;gap:.5rem;align-items:center;padding:.15rem .3rem;border-radius:3px}
@@ -146,7 +148,7 @@ h3[id]{scroll-margin-top:4rem}
 .indietro{display:inline-block;margin-top:1.5rem;font-weight:700}
 footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--grigio)}
 @media (max-width:48rem){.mappa{grid-template-columns:1fr}.ruota{max-width:20rem;margin:auto}.top nav{display:none}}
-@media (max-width:40rem){body{font-size:17px}.conv{max-height:none;padding:.6rem}.msg .nuvola{padding:.5rem .6rem}.msg .qa .corpo{padding:.5rem .7rem}.top{position:static}.scheda{padding:1rem}}
+@media (max-width:40rem){body{font-size:17px}.conv{max-height:none;padding:.6rem}.msg img{width:30px;height:30px}.msg .nuvola{padding:.5rem .6rem}.msg .qa .corpo{padding:.5rem .7rem}.top{position:static}.scheda{padding:1rem}}
 </style>
 </head>
 <body>
@@ -181,6 +183,7 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 <ul class="elenco-aree" id="elenco-aree"></ul>
 </div>
 <section class="scheda" id="scheda" aria-live="polite" tabindex="-1">
+<div class="guida"><img src="guida.svg" alt="" width="76" height="76"><p class="fumetto"><b>La guida della Bussola</b>«Le norme possono sembrare lontane. Scegli un’area: ti indicherò gli articoli di riferimento e le domande e risposte collegate.»</p></div>
 <h3>Architettura generale A–G</h3>
 <div class="livelli">
 <div><b>Blocco C</b>Destinatari operativi della norma</div>
@@ -399,10 +402,10 @@ const LETTERE = Object.keys(AREE);
   t.setAttribute("x",tx); t.setAttribute("y",ty+12); t.setAttribute("text-anchor","middle"); t.setAttribute("font-size","34"); t.textContent=L;
   a.append(p,t); svg.append(a);
  });
- const g = document.createElementNS(ns,"a"); g.setAttribute("href","#scheda"); g.setAttribute("class","centro"); g.setAttribute("aria-label","Torna alla vista generale delle aree A–G");
- const bo = document.createElementNS(ns,"circle"); bo.setAttribute("cx",cx); bo.setAttribute("cy",cy); bo.setAttribute("r",r-3); bo.setAttribute("fill","#fff"); bo.setAttribute("stroke","#1d4f91"); bo.setAttribute("stroke-width","4");
- const tc = document.createElementNS(ns,"text"); tc.setAttribute("x",cx); tc.setAttribute("y",cy+13); tc.setAttribute("text-anchor","middle"); tc.setAttribute("font-size","38"); tc.setAttribute("font-weight","700"); tc.setAttribute("fill","#1d4f91"); tc.textContent="A–G";
- g.append(bo,tc); svg.append(g);
+ const g = document.createElementNS(ns,"a"); g.setAttribute("href","#scheda"); g.setAttribute("class","centro"); g.setAttribute("aria-label","La guida della Bussola: torna alla vista generale delle aree A–G");
+ const im = document.createElementNS(ns,"image"); im.setAttribute("href","guida.svg"); im.setAttribute("x",cx-r+3); im.setAttribute("y",cy-r+3); im.setAttribute("width",2*r-6); im.setAttribute("height",2*r-6);
+ const bo = document.createElementNS(ns,"circle"); bo.setAttribute("cx",cx); bo.setAttribute("cy",cy); bo.setAttribute("r",r-3); bo.setAttribute("fill","none"); bo.setAttribute("stroke","#fff"); bo.setAttribute("stroke-width","4");
+ g.append(im,bo); svg.append(g);
  g.addEventListener("click",e=>{ e.preventDefault(); vistaGenerale(); });
  $("#elenco-aree").innerHTML = LETTERE.map(L=>`<li><a href="#area-${L}" data-l="${L}"><span class="lettera" style="background:${AREE[L].c}">${L}</span>${AREE[L].t}</a></li>`).join("");
  $("#ambiti").innerHTML = AMBITI.map(m=>`<li><button type="button" data-ambito="${m}">${m}</button></li>`).join("");
@@ -576,7 +579,7 @@ const bottone = (x, liv) => `<li><button type="button" data-id="${esc(x.id)}">${
 
 function messaggio(chi, html){
  const d = document.createElement("div"); d.className = "msg "+chi;
- d.innerHTML = chi==="m" ? `<div class="nuvola"><span class="sr-only">Bussola: </span>${html}</div>` : `<div class="nuvola"><span class="sr-only">Tu: </span>${html}</div>`;
+ d.innerHTML = chi==="m" ? `<img src="guida.svg" alt="" width="40" height="40"><div class="nuvola"><span class="sr-only">Bussola: </span>${html}</div>` : `<div class="nuvola"><span class="sr-only">Tu: </span>${html}</div>`;
  conv.append(d);
  if(conv.scrollHeight > conv.clientHeight + 2) conv.scrollTop = Math.max(0, d.offsetTop - 12);
  else if(conv.children.length > 1 && chi==="m"){ const t = d.getBoundingClientRect().top; if(t < 0 || t > innerHeight*.7) d.scrollIntoView({block:"start"}); }
