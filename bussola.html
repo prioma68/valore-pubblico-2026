@@ -114,6 +114,13 @@ h2#avvertenze{font-size:.95rem;text-transform:uppercase;letter-spacing:.05em;col
 .avvertenze h4{font-size:.78rem;margin:.5rem 0 .1rem;color:var(--grigio)}
 .avvertenze ul{padding-left:1rem;margin:.2rem 0}
 .avvertenze li{margin:.15rem 0}
+.copilot{border:1px solid var(--bordo);border-top:4px solid #5b3fa0;border-radius:4px;margin-top:1rem;background:#fff}
+.copilot-testa{display:flex;align-items:center;gap:.6rem;padding:.6rem 1rem;border-bottom:1px solid var(--bordo)}
+.copilot-testa b{color:#5b3fa0}.copilot-testa span{color:var(--grigio);font-size:.9rem;flex:1}
+.copilot-testa button{font:inherit;font-size:.9rem;border:1px solid var(--bordo);background:#fff;border-radius:4px;padding:.25rem .7rem;cursor:pointer}
+.copilot-avviso{margin:0;padding:.5rem 1rem;font-size:.85rem;background:#f4f0fb;color:#3d2a70}
+#copilot-webchat{height:32rem;max-height:75vh;padding:.3rem}
+#copilot-webchat:empty::before,#copilot-webchat p{display:block;padding:1rem;color:var(--grigio)}
 .avvertenza{border-left:4px solid #cc9900;background:#fff8e1;padding:.8rem 1rem;font-size:.92rem;margin-top:1rem}
 .doc{list-style:none;padding:0;margin:.6rem 0}
 .doc li{padding:.45rem 0;border-bottom:1px solid var(--bordo)}
@@ -210,8 +217,13 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 <div class="testo"><p>Per domande più articolate puoi usare un assistente di IA che lavora sulle fonti della Bussola.</p></div>
 <div class="ia">
 <article style="--c:#1a7f5a"><small>Aperto a tutti · serve un account Google</small><h3>Taccuino NotebookLM della Bussola</h3><p>Risponde basandosi solo sulle fonti caricate e indica il passaggio da cui ha tratto la risposta.</p><a class="bottone" id="link-notebooklm" target="_blank" rel="noopener" href="#ia" aria-disabled="true">Collegamento in preparazione</a></article>
-<article style="--c:#5b3fa0"><small>Riservato al personale del Consiglio</small><h3>Agente Copilot «Bussola Normativa Digitale – AI Act»</h3><p>Prototipo di chatbot normativo in ambiente di test. Si apre solo con l’account istituzionale.</p><a class="bottone" id="link-copilot" target="_blank" rel="noopener" href="#ia" aria-disabled="true">Collegamento in preparazione</a></article>
+<article style="--c:#5b3fa0"><small>In fase di test · senza account</small><h3>Agente Copilot «Bussola IA Calabria»</h3><p>Prototipo di chatbot normativo realizzato con Microsoft Copilot Studio. La conversazione si apre in questa pagina.</p><a class="bottone" id="link-copilot" href="#ia" aria-disabled="true">Collegamento in preparazione</a></article>
 </div>
+<section class="copilot" id="copilot-chat" hidden aria-label="Conversazione con l’agente Bussola IA Calabria">
+<div class="copilot-testa"><b>Bussola IA Calabria</b><span>agente Copilot in fase di test</span><button type="button" id="copilot-chiudi">Chiudi</button></div>
+<p class="copilot-avviso">Stai interagendo con un sistema di intelligenza artificiale (art. 50 Regolamento UE 2024/1689). Le risposte possono contenere errori. Non inserire dati personali o riservati.</p>
+<div id="copilot-webchat"></div>
+</section>
 <p class="avvertenza"><b>Prima di aprire un assistente.</b> Stai per interagire con un sistema di intelligenza artificiale gestito da un fornitore esterno. Le risposte possono contenere errori: verifica sempre sulle fonti ufficiali. Non inserire dati personali o informazioni riservate. Leggi le <a href="#avvertenze">avvertenze d’uso</a>.</p>
 
 <h2 id="documenti">I documenti della Bussola</h2>
@@ -306,7 +318,12 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 <script>
 /* Collegamenti agli assistenti: incollare qui l’indirizzo quando è disponibile */
 const LINK_NOTEBOOKLM = "https://notebook.google.com/notebook/fcac6fb9-2bed-4af8-9efc-563e463c36e5";
-const LINK_COPILOT = "";
+/* Agente Copilot Studio «Bussola IA Calabria» (autenticazione: nessuna).
+   COPILOT_TOKEN_URL = «Endpoint del token» pubblico (Copilot Studio › Canali › App per dispositivi mobili).
+   Non è un segreto: restituisce un token Direct Line temporaneo. Non inserire mai qui il segreto Direct Line. */
+const COPILOT_TOKEN_URL = "";
+const COPILOT_REGIONE_URL = "https://defaultc1e15528fcb14aef88ee510fc74648.60.environment.api.powerplatform.com/powervirtualagents/regionalchannelsettings?api-version=2022-03-01-preview";
+const WEBCHAT_JS = "https://cdn.botframework.com/botframework-webchat/latest/webchat.js";
 
 const AREE = {
  A:{t:"Principi generali e finalità",c:"#1d4f91",l132:"artt. 1–4 — finalità, definizioni, principi, informazione e dati",lr4:"artt. 1–2 e art. 3 c.1 — oggetto, finalità, definizioni, IA affidabile"},
@@ -623,10 +640,42 @@ $("#esempi").addEventListener("click",e=>{ if(e.target.tagName==="BUTTON") cerca
 $("#scheda").addEventListener("click",e=>{ const m=e.target.dataset.ambito; if(m){ cerca(m); $("#chiedi").scrollIntoView({block:"start"}); } });
 
 /* ---- assistenti ---- */
-[["#link-notebooklm",LINK_NOTEBOOKLM,"Apri il taccuino NotebookLM"],["#link-copilot",LINK_COPILOT,"Apri l’agente Copilot"]].forEach(([id,url,txt])=>{
+[["#link-notebooklm",LINK_NOTEBOOKLM,"Apri il taccuino NotebookLM"]].forEach(([id,url,txt])=>{
  if(url){ const a=$(id); a.href=url; a.textContent=txt; a.removeAttribute("aria-disabled"); }
  else $(id).addEventListener("click",e=>e.preventDefault());
 });
+
+/* Agente Copilot: Bot Framework Web Chat su Direct Line, caricato solo quando l’utente apre la chat */
+function caricaScript(src){ return new Promise((ok,ko)=>{ if(window.WebChat) return ok(); const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=ko; document.head.appendChild(s); }); }
+async function avviaCopilot(){
+ const box=$("#copilot-chat"), area=$("#copilot-webchat");
+ box.hidden=false; box.scrollIntoView({block:"start"});
+ if(box.dataset.avviato) return; box.dataset.avviato="1";
+ area.innerHTML="<p>Collegamento all’agente in corso…</p>";
+ try{
+  const json=u=>fetch(u,{cache:"no-store"}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
+  const [, reg, tok]=await Promise.all([caricaScript(WEBCHAT_JS), json(COPILOT_REGIONE_URL), json(COPILOT_TOKEN_URL)]);
+  const dominio=new URL("v3/directline",reg.channelUrlsById.directline).href;
+  const directLine=window.WebChat.createDirectLine({domain:dominio, token:tok.token});
+  const store=window.WebChat.createStore({},({dispatch})=>next=>action=>{
+   if(action.type==="DIRECT_LINE/CONNECT_FULFILLED")
+    dispatch({type:"DIRECT_LINE/POST_ACTIVITY",meta:{method:"keyboard"},payload:{activity:{channelData:{postBack:true},name:"startConversation",type:"event"}}});
+   return next(action);
+  });
+  area.innerHTML="";
+  window.WebChat.renderWebChat({directLine,store,locale:"it-IT",styleOptions:{
+   accent:"#5b3fa0",primaryFont:"inherit",bubbleBorderRadius:6,bubbleFromUserBorderRadius:6,
+   bubbleFromUserBackground:"#efeaf8",hideUploadButton:true,sendBoxTextWrap:true}},area);
+ }catch(e){
+  box.dataset.avviato="";
+  area.innerHTML="<p>Al momento non è possibile collegarsi all’agente. Riprova più tardi oppure usa «Chiedi alla Bussola».</p>";
+ }
+}
+if(COPILOT_TOKEN_URL){
+ const a=$("#link-copilot"); a.textContent="Avvia la conversazione"; a.removeAttribute("aria-disabled");
+ a.addEventListener("click",e=>{ e.preventDefault(); avviaCopilot(); });
+} else $("#link-copilot").addEventListener("click",e=>e.preventDefault());
+$("#copilot-chiudi").addEventListener("click",()=>{ $("#copilot-chat").hidden=true; $("#link-copilot").focus(); });
 
 /* ---- navigazione con l’indirizzo (#area-X) ---- */
 function daIndirizzo(sposta){ const m=location.hash.match(/^#area-([A-G])$/); if(m) mostraArea(m[1],sposta); }
