@@ -61,3 +61,11 @@ details.guarda summary{cursor:pointer;display:inline-flex;align-items:center;min
 details.guarda[open] summary{background:#0b5394;color:#fff}
 details.guarda video{display:block;width:100%;max-width:42rem;margin-top:.6rem;background:#000;border-radius:6px}
 video::cue{font-size:1.05em;line-height:1.35;background:rgba(0,0,0,.82);color:#fff}
+
+/* Trascrizioni degli audio */
+details.trascrizione{margin-top:.75rem}
+details.trascrizione summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 .9rem;border:2px solid #0b5394;border-radius:6px;color:#0b5394;font-weight:600;background:#fff}
+details.trascrizione[open] summary{background:#0b5394;color:#fff}
+.testo-trascr{max-height:24rem;overflow:auto;margin-top:.6rem;padding:.75rem 1rem;border:1px solid #c5ced8;border-radius:6px;background:#fff;font-size:1rem;line-height:1.55}
+.testo-trascr p{margin:0 0 .5rem}
+.testo-trascr .nota-trascr{font-style:italic;color:#455a6f}
