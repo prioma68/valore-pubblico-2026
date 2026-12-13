@@ -59,8 +59,7 @@ h2.sez{font-size:1.7rem;margin:3rem 0 .4rem}
 .processi{counter-reset:proc}
 .processi li{counter-increment:proc;position:relative;padding-left:1.8rem}
 .processi li::before{content:counter(proc) ".";position:absolute;left:0;top:.35rem;font-weight:700;color:var(--c1)}
-.processi .proc{font-weight:600}
-.nota-proc{font-size:.88rem;margin:.6rem 0 0}
+.processi .proc,.voci .proc{font-weight:600}.nota-proc{font-size:.88rem;margin:.6rem 0 0}
 .tab{overflow-x:auto;margin:1rem 0 2rem}
 table{border-collapse:collapse;width:100%;font-size:.95rem}
 th,td{padding:.55rem .6rem;border-bottom:1px solid var(--bordo);text-align:left;vertical-align:top}
@@ -179,32 +178,26 @@ footer{background:var(--chiaro);margin-top:3rem;padding:1.8rem 0;font-size:.92re
 <div class="confronto">
 <div class="chiede"><span class="etich">Cosa chiede la scheda</span>
 <p>Elaborazione e validazione di un pacchetto di prompt e FAQ a supporto di almeno tre aree:</p>
-<ol class="aree"><li>iter legis e patrimonio documentale;</li><li>servizi al cittadino e utenza debole;</li><li>ciclo della performance e nomine di competenza degli Organi consiliari.</li></ol></div>
+<ol class="aree"><li>iter legis e patrimonio documentale;</li><li>servizi al cittadino e utenza debole;</li><li>ciclo della performance e nomine di competenza degli Organi consiliari.</li></ol>
+<p class="soglia">Evidenza minima: pacchetto di prompt e FAQ validati in almeno 3 aree.</p></div>
 <div class="fatto"><span class="etich">Cosa abbiamo realizzato</span>
 <p class="sintesi"><b>3 aree su 3</b> con prompt, FAQ e dataset</p>
 <h4>1 · Iter legis e patrimonio documentale</h4>
-<ul class="prodotti">
-<li><a href="assemblea.html">Iniziativa legislativa popolare: domande e risposte</a> <em>Segreteria Assemblea</em></li>
-<li><a target="_blank" rel="noopener" href="assemblea-guida-faq.pdf">Guida e domande frequenti per i cittadini</a> <em>Segreteria Assemblea · PDF · <a target="_blank" rel="noopener" href="assemblea-guida-faq.docx">Word<span class="sr-only">: Guida e domande frequenti per i cittadini</span></a></em></li>
-<li><a target="_blank" rel="noopener" href="assemblea-50-domande.pdf">Cinquanta domande e risposte sul procedimento</a> <em>Segreteria Assemblea · PDF · <a target="_blank" rel="noopener" href="assemblea-50-domande.docx">Word<span class="sr-only">: Cinquanta domande e risposte sul procedimento</span></a></em></li>
-<li><a target="_blank" rel="noopener" href="assemblea-precedenti.pdf">Precedenti legislativi e documenti storici</a> <em>Segreteria Assemblea · PDF · <a target="_blank" rel="noopener" href="assemblea-precedenti.docx">Word<span class="sr-only">: Precedenti legislativi e documenti storici</span></a></em></li>
-<li><a target="_blank" rel="noopener" href="vademecum.pdf">Vademecum del consigliere regionale</a> <em>Ufficio di Gabinetto</em></li>
+<ul class="prodotti voci">
+<li><b class="proc">Vademecum del consigliere regionale</b> <em>Ufficio di Gabinetto</em><span class="desc"><a target="_blank" rel="noopener" href="vademecum.pdf">Dossier normativo e regolamentare (PDF)</a></span></li>
+<li><b class="proc">Iniziativa legislativa popolare</b> <em>Segreteria Assemblea</em><span class="desc"><a href="assemblea.html">Chatbot e domande e risposte</a> · <a target="_blank" rel="noopener" href="assemblea-guida-faq.pdf">Guida e domande frequenti per i cittadini (PDF)</a> · <a target="_blank" rel="noopener" href="assemblea-50-domande.pdf">Cinquanta domande e risposte sul procedimento (PDF)</a> · <a target="_blank" rel="noopener" href="assemblea-precedenti.pdf">Precedenti legislativi e documenti storici (PDF)</a></span></li>
 </ul>
 <h4>2 · Servizi al cittadino e utenza debole</h4>
-<ul class="prodotti">
-<li><a target="_blank" rel="noopener" href="garanti-prompt.pdf">Prompt utilizzati</a> <em>Garanti e Organismi</em></li>
-<li><a target="_blank" rel="noopener" href="garanti-dataset-json.pdf">Dataset strutturato</a> <em>Garanti e Organismi</em></li>
-<li><a target="_blank" rel="noopener" href="modulo-garante.pdf">Modulo di richiesta al Garante dei detenuti</a> <em>Garanti e Organismi</em></li>
-<li><a target="_blank" rel="noopener" href="corecom-istruzioni-assistenti.pdf">Istruzioni dell’assistente virtuale</a> <em>Co.Re.Com.</em></li>
-<li><a target="_blank" rel="noopener" href="corecom-nota-privacy-ai-act.pdf">Protezione dei dati e AI Act</a> <em>Co.Re.Com.</em></li>
-<li><a href="visite.html">Visite guidate: domande e risposte</a> <em>Comunicazione istituzionale</em></li>
+<ul class="prodotti voci">
+<li><b class="proc">Garante dei detenuti: domande e risposte per i cittadini</b> <em>Organismi e Garanti</em><span class="desc"><a target="_blank" rel="noopener" href="garanti-prompt.pdf">Prompt usato per scrivere le FAQ</a> · <a target="_blank" rel="noopener" href="garanti-dataset-json.pdf">FAQ sulla legge regionale n. 1/2018 (dataset)</a> · <a target="_blank" rel="noopener" href="modulo-garante.pdf">Modulo per chiedere l’intervento del Garante</a></span></li>
+<li><b class="proc">Assistente virtuale per gli utenti del Co.Re.Com.</b> <em>Co.Re.Com.</em><span class="desc"><a target="_blank" rel="noopener" href="corecom-istruzioni-assistenti.pdf">Istruzioni date all’assistente (prompt)</a> · <a target="_blank" rel="noopener" href="corecom-nota-privacy-ai-act.pdf">Nota su protezione dei dati e AI Act</a></span></li>
+<li><b class="proc">Visite guidate a Palazzo Campanella</b> <em>Comunicazione istituzionale</em><span class="desc"><a href="visite.html">Domande e risposte per il chatbot, guide audio e video</a></span></li>
 </ul>
 <h4>3 · Ciclo della performance e nomine</h4>
-<ul class="prodotti">
-<li><a target="_blank" rel="noopener" href="area-qa-nomine.pdf">Nomine – domande e risposte</a> <em>Area istituzionale</em></li>
-<li><a target="_blank" rel="noopener" href="area-dataset-nomine.pdf">Nomine – dataset normativo</a> <em>Area istituzionale</em></li>
-<li><a target="_blank" rel="noopener" href="area-qa-relazione-oiv.pdf">Relazione sui controlli – domande e risposte</a> <em>Area istituzionale</em></li>
-<li><a target="_blank" rel="noopener" href="area-dataset-piao.pdf">PIAO – dataset</a> <em>Area istituzionale</em></li>
+<ul class="prodotti voci">
+<li><b class="proc">Nomine e designazioni</b> <em>Area istituzionale</em><span class="desc"><a target="_blank" rel="noopener" href="area-qa-nomine.pdf">Domande e risposte</a> · <a target="_blank" rel="noopener" href="area-dataset-nomine.pdf">Dataset normativo</a></span></li>
+<li><b class="proc">Piano integrato di attività e organizzazione (PIAO)</b> <em>Area istituzionale</em><span class="desc"><a target="_blank" rel="noopener" href="area-dataset-piao.pdf">Dataset di domande e risposte</a></span></li>
+<li><b class="proc">Relazione dell’OIV sui controlli interni</b> <em>Area istituzionale</em><span class="desc"><a target="_blank" rel="noopener" href="area-qa-relazione-oiv.pdf">Domande e risposte per i cittadini</a></span></li>
 </ul></div>
 </div>
 </section>
