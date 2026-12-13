@@ -56,6 +56,11 @@ h2.sez{font-size:1.7rem;margin:3rem 0 .4rem}
 .prodotti .desc{display:block;font-size:.88rem;color:var(--grigio);line-height:1.4;margin-top:.15rem}
 .prodotti li{break-inside:avoid;padding:.35rem 0;border-bottom:1px dotted var(--bordo);font-size:.96rem}
 .prodotti em{font-style:normal;color:var(--grigio);font-size:.85rem}
+.processi{counter-reset:proc}
+.processi li{counter-increment:proc;position:relative;padding-left:1.8rem}
+.processi li::before{content:counter(proc) ".";position:absolute;left:0;top:.35rem;font-weight:700;color:var(--c1)}
+.processi .proc{font-weight:600}
+.nota-proc{font-size:.88rem;margin:.6rem 0 0}
 .tab{overflow-x:auto;margin:1rem 0 2rem}
 table{border-collapse:collapse;width:100%;font-size:.95rem}
 th,td{padding:.55rem .6rem;border-bottom:1px solid var(--bordo);text-align:left;vertical-align:top}
@@ -133,18 +138,16 @@ footer{background:var(--chiaro);margin-top:3rem;padding:1.8rem 0;font-size:.92re
 <p class="soglia">Evidenza minima: mappatura integrata di almeno 3 processi.</p></div>
 <div class="fatto"><span class="etich">Cosa abbiamo realizzato</span>
 <p class="sintesi"><b>7 processi</b> mappati e pubblicati</p>
-<ul class="prodotti">
-<li><a target="_blank" rel="noopener" href="assemblea-1.pdf">Iniziativa legislativa popolare – procedimento</a> <em>Segreteria Assemblea</em></li>
-<li><a target="_blank" rel="noopener" href="assemblea-2.pdf">Iniziativa legislativa popolare – mappatura avanzata</a> <em>Segreteria Assemblea</em></li>
-<li><a target="_blank" rel="noopener" href="visite-mappatura.pdf">Visite guidate</a> <em>Comunicazione istituzionale</em></li>
-<li><a target="_blank" rel="noopener" href="corecom-scheda-strumento.pdf">Supporto all’istruttoria</a> <em>Co.Re.Com.</em></li>
-<li><a target="_blank" rel="noopener" href="garanti-relazione-conclusiva.pdf">Relazione conclusiva sul processo pilota</a> <em>Garanti e Organismi</em></li>
-<li><a target="_blank" rel="noopener" href="area-13.pdf">Nomine e designazioni</a> <em>Area istituzionale</em></li>
-<li><a target="_blank" rel="noopener" href="area-14.pdf">Processo del PIAO</a> <em>Area istituzionale</em></li>
-<li><a target="_blank" rel="noopener" href="area-15.pdf">Relazione sui controlli (OIV)</a> <em>Area istituzionale</em></li>
-<li><a target="_blank" rel="noopener" href="area-16.pdf">Report di conclusione delle fasi 1 e 2</a> <em>Area istituzionale</em></li>
-<li><a target="_blank" rel="noopener" href="area-report-istruttorio-oiv.pdf">Report istruttorio per l’OIV</a> <em>Area istituzionale</em></li>
-</ul></div>
+<ol class="prodotti processi">
+<li><b class="proc">Iniziativa legislativa popolare</b> <em>Segreteria Assemblea</em><span class="desc"><a target="_blank" rel="noopener" href="assemblea-1.pdf">Procedimento</a> · <a target="_blank" rel="noopener" href="assemblea-2.pdf">Mappatura avanzata</a></span></li>
+<li><b class="proc">Visite guidate: prenotazione e rimborso del trasporto</b> <em>Comunicazione istituzionale</em><span class="desc"><a target="_blank" rel="noopener" href="visite-mappatura.pdf">Mappatura del processo</a></span></li>
+<li><b class="proc">Verifica preliminare di istanze e segnalazioni</b> <em>Co.Re.Com.</em><span class="desc"><a target="_blank" rel="noopener" href="corecom-scheda-strumento.pdf">Scheda dello strumento di supporto all’istruttoria</a></span></li>
+<li><b class="proc">Gestione dei reclami e delle segnalazioni al Garante dei detenuti</b> <em>Organismi e Garanti</em><span class="desc"><a target="_blank" rel="noopener" href="garanti-relazione-conclusiva.pdf">Relazione conclusiva</a></span></li>
+<li><b class="proc">Nomine e designazioni</b> <em>Area istituzionale</em><span class="desc"><a target="_blank" rel="noopener" href="area-13.pdf">Mappatura<span class="sr-only"> delle nomine e designazioni</span></a></span></li>
+<li><b class="proc">Piano integrato di attività e organizzazione (PIAO)</b> <em>Area istituzionale</em><span class="desc"><a target="_blank" rel="noopener" href="area-14.pdf">Mappatura<span class="sr-only"> del PIAO</span></a></span></li>
+<li><b class="proc">Relazione annuale dell’OIV sul sistema dei controlli</b> <em>Area istituzionale</em><span class="desc"><a target="_blank" rel="noopener" href="area-15.pdf">Mappatura<span class="sr-only"> della relazione dell’OIV</span></a> · <a target="_blank" rel="noopener" href="area-report-istruttorio-oiv.pdf">Report istruttorio per l’OIV</a></span></li>
+</ol>
+<p class="nota-proc">Per i processi 5, 6 e 7: <a target="_blank" rel="noopener" href="area-16.pdf">Report di conclusione delle fasi 1 e 2 dell’Area istituzionale</a></p></div>
 </div>
 </section>
 
