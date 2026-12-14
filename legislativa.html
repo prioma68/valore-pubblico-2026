@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pubblicazione provvisoria in demo · Area legislativa: schede di sintesi delle leggi e assistente sul turismo – Valore Pubblico 4.0</title>
+<style>
+:root{--blu:#0066cc;--notte:#17324d;--grigio:#5c6f82;--chiaro:#f2f7fc;--bordo:#d9e1e8}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Titillium Web",system-ui,sans-serif;color:var(--notte);font-size:18px;line-height:1.6}
+a{color:var(--blu)}
+a:focus{outline:3px solid #ff9900;outline-offset:2px}
+.wrap{max-width:50rem;margin:auto;padding:0 1.25rem}
+.salta{position:absolute;left:-999px}.salta:focus{left:1rem;top:1rem;background:#fff;padding:.5rem}
+.top{border-bottom:1px solid var(--bordo);font-size:.9rem;position:sticky;top:0;z-index:5;background:#fff}
+.top .wrap{max-width:66rem;display:flex;justify-content:space-between;align-items:center;min-height:3rem;gap:1rem;flex-wrap:wrap}
+.top a.home{font-weight:700;text-decoration:none;background:var(--blu);color:#fff;padding:.35rem .9rem;border-radius:4px;margin:.4rem 0;display:inline-block}.top a.home:hover{background:#004d99}
+.demo{background:#fff2c8;color:#593e00;padding:.25rem .7rem;font-weight:700;font-size:.85rem;border-left:4px solid #cc9900}
+.copertina{background:var(--notte);color:#fff;padding:2.4rem 0 2rem}
+.copertina .wrap{max-width:66rem}
+.occhiello{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:700;opacity:.8;margin:0}
+.copertina h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.1;margin:.5rem 0}
+.copertina p{margin:0;opacity:.92;font-size:1.1rem}
+.tag{display:inline-block;margin-top:1rem;font-size:.85rem;font-weight:700;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:.15rem .75rem}
+main{padding:1rem 0 2rem}
+h2{font-size:1.45rem;line-height:1.25;margin:2.4rem 0 .6rem;padding-top:1.2rem;border-top:1px solid var(--bordo)}
+.lead{font-size:1.12rem}
+.tab{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.96rem}
+th,td{border-bottom:1px solid var(--bordo);padding:.55rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--chiaro)}
+.nota{background:var(--chiaro);border-left:4px solid var(--blu);padding:.8rem 1rem;margin:1rem 0;font-size:.96rem}
+.azione{display:inline-block;background:var(--blu);color:#fff;text-decoration:none;padding:.6rem 1.1rem;border-radius:4px;font-weight:700;margin:.4rem .6rem .4rem 0}.azione:hover{background:#004d99}
+blockquote{margin:1rem 0;padding:.8rem 1rem;border-left:4px solid var(--grigio);background:#fafbfc;font-style:italic}
+h3{font-size:1.15rem;margin:1.6rem 0 .4rem}
+.indietro{display:inline-block;margin-top:1.5rem;font-weight:700}
+footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--grigio)}
+footer .wrap{max-width:66rem}
+@media (max-width:40rem){body{font-size:17px}.top{position:static}}
+</style>
+<link rel="stylesheet" href="comune.css">
+<script src="comune.js" defer></script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<div class="top"><div class="wrap"><a class="home" href="./">← <span class="solo-pc">Torna alla pagina principale</span><span class="solo-mob">Pagina principale</span></a><span class="demo">Pubblicazione provvisoria in demo</span></div></div>
+
+<header class="copertina"><div class="wrap">
+<p class="occhiello">Consiglio regionale della Calabria · Performance 2026</p>
+<h1>Area legislativa</h1>
+<p>Obiettivo intersettoriale «Valore Pubblico 4.0»</p>
+<span class="tag">Indicatore 3 · Iter legis e patrimonio documentale</span>
+</div></header>
+
+<main id="contenuto"><div class="wrap">
+<p class="lead">L’Area legislativa ha sperimentato l’intelligenza artificiale a supporto dell’iter legislativo con due strumenti: le schede di sintesi delle leggi regionali, generate con un prompt definito e poi controllate dal personale, e un assistente che risponde a domande sulla normativa regionale del turismo.</p>
+
+<h2 id="schede">Le schede di sintesi delle leggi regionali</h2>
+<p>Lo strumento serve a rendere più rapida e ordinata l’analisi delle leggi approvate. Su NotebookLM l’Area ha configurato un chatbot e, dopo diverse sessioni di prova, ha messo a punto questo prompt operativo:</p>
+<blockquote><p>«Redigi, per ciascuna legge caricata tra le fonti, una scheda informativa di sintesi articolata in tre colonne. Nella prima colonna inserisci le seguenti voci: titolo; contenuto essenziale; obiettivi e finalità della legge; destinatari; benefici; obblighi; adempimenti; norma finanziaria. Nella seconda colonna riporta, per ciascuna voce, i relativi contenuti desunti dal testo normativo. Nella terza colonna indica i riferimenti normativi richiamati.»</p></blockquote>
+<p>In via sperimentale il prompt è stato applicato alle leggi regionali dalla n. 1 alla n. 8 del 2026. Il personale ha controllato ogni scheda rispetto al testo delle leggi e ha corretto alcune imprecisioni formali e pochi refusi; non sono emerse criticità sulla coerenza e sulla qualità dei contenuti.</p>
+<p>La prova conferma che lo strumento è utile per l’analisi e la sintesi della produzione legislativa regionale, purché i risultati siano sempre controllati e validati dal personale competente.</p>
+<p><a class="azione" target="_blank" rel="noopener" href="legislativa-schede-sintesi.pdf">Leggi le 8 schede di sintesi (PDF)</a><a class="azione" target="_blank" rel="noopener" href="https://notebook.google.com/notebook/ac479c20-0f9b-4505-9769-9c62aade83d3">Apri il chatbot delle schede in NotebookLM</a></p>
+
+<h2 id="turismo">L’assistente sulla normativa del turismo</h2>
+<p>Per l’assistente l’Area ha costruito una base di conoscenza della legislazione regionale sul turismo: i testi sono stati estratti, elaborati e convertiti in formato JSON, ordinati per ambiti tematici e divisi in unità informative consultabili.</p>
+<p>La versione sperimentale, in fase di verifica su NotebookLM, permette di interrogare la normativa regionale con domande in linguaggio naturale. Aiuta a trovare e collegare le norme rilevanti, supporta l’istruttoria legislativa e la scrittura di nuove proposte di legge sul turismo e offre al consigliere regionale una raccolta organica delle norme, facile da consultare e da aggiornare.</p>
+<p><a class="azione" target="_blank" rel="noopener" href="https://notebook.google.com/notebook/dd29faa2-b537-46fd-b0a1-303912c81ae4">Apri l’assistente sul turismo in NotebookLM</a></p>
+<p class="nota">La stessa raccolta delle leggi sul turismo, divisa in cinque ambiti tematici, è alla base dei <a href="turismo.html">cinque video sulla legislazione del turismo</a>, realizzati insieme ai Settori Commissioni.</p>
+<p class="nota">Per aprire i chatbot serve un account Google. Sono strumenti in ambiente di test: le risposte vanno sempre verificate sul testo ufficiale delle leggi.</p>
+
+<a class="indietro" href="./#strutture">← Torna alle strutture</a>
+</div></main>
+
+<footer><div class="wrap">
+<p>Consiglio regionale della Calabria · Obiettivo specifico intersettoriale n. 1, PIAO 2026–2028 · Coordinatore: dott. Maurizio Priolo, Dirigente del Settore Commissione Seconda e Commissione speciale di Vigilanza · Pubblicazione provvisoria in demo.</p>
+<p><a href="accessibilita.html">Accessibilità del sito</a></p>
+</div></footer>
+</body>
+</html>
