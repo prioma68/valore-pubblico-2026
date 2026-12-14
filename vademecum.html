@@ -51,14 +51,15 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 <header class="copertina"><div class="wrap">
 <p class="occhiello">Consiglio regionale della Calabria · Performance 2026</p>
 <h1>Il vademecum del consigliere regionale</h1>
-<p>Le norme che regolano il mandato, dall’elezione alla rendicontazione · Ufficio di Gabinetto</p>
+<p>Le norme che regolano il mandato, dall’elezione alla rendicontazione, e il sindacato ispettivo · Ufficio di Gabinetto</p>
 <span class="tag">Indicatore 3 · Area iter legis e patrimonio documentale</span>
 </div></header>
 
 <main id="contenuto"><div class="wrap">
 <div class="testo">
 <p class="lead">Il vademecum raccoglie in un unico dossier le fonti che accompagnano il consigliere regionale in tutto il mandato: l’accesso alla carica e la verifica dei requisiti, il lavoro in Aula e in Commissione, la scrittura delle leggi, gli obblighi di trasparenza e la rendicontazione dei Gruppi consiliari.</p>
-<p>Il dossier è pensato anche per alimentare strumenti di consultazione assistita: le fonti sono ordinate e indicizzate perché un assistente conversazionale possa rispondere citandole.</p>
+<p>Accanto al vademecum, l’Ufficio di Gabinetto ha curato un approfondimento sul sindacato ispettivo, concentrato sugli ambiti individuati con i presidenti dei Gruppi consiliari: sanità, ambiente e trasporti, Zona economica speciale.</p>
+<p>Tutto il lavoro è consultabile con l’<a href="#assistente">assistente dell’Ufficio di Gabinetto</a>, che risponde in linguaggio naturale citando le fonti.</p>
 </div>
 <ul class="cifre">
 <li><b>746</b>pagine</li>
@@ -91,14 +92,21 @@ footer{background:var(--chiaro);padding:1.6rem 0;font-size:.9rem;color:var(--gri
 <article><small>Parte IV</small><h3>Statuto e leggi regionali della Calabria</h3>
 <ul><li><a target="_blank" rel="noopener" href="vademecum.pdf#page=466">Statuto della Regione Calabria</a> (p. 466)</li><li><a target="_blank" rel="noopener" href="vademecum.pdf#page=321">Raccolta delle leggi regionali, prima parte</a> (p. 321)</li><li>Leggi regionali n. <a target="_blank" rel="noopener" href="vademecum.pdf#page=371">3/1996</a>, <a target="_blank" rel="noopener" href="vademecum.pdf#page=388">12/2005 e 39/1995</a>, <a target="_blank" rel="noopener" href="vademecum.pdf#page=401">13/2002</a>, <a target="_blank" rel="noopener" href="vademecum.pdf#page=408">19/2001</a>, <a target="_blank" rel="noopener" href="vademecum.pdf#page=445">1/2005 e 21/2015</a>, <a target="_blank" rel="noopener" href="vademecum.pdf#page=493">50/2002</a></li><li><a target="_blank" rel="noopener" href="vademecum.pdf#page=498">Raccolta delle leggi regionali, seconda parte</a> (p. 498)</li></ul></article>
 <article><small>Parte V</small><h3>Approfondimenti tematici e settoriali</h3>
-<p>Domande e risposte ricavate da articoli di attualità regionale, organizzate per tema.</p>
+<p>Il lavoro sul sindacato ispettivo: domande e risposte ricavate da articoli di attualità regionale, organizzate per i temi scelti con i presidenti dei Gruppi consiliari.</p>
 <ul><li><a target="_blank" rel="noopener" href="vademecum.pdf#page=576">Ambiente e governo del territorio</a> (p. 576)</li><li><a target="_blank" rel="noopener" href="vademecum.pdf#page=604">Tutela della salute e sistema sanitario</a> (p. 604)</li><li><a target="_blank" rel="noopener" href="vademecum.pdf#page=651">Infrastrutture, mobilità e trasporti</a> (p. 651)</li><li><a target="_blank" rel="noopener" href="vademecum.pdf#page=704">Zona economica speciale e sviluppo economico</a> (p. 704)</li></ul></article>
 </div>
 
-<h2>Interroga il vademecum</h2>
+<h2 id="assistente">L’assistente dell’Ufficio di Gabinetto</h2>
 <div class="testo">
-<p>Il dossier è caricato in un taccuino NotebookLM: si possono fare domande in linguaggio naturale e ottenere risposte con il rimando alle fonti. L’accesso richiede un account Google.</p>
-<p><a class="bottone" target="_blank" rel="noopener" href="https://notebook.google.com/notebook/1e175ac8-2f76-40db-8981-27bd0d9a1db9">Apri l’assistente NotebookLM</a></p>
+<p>Il chatbot raccoglie il lavoro complessivo dell’Ufficio di Gabinetto: il vademecum del consigliere regionale e l’approfondimento sul sindacato ispettivo. È un taccuino NotebookLM: si fanno domande in linguaggio naturale e si ottengono risposte con il rimando alle fonti. L’accesso richiede un account Google.</p>
+<p><a class="bottone" target="_blank" rel="noopener" href="https://notebook.google.com/notebook/1e175ac8-2f76-40db-8981-27bd0d9a1db9">Apri l’assistente dell’Ufficio di Gabinetto</a></p>
+<h3>Come è stato costruito</h3>
+<ul>
+<li><b>Aprile 2026.</b> Il lavoro è stato diviso fra cinque gruppi: quattro sulle sezioni del vademecum, uno sul sindacato ispettivo.</li>
+<li><b>Maggio 2026.</b> Sono stati scelti gli ambiti del sindacato ispettivo e raccolte le fonti normative in una cartella condivisa.</li>
+<li><b>Giugno 2026.</b> I gruppi hanno scritto le domande e risposte in formato JSON e le hanno controllate: coerenza delle domande, pertinenza del contesto, aderenza delle risposte alle fonti.</li>
+<li><b>Fase di test.</b> I file sono stati caricati su NotebookLM e verificati con un set di domande, controllando l’accuratezza delle risposte.</li>
+</ul>
 </div>
 
 <a class="indietro" href="./#ind3">← Torna al report di risultato</a>
