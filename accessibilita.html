@@ -23,7 +23,7 @@ a:focus{outline:3px solid #ff9900;outline-offset:2px}
 .copertina p{margin:0;opacity:.92;font-size:1.1rem}
 .tag{display:inline-block;margin-top:1rem;font-size:.85rem;font-weight:700;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:.15rem .75rem}
 main{padding:1rem 0 2rem}
-h2{font-size:1.45rem;line-height:1.25;margin:2.4rem 0 .6rem;padding-top:1.2rem;border-top:1px solid var(--bordo)}
+h3{font-size:1.15rem;margin:1.4rem 0 .4rem}h2{font-size:1.45rem;line-height:1.25;margin:2.4rem 0 .6rem;padding-top:1.2rem;border-top:1px solid var(--bordo)}
 .lead{font-size:1.12rem}
 .file{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem;margin:1rem 0}
 .file a{display:block;background:#fff;border:1px solid var(--bordo);border-top:4px solid var(--blu);border-radius:4px;padding:.9rem 1rem;text-decoration:none;color:var(--notte);font-weight:600}
@@ -52,35 +52,54 @@ ul.elenco li{margin:.25rem 0}
 </div></header>
 
 <main id="contenuto"><div class="wrap">
-<p class="nota"><b>Bozza.</b> Questo sito è una pubblicazione provvisoria. La dichiarazione di accessibilità ufficiale sarà compilata dall’ente sulla piattaforma dell’Agenzia per l’Italia Digitale (AgID) quando il sito diventerà definitivo, come previsto dalla legge 9 gennaio 2004, n. 4 e dalle Linee guida AgID sull’accessibilità degli strumenti informatici.</p>
+<p class="nota"><b>Bozza.</b> Questo sito è una pubblicazione provvisoria. Il testo segue il modello di dichiarazione di accessibilità dell’Agenzia per l’Italia Digitale (AgID). La dichiarazione ufficiale sarà compilata dall’ente sulla piattaforma AgID quando il sito diventerà definitivo, come previsto dalla legge 9 gennaio 2004, n. 4 e dalle Linee guida AgID sull’accessibilità degli strumenti informatici.</p>
+
+<p class="lead">Il Consiglio regionale della Calabria si impegna a rendere il proprio sito web accessibile, conformemente alla legge 9 gennaio 2004, n. 4. La presente dichiarazione di accessibilità si applica al sito «Valore Pubblico 4.0» (https://prioma68.github.io/valore-pubblico-2026/).</p>
 
 <h2>Stato di conformità</h2>
-<p>Il sito è <b>parzialmente conforme</b> ai requisiti previsti dall’allegato A della norma UNI CEI EN 301549, che richiama le WCAG 2.1 al livello AA, a causa dei casi di non conformità indicati di seguito.</p>
-<p>Le pagine web rispettano i requisiti verificati: struttura dei titoli, lingua, testi alternativi, etichette dei campi, contrasto dei colori, uso da tastiera con focus visibile, adattamento a schermi larghi 320 pixel e ingrandimento del testo fino al 200%. Tutti i documenti PDF pubblicati hanno struttura a tag, titoli, lingua italiana e titolo del documento; le immagini hanno il testo alternativo.</p>
+<p>Questo sito web è <b>parzialmente conforme</b> ai requisiti previsti dall’allegato A della norma UNI CEI EN 301549, che richiama le WCAG 2.1 al livello AA, in ragione dei casi di non conformità elencati di seguito.</p>
+<p>Sono conformi:</p>
+<ul class="elenco">
+<li>le 11 pagine web: lingua, titolo della pagina, struttura dei titoli, testi alternativi, nomi dei collegamenti e dei pulsanti, etichette dei campi, contrasto dei colori, uso da tastiera con focus visibile, adattamento a schermi larghi 320 pixel e ingrandimento del testo fino al 200%;</li>
+<li>i 18 video, con sottotitoli in italiano verificati sul parlato di ciascun video;</li>
+<li>i 3 audio, con la trascrizione completa del parlato;</li>
+<li>i 67 documenti PDF per struttura a tag, lingua italiana, titolo del documento e testi alternativi delle immagini, salvo quanto indicato di seguito.</li>
+</ul>
 
 <h2>Contenuti non accessibili</h2>
+<h3>a) Inosservanza della legge 4/2004</h3>
 <table>
 <caption class="sr-only">Contenuti non accessibili, requisito interessato e intervento previsto</caption>
 <thead><tr><th>Contenuto</th><th>Requisito WCAG 2.1</th><th>Intervento previsto</th></tr></thead>
 <tbody>
-<tr><td>Tutti i 18 video hanno sottotitoli sincronizzati automaticamente dal copione o dalla trascrizione, in corso di revisione</td><td>1.2.2 Sottotitoli</td><td>Sottotitoli in italiano per ciascun video</td></tr>
-<tr><td>Documenti Word senza titoli strutturati: per ciascuno dei 35 documenti Word è disponibile, come collegamento principale, una versione PDF accessibile (con tag, titoli, lingua italiana e titolo del documento). Presentazione del Cerimoniale con immagini prive di testo alternativo</td><td>1.3.1 Informazioni e correlazioni; 1.1.1 Contenuti non testuali</td><td>Applicazione degli stili di titolo e dei testi alternativi</td></tr>
+<tr><td>11 documenti PDF di più pagine privi di titoli di sezione marcati, che rendono più difficile la navigazione con i lettori di schermo: domande e risposte e dataset dell’Area istituzionale (nomine, PIAO, Relazione dell’OIV, intelligenza artificiale con NotebookLM), report di conclusione delle fasi 1 e 2, FAQ e domande e risposte del Settore Assistenza Organismi e Garanti, database di domande e risposte e schede di lettura della l.r. n. 4/2026 del Settore Commissioni Prima, Terza e Quinta</td><td>1.3.1 Informazioni e correlazioni</td><td>Marcatura dei titoli di sezione nei documenti</td></tr>
+<tr><td>Copertina delle schede di lettura della legge regionale n. 4/2026: immagine non marcata e priva di testo alternativo (il titolo della copertina è riportato nel titolo del documento)</td><td>1.1.1 Contenuti non testuali</td><td>Marcatura della copertina con testo alternativo</td></tr>
+<tr><td>26 documenti Word senza titoli strutturati: per ciascuno è disponibile, come collegamento principale, la versione PDF accessibile</td><td>1.3.1 Informazioni e correlazioni</td><td>Applicazione degli stili di titolo</td></tr>
+<tr><td>Presentazione PowerPoint del Cerimoniale con immagini prive di testo alternativo: è disponibile, come collegamento principale, la guida PDF accessibile con il testo di ogni diapositiva</td><td>1.1.1 Contenuti non testuali</td><td>Testi alternativi nelle diapositive</td></tr>
 </tbody></table>
+<h3>b) Onere sproporzionato</h3>
+<p>Nessun contenuto.</p>
+<h3>c) Contenuti non soggetti alla legislazione applicabile</h3>
 <p>I contenuti di siti esterni raggiungibili dai collegamenti (EUR-Lex, Normattiva, NotebookLM e altri) non sono sotto il controllo dell’ente.</p>
 
-<h2>Redazione della dichiarazione</h2>
-<p>La valutazione è stata svolta il 12 dicembre 2026, con aggiornamento al 13 dicembre 2026 per i documenti PDF, mediante autovalutazione, con controlli automatici e verifiche manuali (uso da tastiera, ingrandimento, visualizzazione su smartphone) su tutte le pagine del sito e sui documenti pubblicati. Una verifica con lettori di schermo è prevista prima della pubblicazione definitiva.</p>
+<h2>Redazione della dichiarazione di accessibilità</h2>
+<p>La dichiarazione è stata redatta il 12 dicembre 2026 ed è stata riesaminata il 14 dicembre 2026.</p>
+<p>Metodo: autovalutazione effettuata direttamente dall’ente, con controlli automatici e verifiche manuali (uso da tastiera, ingrandimento, visualizzazione su smartphone) su tutte le 11 pagine, verifica di tutti i 67 documenti PDF e verifica dei sottotitoli dei 18 video sul parlato. Una verifica con lettori di schermo è prevista prima della pubblicazione definitiva.</p>
 
-<h2>Segnalazioni</h2>
+<h2>Meccanismo di feedback e informazioni di contatto</h2>
 <p>Il canale per segnalare problemi di accessibilità e chiedere i contenuti in formato accessibile è in corso di attivazione e sarà indicato in questa pagina.</p>
-<p>In caso di risposta insoddisfacente o di mancata risposta entro trenta giorni, è possibile rivolgersi al Difensore civico per il digitale presso l’AgID, come previsto dall’articolo 3-quinquies della legge n. 4/2004.</p>
+
+<h2>Modalità di invio delle segnalazioni all’AgID</h2>
+<p>In caso di risposta insoddisfacente o di mancata risposta entro trenta giorni dalla segnalazione, è possibile rivolgersi al Difensore civico per il digitale presso l’AgID, come previsto dall’articolo 3-quinquies della legge n. 4/2004.</p>
 
 <h2>Informazioni sul sito</h2>
 <ul class="elenco">
-<li>Tecnologie utilizzate: HTML, CSS e JavaScript, senza servizi esterni per il funzionamento delle pagine.</li>
+<li>Tecnologie utilizzate: HTML, CSS e JavaScript, senza sistema di gestione dei contenuti e senza servizi esterni per il funzionamento delle pagine.</li>
 <li>Il carattere tipografico Titillium Web è ospitato sul sito stesso.</li>
 <li>La ricerca «Chiedi alla Bussola» funziona all’interno della pagina e non invia a terzi il testo digitato.</li>
+<li>Test di usabilità con utenti: non ancora effettuati.</li>
 </ul>
+<p>Le informazioni sulla struttura (dipendenti con disabilità, postazioni di lavoro) saranno indicate dall’ente nella dichiarazione ufficiale sulla piattaforma AgID.</p>
 
 <a class="indietro" href="./">← Torna al report di risultato</a>
 </div></main>
